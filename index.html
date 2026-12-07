@@ -345,13 +345,13 @@ h1 {
   <div class="hero">
     <span class="hero-tag">⚔️ 100武器 × ⚡ 100狀態 × 🏅 100稱號 ＝ 100萬種傳說組合！</span>
     <h1>知識大亂鬥</h1>
-    <p class="sub">每科每天前 15 題享滿額獎勵，五科各答對 5 題直接領全制霸大獎！</p>
+    <p class="sub">每科每天前 30 題享滿額獎勵，五科各答對 10 題直接領全制霸大獎！</p>
   </div>
 
   <!-- ===== 今日全科制霸任務看板 ===== -->
   <div class="quest-banner">
     <div class="quest-top">
-      <span class="quest-title">🌟 今日全科制霸任務（每科今日答對 5 題）</span>
+      <span class="quest-title">🌟 今日全科制霸任務（每科今日答對 10 題）</span>
       <button class="claim-quest-btn" id="btn-claim-daily" disabled>🔒 完成五科領 🎁×2 ＋ 200 分</button>
     </div>
     <div class="quest-pills" id="daily-quest-pills"></div>
@@ -380,7 +380,7 @@ h1 {
       <div class="grid" id="view-g5-s1">
         <a class="exp-card" href="game.html?bank=g5_s1_science">
           <div class="banner sci">
-            <span class="live-pill" id="stamina-sci"><i class="dot"></i> 精力 15/15</span>
+            <span class="live-pill" id="stamina-sci"><i class="dot"></i> 精力 30/30</span>
             <div class="banner-icon">🧪</div>
           </div>
           <div class="card-body">
@@ -395,7 +395,7 @@ h1 {
 
         <a class="exp-card" href="game.html?bank=g5_s1_history">
           <div class="banner his">
-            <span class="live-pill" id="stamina-hist"><i class="dot"></i> 精力 15/15</span>
+            <span class="live-pill" id="stamina-hist"><i class="dot"></i> 精力 30/30</span>
             <div class="banner-icon">📜</div>
           </div>
           <div class="card-body">
@@ -410,7 +410,7 @@ h1 {
 
         <a class="exp-card" href="game.html?bank=g5_s1_math">
           <div class="banner math">
-            <span class="live-pill" id="stamina-math"><i class="dot"></i> 精力 15/15</span>
+            <span class="live-pill" id="stamina-math"><i class="dot"></i> 精力 30/30</span>
             <div class="banner-icon">📐</div>
           </div>
           <div class="card-body">
@@ -425,7 +425,7 @@ h1 {
 
         <a class="exp-card" href="game.html?bank=g5_s1_english">
           <div class="banner eng">
-            <span class="live-pill" id="stamina-eng"><i class="dot"></i> 精力 15/15</span>
+            <span class="live-pill" id="stamina-eng"><i class="dot"></i> 精力 30/30</span>
             <div class="banner-icon">🔤</div>
           </div>
           <div class="card-body">
@@ -439,7 +439,7 @@ h1 {
         </a>
         <a class="exp-card" href="game.html?bank=g5_s1_chinese">
           <div class="banner" style="background: linear-gradient(135deg, #11998e, #38ef7d 55%, #0f4c3a);">
-            <span class="live-pill" id="stamina-chi"><i class="dot"></i> 精力 15/15</span>
+            <span class="live-pill" id="stamina-chi"><i class="dot"></i> 精力 30/30</span>
             <div class="banner-icon">📚</div>
           </div>
           <div class="card-body">
@@ -964,17 +964,17 @@ function calcMyStats() {
 
     const pillEl = document.getElementById(sub.pillId);
     if (pillEl) {
-      const rem = Math.max(0, 15 - dayN);
+      const rem = Math.max(0, 30 - dayN);
       pillEl.innerHTML = rem > 0
-        ? `<i class="dot"></i> 精力 ${rem}/15`
+        ? `<i class="dot"></i> 精力 ${rem}/30`
         : `<i class="dot off"></i> 今日已滿（疲勞）`;
     }
 
-    const isSubDone = dayOk >= 5;
+    const isSubDone = dayOk >= 10;
     if (isSubDone) allClearCount++;
     return `<div class="q-pill ${isSubDone ? 'done' : ''}">
       <span>${sub.short}</span>
-      <b>${isSubDone ? '✔ 完成！' : `答對 ${dayOk}/5 題`}</b>
+      <b>${isSubDone ? '✔ 完成！' : `答對 ${dayOk}/10 題`}</b>
     </div>`;
   }).join('');
 
