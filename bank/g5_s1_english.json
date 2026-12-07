@@ -39,8 +39,8 @@
       ]
     },
     "nature": {
-      "name": "第 5 關・海洋與青蛙生態（Shore & Frogs）",
-      "src": "CET W11-W12 & FET W11-W12",
+      "name": "第 5 關・海洋與野生保育（Shore, Frogs & Wild）",
+      "src": "myView 5.1 U2 Far from Shore & Frogs",
       "ore": "青色積木",
       "c": [
         "#4dd0e1",
@@ -48,8 +48,8 @@
       ]
     },
     "skills": {
-      "name": "第 6 關・閱讀與修辭技巧（Skills）",
-      "src": "Skills Vocab W11",
+      "name": "第 6 關・閱讀、修辭與論說技巧（Skills）",
+      "src": "Skills Vocab W11-W14",
       "ore": "紫色積木",
       "c": [
         "#ba68c8",
@@ -789,6 +789,41 @@
           "在《Far from Shore》中，|current (n.)| 的意思是「洋流、水流」，而 |tag (v./n.)| 是指科學家在海洋動物身上裝設「追蹤標籤」來記錄牠們的遷徙路線。",
           "",
           "✅ 拿到金幣！科學家透過追蹤標籤（tag）與洋流（current）資料，研究海洋生物的活動範圍。"
+        ],
+        [
+          "單字 |rehabilitating (v.)| 的意思是「使……康復」，而 |sanctuaries (n.)| 的意思是「庇護所、保護區」。",
+          "",
+          "✅ 通過檢查點！受傷的野生動物被送到 sanctuaries（庇護所）接受獸醫細心照料、rehabilitating（使……康復）。"
+        ],
+        [
+          "單字 |unfettered (adj.)| 的意思是「不受束縛的」，用來形容野生動物在廣闊自然棲地裡自由自在生活；而 |thrive (v.)| 的意思是|*「減少、降低」|。",
+          "茂盛生長、茁壯成長",
+          "💥 踩到陷阱磚！thrive 是「茂盛生長、茁壯成長」，diminished 才是「減少、降低」喔！"
+        ],
+        [
+          "在野生動物保育課文中，|predators (n.)| 的意思是「捕食者、掠食者」，而 |monitoring (n.)| 是指保育人員對動物健康與族群進行「監測、監視」。",
+          "",
+          "✅ 完美落地！在野外生活必須學會躲避 predators（捕食者），因此放生前需要仔細評估與 monitoring（監測）。"
+        ],
+        [
+          "In *Far from Shore* (myView 5.1), author Sophie Webb works as both a marine biologist and a wildlife artist who records her observations through dated field journal entries and watercolor paintings.",
+          "",
+          "✅ 通過檢查點！Sophie Webb 既是海洋生物學家也是自然生態畫家，她以航海日誌（field journal）與水彩插畫記錄海上研究。"
+        ],
+        [
+          "In *Far from Shore*, scientists collect tiny skin and blubber samples from whales using a special biopsy dart; this process |*severely injures the whales| and stops them from swimming.",
+          "does not harm the whales (only feels like a quick mosquito bite) and reveals vital DNA and diet clues",
+          "💥 踩到陷阱磚！採樣箭（biopsy dart）只取走極微小的表皮與脂肪樣本，不會傷害鯨魚，卻能分析牠們的基因、食物與海洋汙染狀況！"
+        ],
+        [
+          "In *Far from Shore*, researchers tow underwater microphones called |hydrophones| behind the ship so they can listen to whale songs and dolphin clicks even when the animals are deep underwater.",
+          "",
+          "✅ 拿到金幣！水下聽音器（hydrophones）能偵測深海中的鯨豚叫聲，幫助科學家在看不見牠們時也能追蹤位置。"
+        ],
+        [
+          "According to *Far from Shore*, |spinner dolphins| got their name because they leap high out of the ocean and spin around in the air several times before splashing back into the water.",
+          "",
+          "✅ 完美落地！飛旋海豚（spinner dolphins）最著名的絕技就是躍出水面後在空中高速旋轉好幾圈！"
         ]
       ],
       "mc": [
@@ -1016,6 +1051,195 @@
             "exhibiting",
             "coordinating"
           ]
+        ],
+        [
+          "英文單字「rehabilitating (v.)」和「sanctuaries (n.)」在野生動物保育課文中分別是什麼意思？",
+          [
+            "rehabilitating 是使……康復，sanctuaries 是庇護所",
+            "rehabilitating 是滅絕，sanctuaries 是捕食者",
+            "rehabilitating 是減少，sanctuaries 是監測",
+            "rehabilitating 是茂盛生長，sanctuaries 是不受束縛的"
+          ]
+        ],
+        [
+          "英文單字「extinction (n.)」和「predators (n.)」的中文意思分別是什麼？",
+          [
+            "extinction 是滅絕，predators 是捕食者、掠食者",
+            "extinction 是監測，predators 是庇護所",
+            "extinction 是康復，predators 是觀眾",
+            "extinction 是證據，predators 是反方主張"
+          ]
+        ],
+        [
+          "英文單字「diminished (v.)」和「thrive (v.)」在生態文章中常形成對比，兩者分別是什麼意思？",
+          [
+            "diminished 是減少、降低，thrive 是茂盛生長",
+            "diminished 是不受束縛的，thrive 是監測",
+            "diminished 是使康復，thrive 是滅絕",
+            "diminished 是統整，thrive 是反駁"
+          ]
+        ],
+        [
+          "英文單字「unfettered (adj.)」和「monitoring (n.)」的中文意思分別是什麼？",
+          [
+            "unfettered 是不受束縛的，monitoring 是監測、監視",
+            "unfettered 是滅絕的，monitoring 是庇護所",
+            "unfettered 是捕食者，monitoring 是結構",
+            "unfettered 是觀眾，monitoring 是主張"
+          ]
+        ],
+        [
+          "After the injured sea turtle spent three months in the marine hospital, the veterinarians succeeded in ______ it so it could swim strongly again.",
+          [
+            "rehabilitating",
+            "diminishing",
+            "interrogating",
+            "synthesizing"
+          ]
+        ],
+        [
+          "Because deforestation destroyed their forest homes, the population of wild orangutans has ______ rapidly over the past twenty years.",
+          [
+            "diminished",
+            "thrived",
+            "embarked",
+            "synthesized"
+          ]
+        ],
+        [
+          "Wildlife ______ provide safe, protected environments where rescued animals that cannot survive in the wild can live peacefully.",
+          [
+            "sanctuaries",
+            "predators",
+            "counter claims",
+            "flatworms"
+          ]
+        ],
+        [
+          "If humans do not stop illegal hunting and habitat destruction, several endangered animal species will soon face total ______.",
+          [
+            "extinction",
+            "monitoring",
+            "evidence",
+            "magnification"
+          ]
+        ],
+        [
+          "Animals raised in cages since birth often do not know how to hunt for food or hide from dangerous ______ when released into the forest.",
+          [
+            "predators",
+            "audiences",
+            "diplomats",
+            "sharecroppers"
+          ]
+        ],
+        [
+          "Many people believe that wild animals should remain ______ in nature rather than being kept behind bars in small zoo enclosures.",
+          [
+            "unfettered",
+            "diminished",
+            "deformed",
+            "detained"
+          ]
+        ],
+        [
+          "When an ecosystem has clean water, plenty of food, and safe shelter, native plants and animals will ______ and grow in number.",
+          [
+            "thrive",
+            "diminish",
+            "embark",
+            "detain"
+          ]
+        ],
+        [
+          "Scientists use satellite collars and camera traps for continuous ______ of endangered wolves to track their health and movements.",
+          [
+            "monitoring",
+            "extinction",
+            "deportation",
+            "segregation"
+          ]
+        ],
+        [
+          "Why does the author of 'Don't Release Animals Back to the Wild' argue against releasing captive-bred animals without training?",
+          [
+            "Because they lack survival skills to find food and avoid predators, and might spread diseases to wild populations",
+            "Because wild forests are completely empty and have no water at all",
+            "Because captive animals prefer watching television inside zoos",
+            "Because sanctuaries want to sell the animals to circuses"
+          ]
+        ],
+        [
+          "In *Far from Shore* (myView 5.1), why do scientists launch small inflatable boats from the main research vessel when they spot a pod of whales or dolphins?",
+          [
+            "To get closer to the animals so they can take clear dorsal fin photos and collect tiny biopsy samples",
+            "To go fishing for their dinner in the middle of the ocean",
+            "To race against other ships for a gold trophy",
+            "Because the main research ship has run out of fuel"
+          ]
+        ],
+        [
+          "In *Far from Shore*, what kind of information can scientists learn by analyzing a tiny skin and blubber biopsy sample from a whale?",
+          [
+            "Whether different whale populations are related, what they eat, and if ocean pollution is affecting their health",
+            "How many years the ship captain has been sailing",
+            "The exact depth of the Mariana Trench",
+            "How fast seabirds can fly in a storm"
+          ]
+        ],
+        [
+          "In *Far from Shore*, why do large flocks of seabirds like boobies and shearwaters often gather above a pod of feeding dolphins?",
+          [
+            "Both the seabirds and the dolphins are hunting the same schools of small fish near the ocean surface",
+            "The seabirds are trying to chase the dolphins away from the ship",
+            "The dolphins carry the tired seabirds on their backs across the ocean",
+            "The seabirds are building nests on top of the waves"
+          ]
+        ],
+        [
+          "Which text structure does Sophie Webb use to organize *Far from Shore* in *myView Literacy* 5.1?",
+          [
+            "Chronological field journal entries with specific dates, paired with illustrations and scientific captions",
+            "A fictional play with stage directions and rhyming dialogue",
+            "A persuasive letter asking Congress to ban all ocean ships",
+            "A step-by-step recipe book for cooking seafood"
+          ]
+        ],
+        [
+          "In *Far from Shore*, how does the crew on the flying bridge spot whales from miles away even before seeing the animals' bodies?",
+          [
+            "By watching for the tall misty 'blow' (spout) when a whale exhales warm air at the surface",
+            "By listening for loud barking sounds coming from the ocean floor",
+            "By looking for bright neon lights glowing under the waves",
+            "By smelling seaweed from ten miles away"
+          ]
+        ],
+        [
+          "In *Far from Shore*, what happens when tired red-footed boobies encounter the research ship far out in the open ocean?",
+          [
+            "They often land on the ship's railings and rigging to rest and hitch a free ride",
+            "They attack the scientists on the flying bridge",
+            "They dive deep underwater like sperm whales",
+            "They build heavy mud nests inside the computer lab"
+          ]
+        ],
+        [
+          "Why is studying the health of top marine predators like whales and dolphins important for understanding the entire ocean ecosystem?",
+          [
+            "Changes in whale and dolphin populations reveal whether the whole ocean food web and environment are healthy",
+            "Whales and dolphins are the only animals that live in the Pacific Ocean",
+            "Scientists want to train all wild whales to perform in aquariums",
+            "Whales create ocean currents by flapping their tails"
+          ]
+        ],
+        [
+          "How do the illustrations and diagrams in *Far from Shore* help readers better understand the informational text?",
+          [
+            "They visually show the ship's layout, the size comparison of different whale species, and how research tools work",
+            "They tell a completely different fictional story unrelated to the words",
+            "They replace all scientific facts with funny cartoons",
+            "They show maps of underground subway stations"
+          ]
         ]
       ]
     },
@@ -1050,6 +1274,16 @@
           "在文章結構中，|problem| 的意思是「解決方案」，而 |solution| 的意思是|*「問題」|。",
           "problem 是「問題」，solution 才是「解決方案」",
           "💥 被彈飛了！兩者剛好相反：遇到 problem（問題）時，要找出 solution（解決方案）喔！"
+        ],
+        [
+          "在寫議論文或辯論時，作者提出的主要「主張、論點」叫做 |claim|，而用來反駁對方看法的「反方主張、反駁論點」叫做 |counter claim|。",
+          "",
+          "✅ 拿到金幣！claim 是我方主張，counter claim 是反方論點（argument），兩者是論說文的核心結構！"
+        ],
+        [
+          "單字 |synthesize| 的意思是「綜合、統整」，是指把不同文章或來源的資訊整合在一起，形成新的理解。",
+          "",
+          "✅ 完美落地！synthesize 就是把多篇閱讀資料「綜合、統整」起來！"
         ]
       ],
       "mc": [
@@ -1231,6 +1465,105 @@
             "author's purpose",
             "flying bridge",
             "war effort"
+          ]
+        ],
+        [
+          "在議論文寫作技巧單字中，「claim」和「counter claim」分別是什麼意思？",
+          [
+            "claim 是主張、論點，counter claim 是反方主張、反駁論點",
+            "claim 是觀眾、讀者，counter claim 是結構",
+            "claim 是證據，counter claim 是綜合統整",
+            "claim 是理由，counter claim 是意見"
+          ]
+        ],
+        [
+          "英文單字「reasons」和「evidence」在論說文中分別扮演什麼角色？",
+          [
+            "reasons 是理由，evidence 是支持理由的事實證據",
+            "reasons 是觀眾，evidence 是反方主張",
+            "reasons 是結構，evidence 是個人意見",
+            "reasons 是綜合統整，evidence 是作者目的"
+          ]
+        ],
+        [
+          "英文單字「synthesize」和「audience」的中文意思分別是什麼？",
+          [
+            "synthesize 是綜合、統整，audience 是觀眾、讀者對象",
+            "synthesize 是主張、論點，audience 是證據",
+            "synthesize 是反駁論點，audience 是理由",
+            "synthesize 是結構，audience 是庇護所"
+          ]
+        ],
+        [
+          "英文單字「opinions」的中文意思是什麼？",
+          [
+            "意見、看法",
+            "證據",
+            "結構",
+            "滅絕"
+          ]
+        ],
+        [
+          "In an argumentative essay, the writer states a clear ______ at the beginning, and then provides strong reasons and facts to prove it.",
+          [
+            "claim",
+            "audience",
+            "extinction",
+            "sanctuary"
+          ]
+        ],
+        [
+          "A good writer always considers the target ______—the specific group of readers who will read the article—before choosing words and tone.",
+          [
+            "audience",
+            "evidence",
+            "predator",
+            "structure"
+          ]
+        ],
+        [
+          "Even if someone shares strong personal ______, a scientific argument is only convincing when it is backed up by real facts and data.",
+          [
+            "opinions",
+            "sanctuaries",
+            "tadpoles",
+            "habitats"
+          ]
+        ],
+        [
+          "When writing a research report, you must ______ information from several different books and articles to form a complete conclusion.",
+          [
+            "synthesize",
+            "diminish",
+            "detain",
+            "interrogate"
+          ]
+        ],
+        [
+          "To make an argument fair and persuasive, a writer should address a ______—the opposing viewpoint that disagrees with their main point—and explain why it is weak.",
+          [
+            "counter claim",
+            "structure",
+            "monitoring",
+            "magnification"
+          ]
+        ],
+        [
+          "Scientific facts, statistics, and expert quotes are all types of ______ that writers use to prove their reasons are true.",
+          [
+            "evidence",
+            "opinions",
+            "audiences",
+            "predators"
+          ]
+        ],
+        [
+          "Before writing a long persuasive essay, creating an outline helps organize the ______ of your introduction, body paragraphs, and conclusion.",
+          [
+            "structure",
+            "extinction",
+            "canopy",
+            "deportation"
           ]
         ]
       ]
