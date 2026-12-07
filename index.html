@@ -510,7 +510,7 @@ h1 {
         <div class="mixer-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
             <h3 style="font-family:var(--font-display);color:#6bf57e;margin:0">🐾 隱藏傳說寵物圖鑑（達成通關里程碑自動收服！）</h3>
-            <span style="font-size:13px;color:var(--gold)" id="pet-progress-text">已收服：0 / 7 隻</span>
+            <span style="font-size:13px;color:var(--gold)" id="pet-progress-text">已收服：0 / 12 隻</span>
           </div>
           <div class="pet-grid" id="pet-list"></div>
         </div>
@@ -586,7 +586,7 @@ const R_RANK = { R: 1, SR: 2, SSR: 3, UR: 4 };
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
 // =========================================================================
-// 🐾 隱藏傳說寵物圖鑑（7 隻神獸夥伴）
+// 🐾 隱藏傳說寵物圖鑑（12 隻神獸夥伴：初階 7 隻 ＋ 各科高難度太古神獸 5 隻）
 // =========================================================================
 const PETS = [
   {
@@ -614,6 +614,12 @@ const PETS = [
     check: (st) => !!(st.eng.sword || st.eng.dragon > 0)
   },
   {
+    id: 'pet_chi', ico: '🦚', name: '文曲五色鳳',
+    hint: '【國語科】做出考前必勝之劍，或屠龍 1 次',
+    buff: '國語科榮譽＋100 積分加成',
+    check: (st) => !!(st.chi && (st.chi.sword || st.chi.dragon > 0))
+  },
+  {
     id: 'pet_fox', ico: '🦊', name: '九尾元素狐',
     hint: '【全科均衡】五科皆贏過至少 1 次考試之夜',
     buff: '每日全科制霸大獎額外 +100 積分！',
@@ -625,12 +631,37 @@ const PETS = [
     buff: '永久總積分 +1,000 分 ＆ 馴龍光環！',
     check: (st) => (st.sci.sword || st.sci.dragon > 0) && (st.hist.sword || st.hist.dragon > 0) && (st.math.sword || st.math.dragon > 0) && (st.eng.sword || st.eng.dragon > 0) && (st.chi.sword || st.chi.dragon > 0)
   },
+  // ===== 各科高難度太古神獸（Apex Tier-2 Mythical Beasts）=====
   {
-    id: 'pet_chi', ico: '🦚', name: '文曲五色鳳',
-    hint: '【國語科】做出考前必勝之劍，或屠龍 1 次',
-    buff: '國語科榮譽＋100 積分加成',
-    check: (st) => !!(st.chi && (st.chi.sword || st.chi.dragon > 0))
+    id: 'pet_sci_ex', ico: '🦖', name: '【太古】熔岩暴龍王',
+    hint: '【自然科高難度】屠龍 3 次 ＋ 做出熔岩合金劍 ＋ 累積 800 XP',
+    buff: '自然科太古霸主＋300 積分加成！',
+    check: (st) => !!(st.sci && st.sci.dragon >= 3 && st.sci.nsword && st.sci.xp >= 800)
   },
+  {
+    id: 'pet_hist_ex', ico: '🦁', name: '【太古】Nemesis 戰神獅',
+    hint: '【社會科高難度】屠龍 3 次 ＋ 做出黃金突擊步槍 ＋ 累積 800 XP',
+    buff: '社會科競技場宗師＋300 積分加成！',
+    check: (st) => !!(st.hist && st.hist.dragon >= 3 && st.hist.nsword && st.hist.xp >= 800)
+  },
+  {
+    id: 'pet_math_ex', ico: '🦄', name: '【太古】星辰天馬獸',
+    hint: '【數學科高難度】屠龍 3 次 ＋ 做出地獄神武 ＋ 累積 800 XP',
+    buff: '數學科奧林匹亞＋300 積分加成！',
+    check: (st) => !!(st.math && st.math.dragon >= 3 && st.math.nsword && st.math.xp >= 800)
+  },
+  {
+    id: 'pet_eng_ex', ico: '🐺', name: '【太古】霜月銀狼王',
+    hint: '【英語科高難度】屠龍 3 次 ＋ 做出熔岩合金劍 ＋ 累積 1,000 XP',
+    buff: '英語科傳說跑酷王＋300 積分加成！',
+    check: (st) => !!(st.eng && st.eng.dragon >= 3 && st.eng.nsword && st.eng.xp >= 1000)
+  },
+  {
+    id: 'pet_chi_ex', ico: '🐯', name: '【太古】白虎文心尊',
+    hint: '【國語科高難度】屠龍 3 次 ＋ 做出地獄神武 ＋ 累積 800 XP',
+    buff: '國語科翰林學士＋300 積分加成！',
+    check: (st) => !!(st.chi && st.chi.dragon >= 3 && st.chi.nsword && st.chi.xp >= 800)
+  }
 ];
 
 // =========================================================================
@@ -834,11 +865,11 @@ function calcMyStats() {
   let allClearCount = 0;
 
   const subProgress = {
-    sci:  { wins: 0, dragon: 0, sword: false },
-    hist: { wins: 0, dragon: 0, sword: false },
-    math: { wins: 0, dragon: 0, sword: false },
-    eng:  { wins: 0, dragon: 0, sword: false },
-    chi:  { wins: 0, dragon: 0, sword: false }
+    sci:  { xp: 0, wins: 0, dragon: 0, sword: false, nsword: false },
+    hist: { xp: 0, wins: 0, dragon: 0, sword: false, nsword: false },
+    math: { xp: 0, wins: 0, dragon: 0, sword: false, nsword: false },
+    eng:  { xp: 0, wins: 0, dragon: 0, sword: false, nsword: false },
+    chi:  { xp: 0, wins: 0, dragon: 0, sword: false, nsword: false }
   };
   const keyToShort = {
     'exam-brawl-g5-s1-sci': 'sci',
@@ -849,13 +880,14 @@ function calcMyStats() {
   };
 
   const questPillsHtml = SUBJECTS.map(sub => {
-    let cxp = 0, cwins = 0, cdragon = 0, dayN = 0, dayOk = 0, hasSword = false;
+    let cxp = 0, cwins = 0, cdragon = 0, dayN = 0, dayOk = 0, hasSword = false, hasNsword = false;
     try {
       const raw = localStorage.getItem(sub.key);
       if (raw) {
         const d = JSON.parse(raw);
         cxp = d.xp || 0; cwins = d.wins || 0; cdragon = d.dragon || 0;
         hasSword = !!(d.made && d.made.sword);
+        hasNsword = !!(d.made && d.made.nsword);
         if (d.days && d.days[td]) {
           dayN = d.days[td].n || 0;
           dayOk = d.days[td].ok || 0;
@@ -864,7 +896,7 @@ function calcMyStats() {
     } catch (e) {}
 
     const sk = keyToShort[sub.key];
-    if (sk) subProgress[sk] = { wins: cwins, dragon: cdragon, sword: hasSword };
+    if (sk) subProgress[sk] = { xp: cxp, wins: cwins, dragon: cdragon, sword: hasSword, nsword: hasNsword };
 
     xp += cxp; wins += cwins; dragon += cdragon;
 
@@ -899,10 +931,13 @@ function calcMyStats() {
     localStorage.setItem(EQ_PET_KEY, eqPetId);
   }
 
-  // 計算寵物永久積分加成
+  // 計算寵物永久積分加成（初階各科神獸 +100、太古高難度神獸 +300、終界紫晶幼龍 +1000）
   let petBonusScore = 0;
   ['pet_sci', 'pet_hist', 'pet_math', 'pet_eng', 'pet_chi'].forEach(pid => {
     if (unlockedPets.some(p => p.id === pid)) petBonusScore += 100;
+  });
+  ['pet_sci_ex', 'pet_hist_ex', 'pet_math_ex', 'pet_eng_ex', 'pet_chi_ex'].forEach(pid => {
+    if (unlockedPets.some(p => p.id === pid)) petBonusScore += 300;
   });
   if (unlockedPets.some(p => p.id === 'pet_dragon')) petBonusScore += 1000;
 
