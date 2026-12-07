@@ -582,6 +582,58 @@ const SUBJECTS = [
   { key: 'exam-brawl-g5-s1-chi',  bank: 'g5_s1_chinese', short: '📚 國語', pillId: 'stamina-chi',  name: '📚 五上國語（文字冒險）' }
 ];
 
+// =========================================================================
+// 🛡️ 三層防髒話與不雅字詞過濾器（中英文＋諧音＋符號變形防繞過）
+// =========================================================================
+const BAD_WORDS = [
+  // 英文常見不雅字與縮寫
+  'fuck', 'fuk', 'fck', 'fuq', 'fux', 'shit', 'sh1t', 'bitch', 'btch',
+  'asshole', 'a55hole', 'dick', 'cock', 'c0ck', 'pussy', 'nigger', 'nigga',
+  'faggot', 'fag', 'porn', 'p0rn', 'sex', 'cunt', 'slut', 'whore',
+  'retard', 'stfu', 'wtf', 'milf', 'motherfucker', 'mfker', 'bastard',
+  'penis', 'vagina', 'boobs', 'tits', 'anal', 'rape', 'nazi', 'hitler',
+  // 中文常見髒話、人身攻擊與諧音
+  '幹你', '幹妳', '幹林', '幹您', '操你', '操妳', '肏', '靠北', '靠腰', '靠夭',
+  '白癡', '白痴', '智障', '低能', '腦殘', '腦弱', '垃圾', '去死', '死全家',
+  '機掰', '雞掰', '擊敗', '機車', '三小', '沙小', '啥小', '媽的', '他媽', '她媽',
+  '王八蛋', '混蛋', '畜生', '賤人', '婊子', '妓女', '屁眼', '雞雞', '懶覺', 'LP'
+];
+
+function normalizeNameForCheck(raw) {
+  let s = String(raw || '').toLowerCase();
+  // 去除所有空白、標點符號、底線與特殊分隔符（防 f.u.c.k / f u c k / f*ck）
+  s = s.replace(/[\s\p{P}\p{S}_]+/gu, '');
+  // 常見數字與符號替換還原
+  s = s
+    .replace(/0/g, 'o')
+    .replace(/[1!|]/g, 'i')
+    .replace(/3/g, 'e')
+    .replace(/4/g, 'a')
+    .replace(/[@]/g, 'a')
+    .replace(/[5$]/g, 's')
+    .replace(/7/g, 't')
+    .replace(/8/g, 'b');
+  return s;
+}
+
+function hasProfanity(name) {
+  const rawLower = String(name || '').toLowerCase();
+  const cleaned = normalizeNameForCheck(name);
+  if (!cleaned) return false;
+  return BAD_WORDS.some(w => {
+    const nw = normalizeNameForCheck(w);
+    return (nw && cleaned.includes(nw)) || rawLower.includes(w.toLowerCase());
+  });
+}
+
+function maskBadName(displayStr) {
+  const base = String(displayStr || '').replace(/^\[[^\]]+\]\s*/, '').trim();
+  if (hasProfanity(base)) {
+    return displayStr.replace(base, '小勇士（名稱已過濾）');
+  }
+  return displayStr;
+}
+
 const R_RANK = { R: 1, SR: 2, SSR: 3, UR: 4 };
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
@@ -591,31 +643,31 @@ const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + St
 const PETS = [
   {
     id: 'pet_sci', ico: '🐸', name: '煉金毒箭蛙',
-    hint: '【自然科】做出考前必勝之劍，或屠龍 1 次',
+    hint: '在【自然科】合成台做出考前必勝之劍，或屠龍 1 次',
     buff: '自然科榮譽＋100 積分加成',
     check: (st) => !!(st.sci.sword || st.sci.dragon > 0)
   },
   {
     id: 'pet_hist', ico: '🦅', name: '山海守護鷹',
-    hint: '【社會科】做出考前必勝之劍，或屠龍 1 次',
+    hint: '在【社會科】軍火庫做出 Nemesis 傳說狙擊槍，或屠龍 1 次',
     buff: '社會科榮譽＋100 積分加成',
     check: (st) => !!(st.hist.sword || st.hist.dragon > 0)
   },
   {
     id: 'pet_math', ico: '🤖', name: '幾何魔方靈',
-    hint: '【數學科】做出考前必勝之劍，或屠龍 1 次',
+    hint: '在【數學科】合成台做出考前必勝之劍，或屠龍 1 次',
     buff: '數學科榮譽＋100 積分加成',
     check: (st) => !!(st.math.sword || st.math.dragon > 0)
   },
   {
     id: 'pet_eng', ico: '🦉', name: '霍格華茲雪鴞',
-    hint: '【英語科】做出英語滿分聖劍，或屠龍 1 次',
+    hint: '在【英語科】商店做出英語滿分傳說劍，或屠龍 1 次',
     buff: '英語科榮譽＋100 積分加成',
     check: (st) => !!(st.eng.sword || st.eng.dragon > 0)
   },
   {
     id: 'pet_chi', ico: '🦚', name: '文曲五色鳳',
-    hint: '【國語科】做出考前必勝之劍，或屠龍 1 次',
+    hint: '在【國語科】合成台做出考前必勝之劍，或屠龍 1 次',
     buff: '國語科榮譽＋100 積分加成',
     check: (st) => !!(st.chi && (st.chi.sword || st.chi.dragon > 0))
   },
@@ -838,6 +890,10 @@ const TITLE_POOL = [
 // 所有抽卡池 ID 已靜態去重完畢（100 × 100 × 100 = 1,000,000 種組合）
 
 let playerName = localStorage.getItem(PLAYER_KEY) || '';
+if (playerName && hasProfanity(playerName)) {
+  playerName = '';
+  localStorage.removeItem(PLAYER_KEY);
+}
 let ownedW = JSON.parse(localStorage.getItem(OWNED_W_KEY) || '["w1"]');
 let ownedS = JSON.parse(localStorage.getItem(OWNED_S_KEY) || '["s1"]');
 let ownedT = JSON.parse(localStorage.getItem(OWNED_T_KEY) || '["t_r1"]');
@@ -1017,6 +1073,10 @@ document.getElementById('open-name-modal').addEventListener('click', () => {
 document.getElementById('save-name-btn').addEventListener('click', () => {
   const val = document.getElementById('name-input').value.trim();
   if (!val) return alert('請輸入勇士名稱喔！');
+  if (hasProfanity(val)) {
+    alert('⚠️ 名字包含不雅或攻擊性字詞，請換一個有禮貌的勇士名稱喔！');
+    return;
+  }
   playerName = val;
   localStorage.setItem(PLAYER_KEY, playerName);
   updateProfileUI();
@@ -1187,6 +1247,10 @@ document.getElementById('close-rw-btn').addEventListener('click', () => {
 // 3. 排行榜讀寫（含同人分身自動合併去重與寵物展示）
 async function syncScore(showToast = false) {
   calcMyStats();
+  if (playerName && hasProfanity(playerName)) {
+    playerName = '';
+    localStorage.removeItem(PLAYER_KEY);
+  }
   const baseName = playerName || '五年級勇士';
   const info = getComboInfo();
   const activePet = unlockedPets.find(p => p.id === eqPetId);
@@ -1275,7 +1339,7 @@ async function renderLeaderboard() {
       <div class="rank-left">
         <div class="rank-num ${cls}">${medal}</div>
         <div>
-          <div class="rank-name">${parseBoardName(p.name)} ${isMe ? '<span style="font-size:12px;color:#6bf57e">(你)</span>' : ''}</div>
+          <div class="rank-name">${parseBoardName(maskBadName(p.name))} ${isMe ? '<span style="font-size:12px;color:#6bf57e">(你)</span>' : ''}</div>
           <div class="rank-sub">累積 ${p.xp} XP ・ 勝場 ${p.wins} ・ 屠龍 ${p.dragon} 次</div>
         </div>
       </div>
