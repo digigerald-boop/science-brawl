@@ -631,14 +631,35 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
       if (!tried) { noteWrong(k, q); updateCombo(false); save(); hud(); }
       if (!tried && opts.onFirstWrong) opts.onFirstWrong();
       tried = true;
-      if (opts.strict) { finishWrong(t); } else hint(t);
+      // 單次作答制：答錯直接結束本題、鎖定選項並強制看解析 3 秒
+      finishWrong(t);
     };
     const finishWrong = (explain) => {
       if (finished) return; finished = true; clearInterval(tid);
-      const box = $(`<div class="fb oops pop"><b>${rnd(UI.wrong)}</b> ${explain}<div style="margin-top:4px;color:#ffb3a8;font-size:14px">💨 連勝火焰熄滅了，加油重新點燃！</div></div>`);
-      const nx = $(`<button class="btn" style="margin-top:8px">${opts.next || '繼續'}</button>`);
-      nx.addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); m.remove(); cb(false); });
-      box.append($('<br>'), nx); fb.replaceChildren(box); nx.focus({ preventScroll: true });
+      m.querySelectorAll('.choice, .btn.skill').forEach(btn => { btn.disabled = true; });
+      const nextLabel = opts.next || '我懂了，繼續';
+      const box = $(`<div class="fb oops pop"><b>${rnd(UI.wrong)}</b> ${explain}<div style="margin-top:4px;color:#ffb3a8;font-size:14px">💨 本題未獲得獎勵，連勝歸零並已收入「📖 錯題本」！</div></div>`);
+      let waitSec = 3;
+      const nx = $(`<button class="btn" style="margin-top:8px" disabled>⏳ 請先看解析 ${waitSec} 秒...</button>`);
+      const cdTimer = setInterval(() => {
+        waitSec--;
+        if (waitSec > 0) {
+          nx.textContent = `⏳ 請先看解析 ${waitSec} 秒...`;
+        } else {
+          clearInterval(cdTimer);
+          nx.disabled = false;
+          nx.textContent = nextLabel;
+          nx.focus({ preventScroll: true });
+        }
+      }, 1000);
+      nx.addEventListener('click', () => {
+        if (nx.disabled) return;
+        clearInterval(cdTimer);
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        m.remove();
+        cb(false);
+      });
+      box.append($('<br>'), nx); fb.replaceChildren(box);
     };
     if (chs && S.sk > 0 && !(chs.sk === 'time' && !opts.time) && !(chs.sk === 'double' && opts.night)) {
       const sb = $(`<button class="btn skill">${chs.ico} ${chs.skn}（剩 ${S.sk}）</button>`);
@@ -678,12 +699,12 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
       bo.addEventListener('click', () => {
         if (finished) return;
         if (isTrue) { bo.classList.add('right'); finish(explain); }
-        else { bo.classList.add('wrong'); fail(opts.strict ? explain : '再仔細看看這句話，是不是有哪裡怪怪的？'); }
+        else { bo.classList.add('wrong'); fail(explain); }
       });
       bx.addEventListener('click', () => {
         if (finished) return;
         if (!isTrue) { bx.classList.add('right'); finish(explain); }
-        else { bx.classList.add('wrong'); fail(opts.strict ? explain : '這句其實是對的，沒有被偷換字喔！'); }
+        else { bx.classList.add('wrong'); fail(explain); }
       });
     } else {
       const [qq, ops] = q.d; const right = ops[0]; reveal = `答案是「${right}」。`;
@@ -698,7 +719,17 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
       if (/錯誤|不是|沒有|無法|不會/.test(qq)) area.append($('<p class="note">⚠ 反向題！每個選項先想 ○ 還是 ✕。</p>'));
       const box = $('<div class="choices"></div>');
       shuffle(ops).forEach(o => { const b = $('<button class="choice"></button>'); b.textContent = o;
-        b.addEventListener('click', () => { if (finished) return; if (o === right) { b.classList.add('right'); finish(`答案是「${right}」。`); } else { b.classList.add('wrong'); fail(opts.strict ? `答案是「${right}」。` : '再看一次題目在問什麼。'); } });
+        b.addEventListener('click', () => {
+          if (finished) return;
+          if (o === right) {
+            b.classList.add('right');
+            finish(`答案是「${right}」。`);
+          } else {
+            b.classList.add('wrong');
+            [...box.querySelectorAll('.choice')].forEach(x => { if (x.textContent === right) x.classList.add('right'); });
+            fail(`正確答案是「<b>${right}</b>」。`);
+          }
+        });
         box.append(b); });
       area.append(box);
     }
@@ -811,11 +842,12 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
         b.addEventListener('click', () => {
           SFX.dig();
           if (c.cr) return boom(c);
-          ask(c.k, pickQ(c.k), (first, isDouble) => {
+          ask(c.k, pickQ(c.k), (ok, isDouble) => {
+            if (!ok) { render(); return; }
             c.gone = true;
-            const crit = first && S.made.axolotl && Math.random() < 0.35;
-            const gain = (first ? 2 : 1) + (S.ch === 'fox' ? 1 : 0) + (crit ? 2 : 0) + (isDouble ? 2 : 0);
-            S.inv[c.k] += gain; addXp(first ? 15 : 8); save();
+            const crit = S.made.axolotl && Math.random() < 0.35;
+            const gain = 2 + (S.ch === 'fox' ? 1 : 0) + (crit ? 2 : 0) + (isDouble ? 2 : 0);
+            S.inv[c.k] += gain; addXp(15); save();
             drop(`<i style="background:${oreIcon(c.k)} center/100% 100%"></i>${crit ? '🦎 幸運暴擊！' : ''}${isDouble ? '🦊 雙倍採集！' : ''}+${gain} ${T[c.k].ore}`); render();
           }, { onFirstWrong: () => { c.hp = 0; S.wrongLog.push(c.k); save(); } });
         });
@@ -887,9 +919,10 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
       const b = $(`<button class="blk ${c.gone ? 'gone' : ''}" aria-label="${c.gone ? '已挖空' : T[c.e.k].name}"></button>`);
       if (!c.gone) {
         b.style.background = `${oreTex(c.e.k, c.seed)} center/100% 100%`;
-        b.addEventListener('click', () => ask(c.e.k, { type: c.e.type, d: c.e.d }, (first) => {
+        b.addEventListener('click', () => ask(c.e.k, { type: c.e.type, d: c.e.d }, (ok) => {
+          if (!ok) { render(); return; }
           c.gone = true;
-          if (first) { S.inv[c.e.k] += 2; addXp(12); drop(`<i style="background:${oreIcon(c.e.k)} center/100% 100%"></i>+2 ${T[c.e.k].ore}`); }
+          S.inv[c.e.k] += 2; addXp(12); drop(`<i style="background:${oreIcon(c.e.k)} center/100% 100%"></i>+2 ${T[c.e.k].ore}`);
           if (WG.every(x => x.gone)) { KEYS.forEach(k => S.inv[k]++); addXp(40); drop('⚒ 弱點礦區清空！每種礦 +1'); }
           save(); render();
         }, { header: '⚒ 弱點礦區 ' }));
