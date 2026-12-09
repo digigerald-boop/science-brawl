@@ -563,6 +563,7 @@ h1 {
 const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbxyUj_3L-HI0dX1jhOHHcLLCNvr_kLOxSsr9g-mgwRWwsWslVF08km8_DOM7gL3aQYe/exec";
 
 const PLAYER_KEY = 'brawl-player-name';
+const PLAYER_UUID_KEY = 'brawl-player-uuid';
 const LOCAL_BOARD_KEY = 'brawl-local-leaderboard';
 const BOX_KEY = 'brawl-mystery-boxes';
 const BONUS_SCORE_KEY = 'brawl-bonus-score';
@@ -889,6 +890,11 @@ const TITLE_POOL = [
 
 // 所有抽卡池 ID 已靜態去重完畢（100 × 100 × 100 = 1,000,000 種組合）
 
+let playerId = localStorage.getItem(PLAYER_UUID_KEY);
+if (!playerId) {
+  playerId = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  localStorage.setItem(PLAYER_UUID_KEY, playerId);
+}
 let playerName = localStorage.getItem(PLAYER_KEY) || '';
 if (playerName && hasProfanity(playerName)) {
   playerName = '';
@@ -1077,11 +1083,12 @@ document.getElementById('save-name-btn').addEventListener('click', () => {
     alert('⚠️ 名字包含不雅或攻擊性字詞，請換一個有禮貌的勇士名稱喔！');
     return;
   }
+  const prevName = playerName;
   playerName = val;
   localStorage.setItem(PLAYER_KEY, playerName);
   updateProfileUI();
   document.getElementById('name-modal').hidden = true;
-  syncScore(false);
+  syncScore(false, prevName);
 });
 
 // 2. 三池抽卡、混搭工作台與隱藏寵物圖鑑渲染
@@ -1244,8 +1251,8 @@ document.getElementById('close-rw-btn').addEventListener('click', () => {
   document.getElementById('reward-modal').hidden = true;
 });
 
-// 3. 排行榜讀寫（含同人分身自動合併去重與寵物展示）
-async function syncScore(showToast = false) {
+// 3. 排行榜讀寫（含永久裝置 ID 綁定、改名覆蓋舊名字與自動去重）
+async function syncScore(showToast = false, oldBaseName = '') {
   calcMyStats();
   if (playerName && hasProfanity(playerName)) {
     playerName = '';
@@ -1256,10 +1263,13 @@ async function syncScore(showToast = false) {
   const activePet = unlockedPets.find(p => p.id === eqPetId);
   const petTag = activePet ? `${activePet.ico} ` : '';
   const fullNameWithTag = `[${info.maxR}|${petTag}${info.label}] ${baseName}`;
+  const stripTag = str => String(str || '').replace(/^\[[^\]]+\]\s*/, '').trim();
 
   const entry = {
+    playerId: playerId,
     name: fullNameWithTag,
     rawName: baseName,
+    oldName: (oldBaseName && oldBaseName !== baseName) ? oldBaseName : '',
     score: myStats.score,
     xp: myStats.xp,
     wins: myStats.wins,
@@ -1269,13 +1279,15 @@ async function syncScore(showToast = false) {
 
   let board = [];
   try { board = JSON.parse(localStorage.getItem(LOCAL_BOARD_KEY)) || []; } catch (e) {}
-  const idx = board.findIndex(x => (x.rawName || x.name) === baseName);
-  if (idx >= 0) {
-    if (entry.score >= board[idx].score) board[idx] = entry;
-    else board[idx].name = fullNameWithTag;
-  } else {
-    board.push(entry);
-  }
+  // 移除本機排行榜中屬於同一 playerId 或舊名字的分身紀錄
+  board = board.filter(x => {
+    if (x.playerId && x.playerId === playerId) return false;
+    const b = x.rawName || stripTag(x.name);
+    if (b === baseName) return false;
+    if (oldBaseName && b === oldBaseName) return false;
+    return true;
+  });
+  board.push(entry);
   localStorage.setItem(LOCAL_BOARD_KEY, JSON.stringify(board));
 
   if (CLOUD_API_URL) {
@@ -1316,15 +1328,16 @@ async function renderLeaderboard() {
     }
   }
 
-  // 自動合併同一位小朋友的舊稱號分身，只保留最新/最高分紀錄
+  // 自動合併同一位小朋友的舊名字與舊稱號分身（優先依 playerId 辨識，其次依名字去重）
   const stripTag = str => String(str || '').replace(/^\[[^\]]+\]\s*/, '').trim();
   const dedupMap = new Map();
   board.forEach(item => {
     const base = stripTag(item.name);
     if (!base) return;
-    const prev = dedupMap.get(base);
+    const uniqueKey = item.playerId ? ('id:' + item.playerId) : ('name:' + base);
+    const prev = dedupMap.get(uniqueKey);
     if (!prev || Number(item.score) >= Number(prev.score)) {
-      dedupMap.set(base, item);
+      dedupMap.set(uniqueKey, item);
     }
   });
   board = Array.from(dedupMap.values());
