@@ -560,6 +560,83 @@ h1 {
 </div>
 
 <script>
+// =========================================================================
+// 🌙 深夜宵禁結界（比對網路 UTC 標準時間換算台灣時間 UTC+8，每天 22:30 ~ 06:30 強制休館）
+// =========================================================================
+let netTimeOffsetMs = 0; // 網路標準時間與本機時鐘的誤差毫秒數
+
+async function syncNetworkClock() {
+  // 1. 優先向同網域伺服器（GitHub Pages）發送 HEAD 請求讀取 HTTP Date（UTC 標準時間，無跨域限制且穩定）
+  try {
+    const t0 = Date.now();
+    const res = await fetch(location.pathname + '?_t=' + t0, { method: 'HEAD', cache: 'no-store' });
+    const dateHdr = res.headers.get('Date');
+    if (dateHdr) {
+      const serverUtcMs = Date.parse(dateHdr);
+      if (!isNaN(serverUtcMs)) {
+        const rtt = Date.now() - t0;
+        netTimeOffsetMs = (serverUtcMs + rtt / 2) - Date.now();
+        return;
+      }
+    }
+  } catch (e) {}
+
+  // 2. 備援：若本機以 file:// 開啟，改向公開網路時間 API 取得 UTC 時間
+  try {
+    const t0 = Date.now();
+    const res = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=UTC', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.dateTime) {
+        const serverUtcMs = Date.parse(data.dateTime + 'Z');
+        if (!isNaN(serverUtcMs)) {
+          const rtt = Date.now() - t0;
+          netTimeOffsetMs = (serverUtcMs + rtt / 2) - Date.now();
+        }
+      }
+    }
+  } catch (e) {}
+}
+
+function getTaiwanMinutesFromUtc() {
+  // 以校準後的 UTC 毫秒數加上 8 小時（UTC+8 台灣時間），完全不受裝置手動改時鐘或改時區影響
+  const trueUtcMs = Date.now() + netTimeOffsetMs;
+  const twDate = new Date(trueUtcMs + 8 * 3600 * 1000);
+  return twDate.getUTCHours() * 60 + twDate.getUTCMinutes();
+}
+
+function enforceCurfew() {
+  const mins = getTaiwanMinutesFromUtc();
+  const isNightCurfew = (mins >= 22 * 60 + 30) || (mins < 6 * 60 + 30);
+  const existing = document.getElementById('curfew-overlay');
+  if (isNightCurfew) {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (!existing) {
+      const overlay = document.createElement('div');
+      overlay.id = 'curfew-overlay';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 30%,#2d1b69,#09061c 80%);color:#fff;display:grid;place-items:center;padding:24px;text-align:center;font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;';
+      overlay.innerHTML = `
+        <div style="max-width:440px;background:#252759;border:4px solid #09061c;border-radius:22px;padding:28px 22px;box-shadow:0 8px 0 #09061c;display:grid;gap:14px;">
+          <div style="font-size:64px;line-height:1;">🌙💤</div>
+          <h2 style="margin:0;color:#ffd400;font-size:28px;text-shadow:2px 2px 0 #09061c;">競技場深夜休館中！</h2>
+          <p style="margin:0;color:#b8c2ff;font-size:16px;line-height:1.6;">
+            現在台灣標準時間已超過 <b style="color:#ff5e7e;">晚上 10:30</b> 囉！<br>
+            所有礦坑、競技場與魔王塔都已關閉補給，<br>
+            快去刷牙睡覺養足精神，明天早上 <b style="color:#3ce858;">06:30</b> 再來衝榜！
+          </p>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
+  } else if (existing) {
+    existing.remove();
+  }
+}
+
+syncNetworkClock().then(enforceCurfew);
+enforceCurfew();
+setInterval(() => { syncNetworkClock().then(enforceCurfew); }, 60000);
+
 const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbxyUj_3L-HI0dX1jhOHHcLLCNvr_kLOxSsr9g-mgwRWwsWslVF08km8_DOM7gL3aQYe/exec";
 
 const PLAYER_KEY = 'brawl-player-name';
@@ -1359,7 +1436,11 @@ async function syncScore(showToast = false, oldBaseName = '') {
     xp: myStats.xp,
     wins: myStats.wins,
     dragon: myStats.dragon,
-    updated: new Date().toLocaleDateString('zh-TW')
+    updated: (() => {
+      const tw = new Date(Date.now() + netTimeOffsetMs + 8 * 3600 * 1000);
+      const pad = n => String(n).padStart(2, '0');
+      return `${tw.getUTCFullYear()}/${pad(tw.getUTCMonth() + 1)}/${pad(tw.getUTCDate())} ${pad(tw.getUTCHours())}:${pad(tw.getUTCMinutes())}`;
+    })()
   };
 
   let board = [];
