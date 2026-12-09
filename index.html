@@ -343,7 +343,7 @@ h1 {
 
 <div class="wrap">
   <div class="hero">
-    <span class="hero-tag">⚔️ 124武器 × ⚡ 100狀態 × 🏅 124稱號 ＝ 153萬種傳說組合！</span>
+    <span class="hero-tag">⚔️ 156武器 × ⚡ 123狀態 × 🏅 155稱號 ＝ 297萬種傳說組合！</span>
     <h1>知識大亂鬥</h1>
     <p class="sub">每科每天前 30 題享滿額獎勵，五科各答對 10 題直接領全制霸大獎！</p>
   </div>
@@ -486,19 +486,19 @@ h1 {
         <div class="mixer-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
             <h3 style="font-family:var(--font-display);color:var(--gold);margin:0" id="mixer-title">🎨 專屬頭銜自由混搭台（共 1,000,000 種組合）</h3>
-            <span style="font-size:12px;color:var(--dim)" id="collect-stats">已收集：武器 1/124 ・ 狀態 1/100 ・ 稱號 1/124</span>
+            <span style="font-size:12px;color:var(--dim)" id="collect-stats">已收集：武器 1/156 ・ 狀態 1/123 ・ 稱號 1/155</span>
           </div>
           <div class="mixer-slots">
             <div class="slot-card">
-              <span style="font-size:13px;color:#6bf57e">⚔️ 1. 武器／樂器（已解鎖 <b id="cnt-w">1</b>/124）</span>
+              <span style="font-size:13px;color:#6bf57e">⚔️ 1. 武器／樂器（已解鎖 <b id="cnt-w">1</b>/156）</span>
               <select class="slot-select" id="sel-weapon"></select>
             </div>
             <div class="slot-card">
-              <span style="font-size:13px;color:#5ea8ff">⚡ 2. 狀態詞綴（已解鎖 <b id="cnt-s">1</b>/100）</span>
+              <span style="font-size:13px;color:#5ea8ff">⚡ 2. 狀態詞綴（已解鎖 <b id="cnt-s">1</b>/123）</span>
               <select class="slot-select" id="sel-status"></select>
             </div>
             <div class="slot-card">
-              <span style="font-size:13px;color:#ffd400">🏅 3. 榮譽稱號（已解鎖 <b id="cnt-t">1</b>/124）</span>
+              <span style="font-size:13px;color:#ffd400">🏅 3. 榮譽稱號（已解鎖 <b id="cnt-t">1</b>/155）</span>
               <select class="slot-select" id="sel-title"></select>
             </div>
           </div>
@@ -786,6 +786,28 @@ const WEAPON_POOL = [
   { id: 'w_jp_ur1',  r: 'UR',  name: '天叢雲劍（草薙劍）', w: 2 },  { id: 'w_jp_ur2',  r: 'UR',  name: '十拳劍',             w: 2 },
   { id: 'w_jp_ur3',  r: 'UR',  name: '八咫鏡神盾',         w: 2 },  { id: 'w_jp_ur4',  r: 'UR',  name: '八尺瓊勾玉權杖',     w: 2 },
   { id: 'w_jp_ur5',  r: 'UR',  name: '天沼矛',             w: 2 },  { id: 'w_jp_ur6',  r: 'UR',  name: '布都御魂神劍',       w: 2 }
+,
+  // ===== 臺灣山海神話＆鄭氏時期神兵系列（21 種） =====
+  { id: 'w_tw_r1',   r: 'R',   name: '八仙洞打製砍砸器',     w: 12 }, { id: 'w_tw_r2',   r: 'R',   name: '大坌坑粗繩紋陶罐',     w: 12 },
+  { id: 'w_tw_r3',   r: 'R',   name: '竹籠茨防洪竹矛',       w: 12 }, { id: 'w_tw_r4',   r: 'R',   name: '劍獅鎮水盾牌',         w: 12 },
+  { id: 'w_tw_r5',   r: 'R',   name: '埤塘灌溉水車',         w: 12 },
+  { id: 'w_tw_sr1',  r: 'SR',  name: '達悟族船眼拼板舟槳',   w: 8 },  { id: 'w_tw_sr2',  r: 'SR',  name: '魯凱族雙管鼻笛',       w: 8 },
+  { id: 'w_tw_sr3',  r: 'SR',  name: '賽夏族臀鈴戰鼓',       w: 8 },  { id: 'w_tw_sr4',  r: 'SR',  name: '泰雅族口簧琴',         w: 8 },
+  { id: 'w_tw_sr5',  r: 'SR',  name: '新港文書鵝毛筆',       w: 8 },  { id: 'w_tw_sr6',  r: 'SR',  name: '邵族石板杵音長杵',     w: 8 },
+  { id: 'w_tw_ssr1', r: 'SSR', name: '紅毛塗城牆重錘',       w: 4 },  { id: 'w_tw_ssr2', r: 'SSR', name: '十三行煉鐵戰斧',       w: 4 },
+  { id: 'w_tw_ssr3', r: 'SSR', name: '熱蘭遮城紅夷大砲',     w: 4 },  { id: 'w_tw_ssr4', r: 'SSR', name: '泰雅族祖靈獵刀',       w: 4 },
+  { id: 'w_tw_ssr5', r: 'SSR', name: '布農族八部合音共鳴琴', w: 4 },
+  { id: 'w_tw_ur1',  r: 'UR',  name: '射日英雄神弓',         w: 2 },  { id: 'w_tw_ur2',  r: 'UR',  name: '鄭成功鹿耳門艦砲',     w: 2 },
+  { id: 'w_tw_ur3',  r: 'UR',  name: '卑南人獸形玉玦權杖',   w: 2 },  { id: 'w_tw_ur4',  r: 'UR',  name: '百步蛇祖靈木雕盾',     w: 2 },
+  { id: 'w_tw_ur5',  r: 'UR',  name: '大肚王國連弩',         w: 2 },
+  // ===== 荷西大航海時代・西洋神兵與航海重砲系列（11 種） =====
+  { id: 'w_eu_r1',   r: 'R',   name: '梅花鹿皮防禦盾',       w: 12 }, { id: 'w_eu_r2',   r: 'R',   name: '荷蘭黃牛犁田鋤',       w: 12 },
+  { id: 'w_eu_sr1',  r: 'SR',  name: '大航海黃銅星盤',       w: 8 },  { id: 'w_eu_sr2',  r: 'SR',  name: '紅毛番單筒望遠鏡',     w: 8 },
+  { id: 'w_eu_sr3',  r: 'SR',  name: '雙語契約鵝毛筆',       w: 8 },
+  { id: 'w_eu_ssr1', r: 'SSR', name: '西班牙騎士細劍',       w: 4 },  { id: 'w_eu_ssr2', r: 'SSR', name: '荷蘭東印度火繩槍',     w: 4 },
+  { id: 'w_eu_ssr3', r: 'SSR', name: '基隆諸聖教堂聖杖',     w: 4 },
+  { id: 'w_eu_ur1',  r: 'UR',  name: '東印度蓋倫戰艦砲',     w: 2 },  { id: 'w_eu_ur2',  r: 'UR',  name: '熱蘭遮棱堡巨砲',       w: 2 },
+  { id: 'w_eu_ur3',  r: 'UR',  name: '聖多明哥紅毛火砲',     w: 2 }
 ];
 
 // =========================================================================
@@ -843,6 +865,21 @@ const STATUS_POOL = [
   { id: 's60',  r: 'UR',  name: '全服無敵的',             w: 2 },  { id: 's61',  r: 'UR',  name: '奇跡覺醒的',             w: 2 },
   { id: 's62',  r: 'UR',  name: '七彩無敵星狀態的',       w: 2 },  { id: 's63',  r: 'UR',  name: '主宰戰場的',             w: 2 },
   { id: 's64',  r: 'UR',  name: '集齊死神聖物的',         w: 2 }
+,
+  // ===== 臺灣特色地理與歷史情境狀態詞綴（13 種） =====
+  { id: 's_tw_r1',   r: 'R',   name: '迎著新竹九降風的',         w: 12 }, { id: 's_tw_r2',   r: 'R',   name: '躲在蘭嶼地下屋避颱風的',   w: 12 },
+  { id: 's_tw_r3',   r: 'R',   name: '在八堡圳旁引水灌溉的',     w: 12 }, { id: 's_tw_r4',   r: 'R',   name: '沿著曾文溪扛起竹籠茨的',   w: 12 },
+  { id: 's_tw_r5',   r: 'R',   name: '在桃園埤塘邊巡邏的',       w: 12 }, { id: 's_tw_r6',   r: 'R',   name: '在七股鹽田曬海鹽的',       w: 12 },
+  { id: 's_tw_sr1',  r: 'SR',  name: '在清水斷崖眺望太平洋的',   w: 8 },  { id: 's_tw_sr2',  r: 'SR',  name: '剛跨過祖靈祭火堆的',       w: 8 },
+  { id: 's_tw_ssr1', r: 'SSR', name: '在鹿耳門漲潮突襲的',       w: 4 },  { id: 's_tw_ssr2', r: 'SSR', name: '鎮守臺南熱蘭遮城頭的',     w: 4 },
+  { id: 's_tw_ur1',  r: 'UR',  name: '乘著黑潮破浪的',           w: 2 },  { id: 's_tw_ur2',  r: 'UR',  name: '橫越歐亞板塊交界的',       w: 2 },
+  { id: 's_tw_ur3',  r: 'UR',  name: '登上玉山主峰之巔的',       w: 2 },
+  // ===== 荷西大航海時代・情境狀態詞綴（10 種） =====
+  { id: 's_eu_r1',   r: 'R',   name: '剛在基隆和平島登陸的',     w: 12 }, { id: 's_eu_r2',   r: 'R',   name: '在淡水紅毛城瞭望的',       w: 12 },
+  { id: 's_eu_r3',   r: 'R',   name: '牽著荷蘭黃牛耕田的',       w: 12 }, { id: 's_eu_r4',   r: 'R',   name: '用紅毛塗修築城牆的',       w: 12 },
+  { id: 's_eu_sr1',  r: 'SR',  name: '在臺江內海搶灘的',         w: 8 },  { id: 's_eu_sr2',  r: 'SR',  name: '在三貂角發現新航線的',     w: 8 },
+  { id: 's_eu_ssr1', r: 'SSR', name: '高呼 Ilha Formosa 的',     w: 4 },  { id: 's_eu_ssr2', r: 'SSR', name: '手握新港文書契約的',       w: 4 },
+  { id: 's_eu_ur1',  r: 'UR',  name: '繞過非洲好望角的',         w: 2 },  { id: 's_eu_ur2',  r: 'UR',  name: '駕駛東印度蓋倫帆船的',     w: 2 }
 ];
 
 // =========================================================================
@@ -914,6 +951,26 @@ const TITLE_POOL = [
   { id: 't_jp_ur1',  r: 'UR',  name: '第六天魔王',         w: 2 },  { id: 't_jp_ur2',  r: 'UR',  name: '高天原主宰者',       w: 2 },
   { id: 't_jp_ur3',  r: 'UR',  name: '八岐大蛇降臨',       w: 2 },  { id: 't_jp_ur4',  r: 'UR',  name: '天下布武霸王',       w: 2 },
   { id: 't_jp_ur5',  r: 'UR',  name: '天照大神化身',       w: 2 },  { id: 't_jp_ur6',  r: 'UR',  name: '須佐之男命',         w: 2 }
+,
+  // ===== 臺灣原住民族＆鄭氏時期傳奇稱號系列（18 種） =====
+  { id: 't_tw_r1',   r: 'R',   name: '石板屋建築師',         w: 12 }, { id: 't_tw_r2',   r: 'R',   name: '硓𥑮石菜宅園丁',       w: 12 },
+  { id: 't_tw_r3',   r: 'R',   name: '巴拉告生態漁夫',       w: 12 }, { id: 't_tw_r4',   r: 'R',   name: '卑南花環少年',         w: 12 },
+  { id: 't_tw_sr1',  r: 'SR',  name: '八堡圳開鑿先鋒',       w: 8 },  { id: 't_tw_sr2',  r: 'SR',  name: '達悟飛魚船長',         w: 8 },
+  { id: 't_tw_sr3',  r: 'SR',  name: '黑水溝破浪者',         w: 8 },  { id: 't_tw_sr4',  r: 'SR',  name: '十三行煉鐵宗師',       w: 8 },
+  { id: 't_tw_ssr1', r: 'SSR', name: '射日神弓手',           w: 4 },  { id: 't_tw_ssr2', r: 'SSR', name: '鄭氏諸葛陳永華',       w: 4 },
+  { id: 't_tw_ssr3', r: 'SSR', name: '大員海上霸主',         w: 4 },  { id: 't_tw_ssr4', r: 'SSR', name: '巴冷公主的誓約',       w: 4 },
+  { id: 't_tw_ssr5', r: 'SSR', name: '九降風駕馭者',         w: 4 },
+  { id: 't_tw_ur1',  r: 'UR',  name: '大肚王國共主',         w: 2 },  { id: 't_tw_ur2',  r: 'UR',  name: '延平郡王國姓爺',       w: 2 },
+  { id: 't_tw_ur3',  r: 'UR',  name: '百步蛇王守護神',       w: 2 },  { id: 't_tw_ur4',  r: 'UR',  name: '八社番王',             w: 2 },
+  { id: 't_tw_ur5',  r: 'UR',  name: '福爾摩沙守護者',       w: 2 },
+  // ===== 荷西大航海時代・傳奇稱號系列（13 種｜含記憶強化版地名國別標示） =====
+  { id: 't_eu_r1',   r: 'R',   name: '紅毛塗泥水匠',             w: 12 }, { id: 't_eu_r2',   r: 'R',   name: '荷蘭豆種植園丁',           w: 12 },
+  { id: 't_eu_sr1',  r: 'SR',  name: '大員轉口貿易商',           w: 8 },  { id: 't_eu_sr2',  r: 'SR',  name: '三貂角瞭望手',             w: 8 },
+  { id: 't_eu_sr3',  r: 'SR',  name: '好望角破浪水手',           w: 8 },
+  { id: 't_eu_ssr1', r: 'SSR', name: '臺南熱蘭遮城守護者',       w: 4 },  { id: 't_eu_ssr2', r: 'SSR', name: '基隆聖薩爾瓦多騎士',       w: 4 },
+  { id: 't_eu_ssr3', r: 'SSR', name: '新港文書大祭司',           w: 4 },  { id: 't_eu_ssr4', r: 'SSR', name: '郭懷一起義軍首領',         w: 4 },
+  { id: 't_eu_ur1',  r: 'UR',  name: '西班牙聖多明哥城主宰者',   w: 2 },  { id: 't_eu_ur2',  r: 'UR',  name: '荷蘭福爾摩沙總督',         w: 2 },
+  { id: 't_eu_ur3',  r: 'UR',  name: '東印度公司大班',           w: 2 },  { id: 't_eu_ur4',  r: 'UR',  name: '西班牙無敵艦隊提督',       w: 2 }
 ];
 
 // 所有抽卡池 ID 已靜態去重完畢（100 × 100 × 100 = 1,000,000 種組合）
@@ -1457,7 +1514,7 @@ document.getElementById('btn-copy-all-report').addEventListener('click', async (
 const tabMeta = {
   'g5-s1':  ['📘 五年級上學期（G5-S1）', '康軒版 108 課綱'],
   'g5-s2':  ['📗 五年級下學期（G5-S2）', '康軒版 108 課綱'],
-  'gacha':  ['🎁 亂鬥寶箱・混搭台與隱藏寵物', '124武器 × 100狀態 × 124稱號'],
+  'gacha':  ['🎁 亂鬥寶箱・混搭台與隱藏寵物', '156武器 × 123狀態 × 155稱號'],
   'rank':   ['🏆 知識大亂鬥・勇士榮譽榜', '按總積分高低排名'],
   'report': ['📊 家長全科學習報告總覽', '即時掌握弱點單元與錯題']
 };
