@@ -164,6 +164,83 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
  
 <script>
 (async () => {
+  // =========================================================================
+  // 🌙 深夜宵禁結界（比對網路 UTC 標準時間換算台灣時間 UTC+8，每天 22:30 ~ 06:30 強制休館）
+  // =========================================================================
+  let netTimeOffsetMs = 0; // 網路標準時間與本機時鐘的誤差毫秒數
+
+  async function syncNetworkClock() {
+    // 1. 優先向同網域伺服器（GitHub Pages）發送 HEAD 請求讀取 HTTP Date（UTC 標準時間，無跨域限制且穩定）
+    try {
+      const t0 = Date.now();
+      const res = await fetch(location.pathname + '?_t=' + t0, { method: 'HEAD', cache: 'no-store' });
+      const dateHdr = res.headers.get('Date');
+      if (dateHdr) {
+        const serverUtcMs = Date.parse(dateHdr);
+        if (!isNaN(serverUtcMs)) {
+          const rtt = Date.now() - t0;
+          netTimeOffsetMs = (serverUtcMs + rtt / 2) - Date.now();
+          return;
+        }
+      }
+    } catch (e) {}
+
+    // 2. 備援：若本機以 file:// 開啟，改向公開網路時間 API 取得 UTC 時間
+    try {
+      const t0 = Date.now();
+      const res = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=UTC', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.dateTime) {
+          const serverUtcMs = Date.parse(data.dateTime + 'Z');
+          if (!isNaN(serverUtcMs)) {
+            const rtt = Date.now() - t0;
+            netTimeOffsetMs = (serverUtcMs + rtt / 2) - Date.now();
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  function getTaiwanMinutesFromUtc() {
+    // 以校準後的 UTC 毫秒數加上 8 小時（UTC+8 台灣時間），完全不受裝置手動改時鐘或改時區影響
+    const trueUtcMs = Date.now() + netTimeOffsetMs;
+    const twDate = new Date(trueUtcMs + 8 * 3600 * 1000);
+    return twDate.getUTCHours() * 60 + twDate.getUTCMinutes();
+  }
+
+  function enforceCurfew() {
+    const mins = getTaiwanMinutesFromUtc();
+    const isNightCurfew = (mins >= 22 * 60 + 30) || (mins < 6 * 60 + 30);
+    const existing = document.getElementById('curfew-overlay');
+    if (isNightCurfew) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (!existing) {
+        const overlay = document.createElement('div');
+        overlay.id = 'curfew-overlay';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 30%,#2d1b69,#09061c 80%);color:#fff;display:grid;place-items:center;padding:24px;text-align:center;font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;';
+        overlay.innerHTML = `
+          <div style="max-width:440px;background:#252759;border:4px solid #09061c;border-radius:22px;padding:28px 22px;box-shadow:0 8px 0 #09061c;display:grid;gap:14px;">
+            <div style="font-size:64px;line-height:1;">🌙💤</div>
+            <h2 style="margin:0;color:#ffd400;font-size:28px;text-shadow:2px 2px 0 #09061c;">競技場深夜休館中！</h2>
+            <p style="margin:0;color:#b8c2ff;font-size:16px;line-height:1.6;">
+              現在台灣標準時間已超過 <b style="color:#ff5e7e;">晚上 10:30</b> 囉！<br>
+              所有礦坑、競技場與魔王塔都已關閉補給，<br>
+              快去刷牙睡覺養足精神，明天早上 <b style="color:#3ce858;">06:30</b> 再來衝榜！
+            </p>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+      }
+    } else if (existing) {
+      existing.remove();
+    }
+  }
+
+  syncNetworkClock().then(enforceCurfew);
+  enforceCurfew();
+  setInterval(() => { syncNetworkClock().then(enforceCurfew); }, 60000);
+
   const params = new URLSearchParams(location.search);
   const bankName = params.get('bank') || 'g5_s1_science';
   const app = document.getElementById('app');
@@ -271,7 +348,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
  
   const CH = {
     lion: { ico: '🦁', name: '阿力', role: '坦克', pas: '考試之夜・終界龍多 1 顆心', sk: 'time', skn: '加時 +10 秒', n: 3 },
-    fox: { ico: '🦊', name: '小靈', role: '偵探', pas: '挖礦答對多拿 1 個礦物', sk: 'elim', skn: '偵測（刪錯誤選項／判斷是非題對錯）', n: 3 },
+    fox: { ico: '🦊', name: '小靈', role: '偵探', pas: '挖礦答對多拿 1 個礦物', sk: 'double', skn: '雙倍採集（本題答對礦物再 +2）', n: 2 },
     octo: { ico: '🐙', name: '博士', role: '學者', pas: '每題限時多 5 秒', sk: 'skip', skn: '跳題（算第一次答對）', n: 1 },
     dino: { ico: '🐲', name: '咚咚', role: '拆彈手', pas: '苦力怕拆彈 +2 礦物、地獄石英 +1', sk: 'time', skn: '加時 +10 秒', n: 2 }
   };
@@ -523,7 +600,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     p.append(area, fb); document.body.append(m);
     let tried = false, finished = false, reveal = '', tid = null, logged = false, skipped = false;
     const log = (ok) => { if (logged || skipped) return; logged = true; record(k, q, ok, opts.strict ? '挑戰' : '練習'); }; const tp = p.firstElementChild;
-    const chs = CH[S.ch]; let t = opts.time ? opts.time + (S.ch === 'octo' ? 5 : 0) : 0, elim = null;
+    const chs = CH[S.ch]; let t = opts.time ? opts.time + (S.ch === 'octo' ? 5 : 0) : 0, doubleMine = false;
     if (opts.time) { const base = tp.innerHTML; const tick = () => { tp.innerHTML = base + ` ⏱ <b style="color:${t <= 5 ? 'var(--oops)' : 'var(--gold)'}">${t}</b> 秒`; if (t-- <= 0 && !finished) { clearInterval(tid); fail('⏰ 時間到！' + reveal); } }; tick(); tid = setInterval(tick, 1000); }
     const hint = t => fb.replaceChildren($(`<div class="fb oops"><b>${UI.hint}</b>${t}</div>`));
     const finish = (explain) => {
@@ -544,7 +621,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
       save(); hud();
       const box = $(`<div class="fb ${tried ? 'oops' : 'good'} pop"><b>${tried ? UI.late : rnd(UI.right)}</b> ${explain}${comboMsg}</div>`);
       const nx = $(`<button class="btn go" style="margin-top:8px">${opts.next || '繼續挖 ⛏'}</button>`);
-      nx.addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); m.remove(); cb(!tried); });
+      nx.addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); m.remove(); cb(!tried, doubleMine); });
       box.append($('<br>'), nx); fb.replaceChildren(box); nx.focus({ preventScroll: true });
     };
     const fail = (t) => {
@@ -563,12 +640,12 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
       nx.addEventListener('click', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); m.remove(); cb(false); });
       box.append($('<br>'), nx); fb.replaceChildren(box); nx.focus({ preventScroll: true });
     };
-    if (chs && S.sk > 0 && !(chs.sk === 'time' && !opts.time)) {
+    if (chs && S.sk > 0 && !(chs.sk === 'time' && !opts.time) && !(chs.sk === 'double' && opts.night)) {
       const sb = $(`<button class="btn skill">${chs.ico} ${chs.skn}（剩 ${S.sk}）</button>`);
       sb.addEventListener('click', () => {
         if (finished || S.sk <= 0) return; S.sk--; save(); sb.disabled = true; hud();
         if (chs.sk === 'time') t += 10;
-        else if (chs.sk === 'elim') elim && elim();
+        else if (chs.sk === 'double') { doubleMine = true; fb.replaceChildren($('<div class="fb good">🦊 雙倍採集已啟動！只要靠自己答對本題，礦物額外 +2！</div>')); }
         else { skipped = true; m.querySelectorAll('.choice').forEach(x => x.disabled = true); finish('（技能跳題・保留連勝）' + reveal); }
       });
       p.append(sb);
@@ -584,7 +661,6 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
         ? `這句話是對的。${why}`
         : `<div style="margin:4px 0;font-size:15px;opacity:.9">原句錯處：${markedStmt}</div>正確說法：<b>${fix}</b>。${why}`;
       reveal = explain;
-      elim = () => fb.replaceChildren($(`<div class="fb good">🔍 偵測結果：${isTrue ? '這句話是對的，沒有詞被換' : '這句話是錯的，有地方被偷換了！'}</div>`));
       const qHead = $('<div class="row" style="justify-content:space-between"><div class="q">這句話對嗎？</div></div>');
       const plainStmt = stmt.split('|').map(c => c.replace(/^\*/, '')).join('');
       if (isLangBank) {
@@ -610,7 +686,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
         else { bx.classList.add('wrong'); fail(opts.strict ? explain : '這句其實是對的，沒有被偷換字喔！'); }
       });
     } else {
-      const [qq, ops] = q.d; const right = ops[0]; reveal = `答案是「${right}」。`; elim = () => [...box.querySelectorAll('.choice')].filter(x => x.textContent !== right && !x.disabled).slice(0, 2).forEach(x => { x.disabled = true; x.style.opacity = .3; });
+      const [qq, ops] = q.d; const right = ops[0]; reveal = `答案是「${right}」。`;
       const mcHead = $('<div class="row" style="justify-content:space-between;align-items:flex-start"><div class="q" style="flex:1"></div></div>');
       mcHead.firstChild.textContent = qq;
       if (isLangBank) {
@@ -735,12 +811,12 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
         b.addEventListener('click', () => {
           SFX.dig();
           if (c.cr) return boom(c);
-          ask(c.k, pickQ(c.k), (first) => {
+          ask(c.k, pickQ(c.k), (first, isDouble) => {
             c.gone = true;
             const crit = first && S.made.axolotl && Math.random() < 0.35;
-            const gain = (first ? 2 : 1) + (S.ch === 'fox' ? 1 : 0) + (crit ? 2 : 0);
+            const gain = (first ? 2 : 1) + (S.ch === 'fox' ? 1 : 0) + (crit ? 2 : 0) + (isDouble ? 2 : 0);
             S.inv[c.k] += gain; addXp(first ? 15 : 8); save();
-            drop(`<i style="background:${oreIcon(c.k)} center/100% 100%"></i>${crit ? '🦎 幸運暴擊！' : ''}+${gain} ${T[c.k].ore}`); render();
+            drop(`<i style="background:${oreIcon(c.k)} center/100% 100%"></i>${crit ? '🦎 幸運暴擊！' : ''}${isDouble ? '🦊 雙倍採集！' : ''}+${gain} ${T[c.k].ore}`); render();
           }, { onFirstWrong: () => { c.hp = 0; S.wrongLog.push(c.k); save(); } });
         });
       }
