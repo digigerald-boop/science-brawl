@@ -95,6 +95,22 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
 .recipes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 .rec { background: var(--panel-2); border: 3px solid var(--edge); border-radius: 14px; padding: 10px; display: grid; gap: 6px; }
 .rec.done { background: #1f8a4a; }
+.rec.ench-1 { border-color: #4fc3f7; box-shadow: 0 0 10px rgba(79,195,247,.55); }
+.rec.ench-2 { border-color: #3ce858; box-shadow: 0 0 14px rgba(60,232,88,.65); }
+.rec.ench-3 { border-color: #d580ff; box-shadow: 0 0 18px rgba(213,128,255,.78); }
+.rec.ench-4 { border-color: #ffd400; box-shadow: 0 0 22px rgba(255,180,0,.9), inset 0 0 10px rgba(255,212,0,.25); }
+.rec.ench-5 { border-color: #ff5e7e; box-shadow: 0 0 26px rgba(255,212,0,.95), 0 0 14px rgba(184,77,255,.85); animation: divineGlow 1.8s infinite alternate; }
+@keyframes divineGlow {
+  0% { border-color: #ff5e7e; box-shadow: 0 0 18px rgba(255,94,126,.85), 0 0 28px rgba(255,212,0,.7); }
+  50% { border-color: #ffd400; box-shadow: 0 0 24px rgba(255,212,0,.95), 0 0 32px rgba(60,232,88,.75); }
+  100% { border-color: #3b9eff; box-shadow: 0 0 20px rgba(59,158,255,.9), 0 0 30px rgba(184,77,255,.85); }
+}
+.ench-tag { display:inline-block; padding:1px 7px; border-radius:8px; font-size:12px; font-weight:900; border:2px solid var(--edge); margin-left:6px; vertical-align:middle; }
+.ench-tag.lv1 { background:#29b6f6; color:#09061c; }
+.ench-tag.lv2 { background:#3ce858; color:#09061c; }
+.ench-tag.lv3 { background:#b84dff; color:#fff; }
+.ench-tag.lv4 { background:linear-gradient(90deg,#ffd400,#ff6a00); color:#09061c; }
+.ench-tag.lv5 { background:linear-gradient(90deg,#ff5e7e,#ffd400,#3ce858,#3b9eff); color:#09061c; }
 .rec .need { display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; }
 .rec .need span { display: flex; align-items: center; gap: 3px; }
 .rec .need i { width: 18px; height: 18px; image-rendering: pixelated; }
@@ -400,7 +416,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
   const CREEPER = pix(`gggggggg\ngddggddg\ngddggddg\nggggdggg\ngggdddgg\nggddddgg\nggddddgg\nggdggdgg`, { g: '#4caf50', d: '#12301a' });
   const HEART = (full) => `<svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="${full ? '#e8413c' : '#444'}" stroke="#111" stroke-width=".3"/></svg>`;
  
-  const fresh = () => ({ inv: Object.fromEntries(KEYS.map(k => [k, 0])), xp: 0, made: {}, grid: null, layer: 1, wins: 0, dragon: 0, book: [], ch: null, sk: 0, quartz: 0, nGrid: null, nLayer: 1, nHp: 3, wrongLog: [], combo: 0, maxCombo: 0 });
+  const fresh = () => ({ inv: Object.fromEntries(KEYS.map(k => [k, 0])), xp: 0, made: {}, ench: {}, boxEx: {}, grid: null, layer: 1, wins: 0, dragon: 0, book: [], ch: null, sk: 0, quartz: 0, nGrid: null, nLayer: 1, nHp: 3, wrongLog: [], combo: 0, maxCombo: 0 });
   let S = fresh();
   try {
     const raw = localStorage.getItem(SAVE_KEY);
@@ -1004,26 +1020,135 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
  
   const getCost = (n) => S.made.villager ? Math.max(1, n - 1) : n;
  
+  function spendAnyOres(amount) {
+    let rem = amount;
+    // 從數量最多的礦石開始輪流平均扣除，保持各單元礦石均衡
+    while (rem > 0) {
+      const sorted = KEYS.filter(k => (S.inv[k] || 0) > 0).sort((a, b) => S.inv[b] - S.inv[a]);
+      if (!sorted.length) break;
+      S.inv[sorted[0]]--;
+      rem--;
+    }
+    return rem === 0;
+  }
+
+  function activateDivineAura(weaponName, lv) {
+    const expiresAt = Date.now() + netTimeOffsetMs + 24 * 3600 * 1000;
+    const payload = { name: weaponName, lv: lv, expiresAt: expiresAt };
+    localStorage.setItem('brawl-divine-aura', JSON.stringify(payload));
+  }
+
   function craft() {
+    S.ench = S.ench || {};
+    S.boxEx = S.boxEx || {};
+    const td = today();
+    const exUsed = S.boxEx[td] || 0;
+    const exLimit = 2;
+    const totalOres = KEYS.reduce((sum, k) => sum + (S.inv[k] || 0), 0);
+
     const v = $('<div style="display:grid;gap:12px"></div>');
-    v.append($(`<div class="panel"><h2>合成台</h2><p>用挖到的礦物合成裝備！每做出 2 件基礎裝備，「考試之夜」多 1 顆心${S.made.villager ? '（<b style="color:#6bf57e">👨‍🌾 村民打折生效中：所有配方礦物需求 -1！</b>）' : ''}。</p></div>`));
+    v.append($(`<div class="panel"><h2>合成台＆神兵附魔突破</h2><p>用挖到的礦物合成裝備！每做出 2 件基礎裝備，「考試之夜」多 1 顆心${S.made.villager ? '（<b style="color:#6bf57e">👨‍🌾 村民打折生效中：所有配方礦物需求 -1！</b>）' : ''}。已合成的裝備可繼續進行 <b style="color:var(--gold)">✨ 附魔突破（+1 → +5 MAX）</b>，每次突破永久 <b style="color:#6bf57e">+50 榮譽積分</b>，並可在「全班雲端排行榜」展示神兵與 <b style="color:#ff8a65">24 小時華麗亮光特效</b>！</p></div>`));
+
+    // 方案 2：100 顆礦石兌換亂鬥寶箱
+    const exPanel = $(`<div class="panel" style="background:linear-gradient(135deg,#3a1b7a,#23246b)">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div class="disp" style="font-size:20px;color:var(--gold)">🎁 礦石兌換亂鬥寶箱</div>
+          <div class="note">消耗本科任意 <b>100 顆礦石</b>（系統自動平均扣除）換取 <b>1 個亂鬥寶箱</b>！目前共有 <b style="color:#6bf57e">${totalOres}</b> 顆礦石・今日已換 <b>${exUsed}/${exLimit}</b> 次</div>
+        </div>
+      </div>
+    </div>`);
+    const exBtn = $(`<button class="btn gold" ${totalOres < 100 || exUsed >= exLimit ? 'disabled' : ''}>${exUsed >= exLimit ? '✔ 今日兌換已達上限 (2/2)' : totalOres >= 100 ? '🎁 花 100 礦石兌換寶箱 ×1' : `礦石不足（還差 ${100 - totalOres} 顆）`}</button>`);
+    exBtn.addEventListener('click', () => {
+      if (totalOres < 100 || (S.boxEx[td] || 0) >= exLimit) return;
+      spendAnyOres(100);
+      S.boxEx[td] = (S.boxEx[td] || 0) + 1;
+      const curBox = Number(localStorage.getItem(BOX_KEY) || 0);
+      localStorage.setItem(BOX_KEY, String(curBox + 1));
+      save(); SFX.craft();
+      drop('🎁 兌換成功！獲得亂鬥寶箱 ×1（快回大廳抽卡！）', true);
+      render();
+    });
+    exPanel.append(exBtn);
+    v.append(exPanel);
+
+    let activeAura = null;
+    try { activeAura = JSON.parse(localStorage.getItem('brawl-divine-aura')); } catch (e) {}
+    const nowUtc = Date.now() + netTimeOffsetMs;
+
     const list = $('<div class="recipes"></div>');
     RECIPES.forEach(r => {
       const done = !!S.made[r.id];
-      const ok = Object.entries(r.need).every(([k, n]) => S.inv[k] >= getCost(n));
-      const need = Object.entries(r.need).map(([k, n]) => {
-        const realN = getCost(n);
-        const disc = (!done && realN < n) ? `<s style="opacity:.6">${n}</s>${realN}` : `${realN}`;
-        return `<span class="${S.inv[k] < realN && !done ? 'short' : ''}"><i style="background:${oreIcon(k)} center/100% 100%"></i>${T[k].ore}×${disc}</span>`;
-      }).join('');
-      const c = $(`<div class="rec ${done ? 'done' : ''}"><div class="row"><i class="icon" style="background:${ITEM[r.id]} center/100% 100%"></i><div><div class="disp" style="font-size:19px">${r.name}</div><div class="note">${r.tip}</div></div></div><div class="need">${need}</div></div>`);
-      const b = $(`<button class="btn ${done ? '' : 'go'}" ${done || !ok ? 'disabled' : ''}>${done ? '已合成 ✔' : ok ? '合成！' : '礦物不夠'}</button>`);
-      b.addEventListener('click', () => {
-        Object.entries(r.need).forEach(([k, n]) => S.inv[k] -= getCost(n));
-        S.made[r.id] = true; addXp(30); save(); SFX.craft();
-        drop(`<i style="background:${ITEM[r.id]} center/100% 100%"></i>${r.name}！`); render();
-      });
-      c.append(b); list.append(c);
+      const lv = S.ench[r.id] || 0;
+      const nextLv = lv + 1;
+      const isEnchMax = lv >= 5;
+      const enchNeedEntries = Object.entries(r.need).map(([k, n]) => [k, nextLv * 4]);
+      const canCraft = !done && Object.entries(r.need).every(([k, n]) => S.inv[k] >= getCost(n));
+      const canEnch = done && !isEnchMax && enchNeedEntries.every(([k, n]) => S.inv[k] >= n);
+
+      const needHtml = !done
+        ? Object.entries(r.need).map(([k, n]) => {
+            const realN = getCost(n);
+            const disc = realN < n ? `<s style="opacity:.6">${n}</s>${realN}` : `${realN}`;
+            return `<span class="${S.inv[k] < realN ? 'short' : ''}"><i style="background:${oreIcon(k)} center/100% 100%"></i>${T[k].ore}×${disc}</span>`;
+          }).join('')
+        : (!isEnchMax
+            ? enchNeedEntries.map(([k, n]) => `<span class="${S.inv[k] < n ? 'short' : ''}"><i style="background:${oreIcon(k)} center/100% 100%"></i>${T[k].ore}×${n}</span>`).join('')
+            : '<span style="color:var(--gold)">👑 已達最高附魔 +5 MAX！</span>');
+
+      const lvTag = lv > 0 ? `<span class="ench-tag lv${lv}">+${lv}${lv === 5 ? ' MAX' : ''}</span>` : '';
+      const c = $(`<div class="rec ${done ? 'done' : ''} ${lv > 0 ? 'ench-' + lv : ''}">
+        <div class="row">
+          <i class="icon" style="background:${ITEM[r.id]} center/100% 100%"></i>
+          <div>
+            <div class="disp" style="font-size:19px">${r.name}${lvTag}</div>
+            <div class="note">${r.tip}</div>
+          </div>
+        </div>
+        <div class="need">${done && !isEnchMax ? '<span style="color:#ffd400">突破需求：</span>' : ''}${needHtml}</div>
+      </div>`);
+
+      if (!done) {
+        const b = $(`<button class="btn go" ${!canCraft ? 'disabled' : ''}>${canCraft ? '合成！' : '礦物不夠'}</button>`);
+        b.addEventListener('click', () => {
+          Object.entries(r.need).forEach(([k, n]) => S.inv[k] -= getCost(n));
+          S.made[r.id] = true; addXp(30); save(); SFX.craft();
+          drop(`<i style="background:${ITEM[r.id]} center/100% 100%"></i>${r.name}！`); render();
+        });
+        c.append(b);
+      } else {
+        const btnRow = $('<div style="display:grid;gap:6px"></div>');
+        if (!isEnchMax) {
+          const eb = $(`<button class="btn gold" ${!canEnch ? 'disabled' : ''}>${canEnch ? `✨ 附魔突破 → +${nextLv}（+50積分＆亮光24h）` : `礦物不足（衝 +${nextLv}）`}</button>`);
+          eb.addEventListener('click', () => {
+            enchNeedEntries.forEach(([k, n]) => S.inv[k] -= n);
+            S.ench[r.id] = nextLv;
+            const curBonus = Number(localStorage.getItem('brawl-bonus-score') || 0);
+            localStorage.setItem('brawl-bonus-score', String(curBonus + 50));
+            activateDivineAura(r.name, nextLv);
+            save(); SFX.win(); triggerShake();
+            drop(`✨ ${r.name} 突破 +${nextLv}！積分 +50＆排行榜亮光 24h！`, true);
+            render();
+          });
+          btnRow.append(eb);
+        }
+        if (lv >= 1) {
+          const isThisActive = activeAura && activeAura.name === r.name && activeAura.lv === lv && activeAura.expiresAt > nowUtc;
+          const remHrs = isThisActive ? Math.max(1, Math.ceil((activeAura.expiresAt - nowUtc) / 3600000)) : 0;
+          const rb = $(`<button class="btn ${isThisActive ? 'mute' : 'skill'}" style="font-size:14px;padding:6px 10px" ${isThisActive || totalOres < 20 ? 'disabled' : ''}>${isThisActive ? `🌟 排行榜亮光中（剩約 ${remHrs} 小時）` : totalOres >= 20 ? `🌟 放上排行榜並點亮 24h（耗 20 礦）` : '🌟 續光需 20 顆礦石'}</button>`);
+          rb.addEventListener('click', () => {
+            if (isThisActive || totalOres < 20) return;
+            spendAnyOres(20);
+            activateDivineAura(r.name, lv);
+            save(); SFX.fire();
+            drop(`🌟 ${r.name} +${lv} 已放上排行榜並點亮 24 小時！`, true);
+            render();
+          });
+          btnRow.append(rb);
+        }
+        c.append(btnRow);
+      }
+      list.append(c);
     });
     v.append(list); app.replaceChildren(v);
   }
