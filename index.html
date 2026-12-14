@@ -404,7 +404,7 @@ h1 {
     <div class="stat-pill">
       <span id="equipped-badge"></span>
       <span id="pet-badge" class="pet-follow-pill" hidden></span>
-      <span id="divine-badge" class="divine-pill" hidden></span>
+      <span id="divine-badges" style="display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center" hidden></span>
       <b id="player-name" style="color:#fff">五年級勇士</b>
       <button class="edit-name-btn" id="open-name-modal">✏️ 改名</button>
     </div>
@@ -606,7 +606,7 @@ h1 {
           <button class="sync-btn" id="btn-sync">🚀 更新我的戰績與組合上榜</button>
         </div>
         <div class="rank-aura-tip">
-          ✨ <b>如何讓名字在排行榜上發光？</b>快去各科「<b>合成台</b>」將已做出的裝備進行「<b>附魔突破（+1 → +5 MAX）</b>」，每次突破永久 +50 積分並點亮 24 小時華麗光環！
+          ✨ <b>如何讓名字在排行榜上發光？</b>快去各科「<b>合成台</b>」將已做出的裝備進行「<b>附魔突破（+1 → +5 MAX）</b>」，每次突破永久 +50 積分並可<b>最多同時點亮 3 把神兵（各維持 24 小時）</b>，整列光環以最高階神兵為準！
         </div>
         <div id="rank-list" style="display:grid;gap:10px"></div>
       </div>
@@ -656,7 +656,7 @@ h1 {
     <div class="patch-list">
       <div class="patch-item">
         <div class="patch-item-head"><span class="p-tag p-new">NEW</span> 裝備「附魔突破（+1 → +5 MAX）」＆ 排行榜 24h 亮光</div>
-        <p>裝備全合成完了嗎？現在各科「合成台」可消耗多餘礦石讓神兵突破升級！每次突破永久 <b>+50 榮譽積分</b>，並放上全班排行榜發光 <b>24 小時</b>（熄滅後可耗 20 礦續光），階級越高特效越華麗：</p>
+        <p>裝備全合成完了嗎？現在各科「合成台」可消耗多餘礦石讓神兵突破升級！每次突破永久 <b>+50 榮譽積分</b>，並可<b>最多同時在排行榜點亮 3 把神兵</b>，各維持 <b>24 小時</b>（熄滅後可耗 20 礦續光），整列光環取最高階特效：</p>
         <div class="aura-preview-row">
           <span class="divine-pill dv-1">✨ +1 銀藍</span>
           <span class="divine-pill dv-2">✨ +2 翡翠</span>
@@ -1338,6 +1338,16 @@ document.getElementById('btn-claim-daily').addEventListener('click', () => {
   alert(`🌟 太厲害了！完成今日五科制霸挑戰，獲得【亂鬥寶箱 ×2】與【+${pts} 榮譽總積分】${hasFox ? '（含九尾元素狐 +100 加成！）' : ''}！`);
 });
 
+function getDivineAuras() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('brawl-divine-aura'));
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw.filter(x => x && x.name && x.lv).slice(0, 3);
+    if (raw.name && raw.lv) return [raw];
+  } catch (e) {}
+  return [];
+}
+
 function updateProfileUI() {
   const info = getComboInfo();
   document.getElementById('equipped-badge').innerHTML = `${rarityBadge(info.maxR)} <span style="color:#ffd400">[${info.label}]</span>`;
@@ -1352,18 +1362,20 @@ function updateProfileUI() {
     petBadge.hidden = true;
   }
 
-  const dvBadge = document.getElementById('divine-badge');
-  let dv = null;
-  try { dv = JSON.parse(localStorage.getItem('brawl-divine-aura')); } catch (e) {}
-  if (dv && dv.name && dv.lv) {
+  const dvBox = document.getElementById('divine-badges');
+  const dvList = getDivineAuras();
+  if (dvList.length) {
     const nowUtc = Date.now() + netTimeOffsetMs;
-    const active = dv.expiresAt && dv.expiresAt > nowUtc;
-    const remHrs = active ? Math.max(1, Math.ceil((dv.expiresAt - nowUtc) / 3600000)) : 0;
-    dvBadge.hidden = false;
-    dvBadge.className = 'divine-pill ' + (active ? ('dv-' + Math.min(5, dv.lv)) : 'dv-off');
-    dvBadge.textContent = active ? `✨ ${dv.name} +${dv.lv} (${remHrs}h)` : `⚔️ ${dv.name} +${dv.lv} (光環已熄)`;
+    dvBox.hidden = false;
+    dvBox.innerHTML = dvList.map(dv => {
+      const active = dv.expiresAt && dv.expiresAt > nowUtc;
+      const remHrs = active ? Math.max(1, Math.ceil((dv.expiresAt - nowUtc) / 3600000)) : 0;
+      const cls = active ? ('dv-' + Math.min(5, dv.lv)) : 'dv-off';
+      return `<span class="divine-pill ${cls}">${active ? `✨ ${dv.name} +${dv.lv} (${remHrs}h)` : `⚔️ ${dv.name} +${dv.lv} (已熄)`}</span>`;
+    }).join('');
   } else {
-    dvBadge.hidden = true;
+    dvBox.hidden = true;
+    dvBox.innerHTML = '';
   }
 }
 
@@ -1565,9 +1577,10 @@ async function syncScore(showToast = false, oldBaseName = '') {
   const info = getComboInfo();
   const activePet = unlockedPets.find(p => p.id === eqPetId);
   const petTag = activePet ? `${activePet.ico} ` : '';
-  let dv = null;
-  try { dv = JSON.parse(localStorage.getItem('brawl-divine-aura')); } catch (e) {}
-  const dwTag = (dv && dv.name && dv.lv) ? `|DW:${dv.name}:${dv.lv}:${dv.expiresAt || 0}` : '';
+  const dvList = getDivineAuras();
+  const dwTag = dvList.length
+    ? '|DW:' + dvList.map(dv => `${dv.name}:${dv.lv}:${dv.expiresAt || 0}`).join(',')
+    : '';
   const fullNameWithTag = `[${info.maxR}|${petTag}${info.label}${dwTag}] ${baseName}`;
   const stripTag = str => String(str || '').replace(/^\[[^\]]+\]\s*/, '').trim();
 
@@ -1611,18 +1624,24 @@ async function syncScore(showToast = false, oldBaseName = '') {
 }
 
 function extractDivineMeta(str) {
-  const m = String(str || '').match(/\|DW:([^:|]+):(\d+):(\d+)/);
-  if (!m) return { name: '', lv: 0, active: false, cleanStr: str };
-  const lv = Math.min(5, Math.max(1, Number(m[2]) || 1));
-  const exp = Number(m[3]) || 0;
-  const active = exp > (Date.now() + netTimeOffsetMs);
-  return { name: m[1], lv, active, cleanStr: str.replace(m[0], '') };
+  const m = String(str || '').match(/\|DW:([^|\]]+)/);
+  if (!m) return { list: [], maxActiveLv: 0, cleanStr: str };
+  const nowUtc = Date.now() + netTimeOffsetMs;
+  const list = m[1].split(',').map(seg => {
+    const p = seg.match(/^([^:]+):(\d+):(\d+)$/);
+    if (!p) return null;
+    const lv = Math.min(5, Math.max(1, Number(p[2]) || 1));
+    const exp = Number(p[3]) || 0;
+    return { name: p[1], lv, active: exp > nowUtc };
+  }).filter(Boolean).slice(0, 3);
+  const maxActiveLv = list.reduce((mx, x) => x.active ? Math.max(mx, x.lv) : mx, 0);
+  return { list, maxActiveLv, cleanStr: str.replace(m[0], '') };
 }
 
 function parseBoardName(str) {
   const dv = extractDivineMeta(str);
-  const dvHtml = dv.name
-    ? ` <span class="divine-pill ${dv.active ? 'dv-' + dv.lv : 'dv-off'}">${dv.active ? '✨' : '⚔️'} ${dv.name} +${dv.lv}</span>`
+  const dvHtml = dv.list.length
+    ? ' ' + dv.list.map(x => `<span class="divine-pill ${x.active ? 'dv-' + x.lv : 'dv-off'}">${x.active ? '✨' : '⚔️'} ${x.name} +${x.lv}</span>`).join(' ')
     : '';
   const m = dv.cleanStr.match(/^\[(R|SR|SSR|UR)\|([^\]]+)\]\s*(.+)$/);
   if (m) return `${rarityBadge(m[1])} <span style="color:#ffd400">[${m[2]}]</span>${dvHtml} <span>${m[3]}</span>`;
@@ -1672,7 +1691,7 @@ async function renderLeaderboard() {
     const medal = i === 0 ? '👑' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
     const cls = i < 3 ? `rank-${i + 1}` : '';
     const dvMeta = extractDivineMeta(p.name);
-    const auraCls = dvMeta.active ? `aura-${dvMeta.lv}` : '';
+    const auraCls = dvMeta.maxActiveLv > 0 ? `aura-${dvMeta.maxActiveLv}` : '';
     return `<div class="rank-row ${isMe ? 'me' : ''} ${auraCls}">
       <div class="rank-left">
         <div class="rank-num ${cls}">${medal}</div>

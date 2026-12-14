@@ -1032,10 +1032,26 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     return rem === 0;
   }
 
+  function getDivineAuras() {
+    try {
+      const raw = JSON.parse(localStorage.getItem('brawl-divine-aura'));
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw.filter(x => x && x.name && x.lv);
+      if (raw.name && raw.lv) return [raw];
+    } catch (e) {}
+    return [];
+  }
+
   function activateDivineAura(weaponName, lv) {
-    const expiresAt = Date.now() + netTimeOffsetMs + 24 * 3600 * 1000;
-    const payload = { name: weaponName, lv: lv, expiresAt: expiresAt };
-    localStorage.setItem('brawl-divine-aura', JSON.stringify(payload));
+    const nowUtc = Date.now() + netTimeOffsetMs;
+    const expiresAt = nowUtc + 24 * 3600 * 1000;
+    let list = getDivineAuras().filter(x => x.name !== weaponName);
+    list.unshift({ name: weaponName, lv: lv, expiresAt: expiresAt });
+    // 優先保留仍在發光的神兵，最多同時展示 3 把
+    const active = list.filter(x => x.expiresAt > nowUtc);
+    const expired = list.filter(x => x.expiresAt <= nowUtc);
+    list = active.concat(expired).slice(0, 3);
+    localStorage.setItem('brawl-divine-aura', JSON.stringify(list));
   }
 
   function craft() {
@@ -1047,7 +1063,9 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     const totalOres = KEYS.reduce((sum, k) => sum + (S.inv[k] || 0), 0);
 
     const v = $('<div style="display:grid;gap:12px"></div>');
-    v.append($(`<div class="panel"><h2>合成台＆神兵附魔突破</h2><p>用挖到的礦物合成裝備！每做出 2 件基礎裝備，「考試之夜」多 1 顆心${S.made.villager ? '（<b style="color:#6bf57e">👨‍🌾 村民打折生效中：所有配方礦物需求 -1！</b>）' : ''}。已合成的裝備可繼續進行 <b style="color:var(--gold)">✨ 附魔突破（+1 → +5 MAX）</b>，每次突破永久 <b style="color:#6bf57e">+50 榮譽積分</b>，並可在「全班雲端排行榜」展示神兵與 <b style="color:#ff8a65">24 小時華麗亮光特效</b>！</p></div>`));
+    const nowUtcTop = Date.now() + netTimeOffsetMs;
+    const activeListTop = getDivineAuras().filter(x => x.expiresAt > nowUtcTop);
+    v.append($(`<div class="panel"><h2>合成台＆神兵附魔突破</h2><p>用挖到的礦物合成裝備！每做出 2 件基礎裝備，「考試之夜」多 1 顆心${S.made.villager ? '（<b style="color:#6bf57e">👨‍🌾 村民打折生效中：所有配方礦物需求 -1！</b>）' : ''}。已合成的裝備可繼續進行 <b style="color:var(--gold)">✨ 附魔突破（+1 → +5 MAX）</b>，每次突破永久 <b style="color:#6bf57e">+50 榮譽積分</b>，並可在「全班雲端排行榜」<b style="color:#ff8a65">最多同時點亮 3 把神兵（24 小時華麗亮光特效）</b>！<br><span style="color:#ffd400;font-size:14px">🌟 目前排行榜發光展示架：${activeListTop.length} / 3 把亮光中${activeListTop.length ? '（' + activeListTop.map(x => x.name + ' +' + x.lv).join('、') + '）' : ''}</span></p></div>`));
 
     // 方案 2：100 顆礦石兌換亂鬥寶箱
     const exPanel = $(`<div class="panel" style="background:linear-gradient(135deg,#3a1b7a,#23246b)">
@@ -1072,8 +1090,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     exPanel.append(exBtn);
     v.append(exPanel);
 
-    let activeAura = null;
-    try { activeAura = JSON.parse(localStorage.getItem('brawl-divine-aura')); } catch (e) {}
+    const activeAuras = getDivineAuras();
     const nowUtc = Date.now() + netTimeOffsetMs;
 
     const list = $('<div class="recipes"></div>');
@@ -1133,8 +1150,9 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
           btnRow.append(eb);
         }
         if (lv >= 1) {
-          const isThisActive = activeAura && activeAura.name === r.name && activeAura.lv === lv && activeAura.expiresAt > nowUtc;
-          const remHrs = isThisActive ? Math.max(1, Math.ceil((activeAura.expiresAt - nowUtc) / 3600000)) : 0;
+          const matchedAura = activeAuras.find(a => a.name === r.name && a.lv === lv && a.expiresAt > nowUtc);
+          const isThisActive = !!matchedAura;
+          const remHrs = isThisActive ? Math.max(1, Math.ceil((matchedAura.expiresAt - nowUtc) / 3600000)) : 0;
           const rb = $(`<button class="btn ${isThisActive ? 'mute' : 'skill'}" style="font-size:14px;padding:6px 10px" ${isThisActive || totalOres < 20 ? 'disabled' : ''}>${isThisActive ? `🌟 排行榜亮光中（剩約 ${remHrs} 小時）` : totalOres >= 20 ? `🌟 放上排行榜並點亮 24h（耗 20 礦）` : '🌟 續光需 20 顆礦石'}</button>`);
           rb.addEventListener('click', () => {
             if (isThisActive || totalOres < 20) return;
