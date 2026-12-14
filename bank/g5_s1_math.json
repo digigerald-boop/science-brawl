@@ -363,7 +363,8 @@
             "甲（菱形）和乙（正方形）",
             "乙（正方形）和丁（平行四邊形）",
             "丙（長方形）和丁（平行四邊形）"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <g stroke=\"#4fc3f7\" stroke-width=\"2.5\" fill=\"rgba(79,195,247,0.18)\">\n    <polygon points=\"42,20 67,50 42,80 17,50\"/>\n    <rect x=\"92\" y=\"25\" width=\"50\" height=\"50\"/>\n    <rect x=\"165\" y=\"32\" width=\"62\" height=\"36\"/>\n    <polygon points=\"248,68 262,32 294,32 280,68\"/>\n  </g>\n  <g fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">\n    <text x=\"42\" y=\"102\">甲：菱形</text>\n    <text x=\"117\" y=\"102\">乙：正方形</text>\n    <text x=\"196\" y=\"102\">丙：長方形</text>\n    <text x=\"271\" y=\"102\">丁：平行四邊形</text>\n  </g>\n  <text x=\"150\" y=\"135\" fill=\"#ffd400\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">觀察這四種四邊形，找出「剛好只有 2 條對稱軸」的圖形</text>\n</svg>"
         ],
         [
           "一個線對稱六邊形 ABCDEF 的周長是 102 公分，已知對稱邊 AB＝AF＝20 公分，BC＝EF＝13 公分，且 CD 和 DE 互為對稱邊，請問 DE 長多少公分？",
@@ -372,7 +373,8 @@
             "36 公分",
             "20 公分",
             "13 公分"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"150,18 220,48 220,108 150,138 80,108 80,48\" fill=\"rgba(186,104,200,0.22)\" stroke=\"#ba68c8\" stroke-width=\"2.5\"/>\n  <line x1=\"150\" y1=\"8\" x2=\"150\" y2=\"148\" stroke=\"#ff5e7e\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/>\n  <g fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\">\n    <text x=\"146\" y=\"15\">A</text><text x=\"225\" y=\"50\">B</text><text x=\"225\" y=\"112\">C</text>\n    <text x=\"146\" y=\"152\">D</text><text x=\"66\" y=\"112\">E</text><text x=\"66\" y=\"50\">F</text>\n  </g>\n  <g fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">\n    <text x=\"192\" y=\"30\">20cm</text><text x=\"92\" y=\"30\">20cm</text>\n    <text x=\"226\" y=\"82\">13cm</text><text x=\"42\" y=\"82\">13cm</text>\n    <text x=\"192\" y=\"132\">?</text><text x=\"95\" y=\"132\">?</text>\n  </g>\n  <text x=\"150\" y=\"80\" fill=\"#ff8a65\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">周長 102 cm</text>\n</svg>"
         ],
         [
           "下列哪一種四邊形「一定」有 4 條對稱軸？",
@@ -390,7 +392,8 @@
             "兩者都各有 2 條對稱軸",
             "等腰梯形 2 條，等腰三角形 1 條",
             "兩者都是 0 條對稱軸"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 148\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"55,30 105,30 125,100 35,100\" fill=\"rgba(79,195,247,0.2)\" stroke=\"#4fc3f7\" stroke-width=\"2.5\"/>\n  <line x1=\"80\" y1=\"18\" x2=\"80\" y2=\"112\" stroke=\"#ff5e7e\" stroke-width=\"2\" stroke-dasharray=\"4,4\"/>\n  <text x=\"80\" y=\"132\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">等腰梯形（兩腰等長）</text>\n  <polygon points=\"220,25 265,100 175,100\" fill=\"rgba(60,232,88,0.2)\" stroke=\"#3ce858\" stroke-width=\"2.5\"/>\n  <line x1=\"220\" y1=\"15\" x2=\"220\" y2=\"112\" stroke=\"#ff5e7e\" stroke-width=\"2\" stroke-dasharray=\"4,4\"/>\n  <text x=\"220\" y=\"132\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">等腰三角形（兩腰等長）</text>\n</svg>"
         ],
         [
           "在線對稱圖形中，如果點 A 和點 B 互為對稱點，且點 A 距離對稱軸 4.5 公分，請問線段 AB 的長度是多少公分？",
@@ -399,7 +402,8 @@
             "4.5 公分",
             "2.25 公分",
             "18 公分"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <line x1=\"150\" y1=\"14\" x2=\"150\" y2=\"136\" stroke=\"#ff5e7e\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/>\n  <text x=\"150\" y=\"148\" fill=\"#ff5e7e\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">對稱軸</text>\n  <line x1=\"70\" y1=\"75\" x2=\"230\" y2=\"75\" stroke=\"#ffd400\" stroke-width=\"2\"/>\n  <circle cx=\"70\" cy=\"75\" r=\"5\" fill=\"#3ce858\"/>\n  <circle cx=\"230\" cy=\"75\" r=\"5\" fill=\"#3ce858\"/>\n  <text x=\"70\" y=\"62\" fill=\"#3ce858\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">對稱點 A</text>\n  <text x=\"230\" y=\"62\" fill=\"#3ce858\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">對稱點 B</text>\n  <text x=\"110\" y=\"94\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">4.5 cm</text>\n  <text x=\"190\" y=\"94\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">? cm</text>\n</svg>"
         ],
         [
           "國字「中、田、日、木」這四個字中，哪一個字的對稱軸數量「最多」（有 4 條）？",
@@ -565,7 +569,8 @@
             "48 平方公分",
             "20 平方公分",
             "40 平方公分"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"80,30 240,30 200,115 40,115\" fill=\"rgba(77,208,225,0.22)\" stroke=\"#4dd0e1\" stroke-width=\"2.5\"/>\n  <line x1=\"80\" y1=\"30\" x2=\"80\" y2=\"115\" stroke=\"#ff5e7e\" stroke-width=\"2\" stroke-dasharray=\"4,4\"/>\n  <polyline points=\"80,105 90,105 90,115\" fill=\"none\" stroke=\"#ff5e7e\" stroke-width=\"1.8\"/>\n  <text x=\"120\" y=\"135\" fill=\"#ffd400\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">底 ＝ 12 cm</text>\n  <text x=\"112\" y=\"76\" fill=\"#ff8a65\" font-size=\"13\" font-weight=\"bold\">高 ＝ 8 cm</text>\n</svg>"
         ],
         [
           "一個梯形的上底是 6 公分、下底是 10 公分、高是 5 公分，面積是多少平方公分？",
@@ -574,7 +579,8 @@
             "80 平方公分",
             "30 平方公分",
             "50 平方公分"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"105,30 185,30 235,115 65,115\" fill=\"rgba(255,213,79,0.22)\" stroke=\"#ffd54f\" stroke-width=\"2.5\"/>\n  <line x1=\"105\" y1=\"30\" x2=\"105\" y2=\"115\" stroke=\"#ff5e7e\" stroke-width=\"2\" stroke-dasharray=\"4,4\"/>\n  <polyline points=\"105,105 115,105 115,115\" fill=\"none\" stroke=\"#ff5e7e\" stroke-width=\"1.8\"/>\n  <text x=\"145\" y=\"22\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">上底 6 cm</text>\n  <text x=\"150\" y=\"135\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">下底 10 cm</text>\n  <text x=\"138\" y=\"78\" fill=\"#ff8a65\" font-size=\"12\" font-weight=\"bold\">高 5 cm</text>\n</svg>"
         ],
         [
           "一個三角形的底是 14 公分、高是 6 公分，面積是多少平方公分？",
@@ -583,7 +589,8 @@
             "84 平方公分",
             "20 平方公分",
             "21 平方公分"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"120,25 235,115 55,115\" fill=\"rgba(60,232,88,0.22)\" stroke=\"#3ce858\" stroke-width=\"2.5\"/>\n  <line x1=\"120\" y1=\"25\" x2=\"120\" y2=\"115\" stroke=\"#ff5e7e\" stroke-width=\"2\" stroke-dasharray=\"4,4\"/>\n  <polyline points=\"120,105 130,105 130,115\" fill=\"none\" stroke=\"#ff5e7e\" stroke-width=\"1.8\"/>\n  <text x=\"145\" y=\"135\" fill=\"#ffd400\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">底 ＝ 14 cm</text>\n  <text x=\"152\" y=\"78\" fill=\"#ff8a65\" font-size=\"13\" font-weight=\"bold\">高 ＝ 6 cm</text>\n</svg>"
         ],
         [
           "已知一個三角形的面積是 30 平方公分，底是 10 公分，請問它的高是幾公分？",
@@ -601,7 +608,8 @@
             "216 平方公尺",
             "180 平方公尺",
             "162 平方公尺"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 145\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <rect x=\"45\" y=\"22\" width=\"210\" height=\"105\" fill=\"rgba(60,232,88,0.28)\" stroke=\"#3ce858\" stroke-width=\"2.5\"/>\n  <rect x=\"135\" y=\"22\" width=\"28\" height=\"105\" fill=\"#5d4037\" stroke=\"#ffd400\" stroke-width=\"1.5\"/>\n  <rect x=\"45\" y=\"65\" width=\"210\" height=\"20\" fill=\"#5d4037\" stroke=\"#ffd400\" stroke-width=\"1.5\"/>\n  <rect x=\"136\" y=\"66\" width=\"26\" height=\"18\" fill=\"#5d4037\"/>\n  <text x=\"150\" y=\"15\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">總長 18 m（直路寬 3 m）</text>\n  <text x=\"22\" y=\"78\" fill=\"#ffd400\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">總寬</text>\n  <text x=\"22\" y=\"92\" fill=\"#ffd400\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">12m</text>\n  <text x=\"205\" y=\"79\" fill=\"#ffe659\" font-size=\"11\" font-weight=\"bold\">橫路寬 2m</text>\n</svg>"
         ],
         [
           "一個梯形（上底 10 公分、下底 2 公分、高 13 公分）的鋪色區域，面積是多少平方公分？",
@@ -659,7 +667,8 @@
             "六角錐",
             "八角柱",
             "八角錐"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 160\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"110,20 190,20 220,40 190,60 110,60 80,40\" fill=\"rgba(79,195,247,0.28)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <polygon points=\"110,95 190,95 220,115 190,135 110,135 80,115\" fill=\"rgba(79,195,247,0.14)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <line x1=\"80\" y1=\"40\" x2=\"80\" y2=\"115\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <line x1=\"110\" y1=\"60\" x2=\"110\" y2=\"135\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <line x1=\"190\" y1=\"60\" x2=\"190\" y2=\"135\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <line x1=\"220\" y1=\"40\" x2=\"220\" y2=\"115\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <line x1=\"110\" y1=\"20\" x2=\"110\" y2=\"95\" stroke=\"#4fc3f7\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"190\" y1=\"20\" x2=\"190\" y2=\"95\" stroke=\"#4fc3f7\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <text x=\"150\" y=\"152\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">18 條邊 ・ 12 個頂點 ・ 8 個面</text>\n</svg>"
         ],
         [
           "在一個正方體中，和頂面（面 ABCD）互相垂直的側面有幾個？和前面（面 ABFE）互相平行的面有幾個？",
@@ -668,7 +677,8 @@
             "互相垂直的有 2 個面，互相平行的有 2 個面",
             "互相垂直的有 4 個面，互相平行的有 4 個面",
             "互相垂直的有 1 個面，互相平行的有 4 個面"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 145\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <rect x=\"85\" y=\"48\" width=\"95\" height=\"78\" fill=\"rgba(79,195,247,0.2)\" stroke=\"#4fc3f7\" stroke-width=\"2.2\"/>\n  <polygon points=\"85,48 125,22 220,22 180,48\" fill=\"rgba(255,212,0,0.25)\" stroke=\"#ffd400\" stroke-width=\"2.2\"/>\n  <polygon points=\"180,48 220,22 220,100 180,126\" fill=\"rgba(79,195,247,0.15)\" stroke=\"#4fc3f7\" stroke-width=\"2.2\"/>\n  <line x1=\"125\" y1=\"22\" x2=\"125\" y2=\"100\" stroke=\"#4fc3f7\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"85\" y1=\"126\" x2=\"125\" y2=\"100\" stroke=\"#4fc3f7\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"125\" y1=\"100\" x2=\"220\" y2=\"100\" stroke=\"#4fc3f7\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <text x=\"152\" y=\"39\" fill=\"#ffd400\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">頂面 ABCD</text>\n  <text x=\"132\" y=\"92\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">前面 ABFE</text>\n</svg>"
         ],
         [
           "把一個直徑 10 公分、高 25 公分的圓柱剪開成展開圖，側面展開後是什麼形狀？而且展開圖的高是多少公分？",
@@ -677,7 +687,8 @@
             "側面是三角形，底面是圓形，高是 10 公分",
             "側面是梯形，底面是正方形",
             "側面是扇形，高是 25 公分"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <ellipse cx=\"85\" cy=\"35\" rx=\"35\" ry=\"12\" fill=\"rgba(79,195,247,0.3)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <path d=\"M50,35 L50,115 A35,12 0 0,0 120,115 L120,35\" fill=\"rgba(79,195,247,0.16)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <text x=\"85\" y=\"20\" fill=\"#ffd400\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">直徑 10 cm</text>\n  <text x=\"24\" y=\"80\" fill=\"#ff8a65\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">高 25</text>\n  <text x=\"148\" y=\"80\" fill=\"#ffd400\" font-size=\"18\" font-weight=\"bold\">➔</text>\n  <rect x=\"180\" y=\"45\" width=\"95\" height=\"65\" fill=\"rgba(60,232,88,0.22)\" stroke=\"#3ce858\" stroke-width=\"2\"/>\n  <circle cx=\"227\" cy=\"24\" r=\"16\" fill=\"rgba(79,195,247,0.25)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <circle cx=\"227\" cy=\"131\" r=\"16\" fill=\"rgba(79,195,247,0.25)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <text x=\"227\" y=\"82\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">側面展開圖</text>\n</svg>"
         ],
         [
           "「五角錐」一共有幾個面、幾個頂點和幾條邊？",
@@ -686,7 +697,8 @@
             "7 個面、10 個頂點、15 條邊",
             "5 個面、5 個頂點、10 條邊",
             "6 個面、10 個頂點、15 條邊"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"150,18 90,95 115,125 185,125 210,95\" fill=\"rgba(186,104,200,0.2)\" stroke=\"#ba68c8\" stroke-width=\"2.2\"/>\n  <polygon points=\"90,95 120,78 180,78 210,95 185,125 115,125\" fill=\"none\" stroke=\"#ba68c8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"150\" y1=\"18\" x2=\"115\" y2=\"125\" stroke=\"#ba68c8\" stroke-width=\"2.2\"/>\n  <line x1=\"150\" y1=\"18\" x2=\"185\" y2=\"125\" stroke=\"#ba68c8\" stroke-width=\"2.2\"/>\n  <line x1=\"150\" y1=\"18\" x2=\"120\" y2=\"78\" stroke=\"#ba68c8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"150\" y1=\"18\" x2=\"180\" y2=\"78\" stroke=\"#ba68c8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <circle cx=\"150\" cy=\"18\" r=\"4\" fill=\"#ffd400\"/>\n  <text x=\"150\" y=\"146\" fill=\"#ffd400\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\">五角錐（底面為五邊形）</text>\n</svg>"
         ],
         [
           "「八角柱」的「頂點數 ＋ 邊數 ＋ 面數」總共是多少？",
@@ -704,7 +716,8 @@
             "長方形",
             "三角形",
             "梯形"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 158\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"90,22 45,115 135,115\" fill=\"rgba(255,138,101,0.22)\" stroke=\"#ff8a65\" stroke-width=\"2.2\"/>\n  <ellipse cx=\"90\" cy=\"115\" rx=\"45\" ry=\"12\" fill=\"rgba(255,138,101,0.3)\" stroke=\"#ff8a65\" stroke-width=\"2.2\"/>\n  <text x=\"90\" y=\"145\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">圓錐</text>\n  <text x=\"155\" y=\"78\" fill=\"#ffd400\" font-size=\"18\" font-weight=\"bold\">➔</text>\n  <path d=\"M225,85 L185,35 A65,65 0 0,1 265,35 Z\" fill=\"rgba(60,232,88,0.25)\" stroke=\"#3ce858\" stroke-width=\"2.2\"/>\n  <circle cx=\"225\" cy=\"116\" r=\"18\" fill=\"rgba(79,195,247,0.25)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <text x=\"225\" y=\"148\" fill=\"#3ce858\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">側面展開後？</text>\n</svg>"
         ],
         [
           "下列關於「球」的敘述，哪一項是「錯誤」的？",
