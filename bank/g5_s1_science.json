@@ -246,7 +246,8 @@
             "陽光穿過樹葉縫隙形成筆直的光束",
             "皮影戲布幕上出現人偶的影子",
             "晴天時操場上旗桿的影子"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <rect x=\"20\" y=\"75\" width=\"260\" height=\"65\" fill=\"rgba(79,195,247,0.22)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <text x=\"32\" y=\"66\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">空氣</text>\n  <text x=\"32\" y=\"94\" fill=\"#4fc3f7\" font-size=\"11\" font-weight=\"bold\">水中</text>\n  <line x1=\"150\" y1=\"18\" x2=\"150\" y2=\"138\" stroke=\"#b8c2ff\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"70\" y1=\"22\" x2=\"150\" y2=\"75\" stroke=\"#ffd400\" stroke-width=\"3\"/>\n  <line x1=\"150\" y1=\"75\" x2=\"195\" y2=\"135\" stroke=\"#ff5e7e\" stroke-width=\"3\"/>\n  <text x=\"90\" y=\"34\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\">空氣光線</text>\n  <text x=\"205\" y=\"122\" fill=\"#ff8a65\" font-size=\"12\" font-weight=\"bold\">水中偏折（折射）</text>\n</svg>"
         ],
         [
           "在黑暗的房間裡，打開手電筒照射一面平面鏡，下列關於光線行進的敘述哪一項正確？",
@@ -255,7 +256,8 @@
             "光線會直接穿透鏡子繼續直線前進",
             "鏡面越粗糙，反射出來的影像越清楚",
             "光線垂直射向鏡面時不會反射"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <rect x=\"40\" y=\"118\" width=\"220\" height=\"10\" fill=\"#90a4ae\" stroke=\"#fff\" stroke-width=\"1.5\"/>\n  <line x1=\"150\" y1=\"22\" x2=\"150\" y2=\"118\" stroke=\"#b8c2ff\" stroke-width=\"1.8\" stroke-dasharray=\"4,4\"/>\n  <line x1=\"65\" y1=\"35\" x2=\"150\" y2=\"118\" stroke=\"#ffd400\" stroke-width=\"3\"/>\n  <line x1=\"150\" y1=\"118\" x2=\"235\" y2=\"35\" stroke=\"#3ce858\" stroke-width=\"3\"/>\n  <polygon points=\"235,35 223,37 232,47\" fill=\"#3ce858\"/>\n  <text x=\"88\" y=\"45\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\">入射光</text>\n  <text x=\"195\" y=\"45\" fill=\"#3ce858\" font-size=\"12\" font-weight=\"bold\">反射光</text>\n  <text x=\"150\" y=\"18\" fill=\"#b8c2ff\" font-size=\"11\" text-anchor=\"middle\">法線</text>\n  <text x=\"128\" y=\"96\" fill=\"#ffd400\" font-size=\"11\" font-weight=\"bold\">入射角</text>\n  <text x=\"156\" y=\"96\" fill=\"#3ce858\" font-size=\"11\" font-weight=\"bold\">反射角</text>\n  <text x=\"150\" y=\"144\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">平面鏡（入射角 ＝ 反射角）</text>\n</svg>"
         ],
         [
           "山路轉彎處常設置大型「凸面鏡」讓駕駛人看到對向來車，主要利用凸面鏡的什麼特性？",
@@ -497,7 +499,8 @@
             "反射的次數不同",
             "發光的溫度不同",
             "磁力大小不同"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"150,24 100,124 200,124\" fill=\"rgba(255,255,255,0.14)\" stroke=\"#4fc3f7\" stroke-width=\"2.5\"/>\n  <line x1=\"25\" y1=\"88\" x2=\"122\" y2=\"80\" stroke=\"#ffffff\" stroke-width=\"4\"/>\n  <line x1=\"178\" y1=\"78\" x2=\"275\" y2=\"48\" stroke=\"#ff3b30\" stroke-width=\"2.5\"/>\n  <line x1=\"179\" y1=\"81\" x2=\"275\" y2=\"62\" stroke=\"#ff9500\" stroke-width=\"2.5\"/>\n  <line x1=\"180\" y1=\"84\" x2=\"275\" y2=\"76\" stroke=\"#ffd400\" stroke-width=\"2.5\"/>\n  <line x1=\"181\" y1=\"87\" x2=\"275\" y2=\"90\" stroke=\"#3ce858\" stroke-width=\"2.5\"/>\n  <line x1=\"182\" y1=\"90\" x2=\"275\" y2=\"104\" stroke=\"#3b9eff\" stroke-width=\"2.5\"/>\n  <line x1=\"183\" y1=\"93\" x2=\"275\" y2=\"118\" stroke=\"#b84dff\" stroke-width=\"2.5\"/>\n  <text x=\"65\" y=\"72\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">白色陽光</text>\n  <text x=\"150\" y=\"144\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">三稜鏡色散（紅光偏折最小、紫光最大）</text>\n</svg>"
         ],
         [
           "如果想要在晴天用噴霧器自己製造人工彩虹，應該選擇哪一個時間與方向最適合？",
@@ -515,7 +518,8 @@
             "紅、黃、藍",
             "紅、橙、黃",
             "青、洋紅、黃"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <circle cx=\"150\" cy=\"54\" r=\"38\" fill=\"rgba(255,40,40,0.58)\" stroke=\"#ff5e7e\" stroke-width=\"2\"/>\n  <circle cx=\"122\" cy=\"96\" r=\"38\" fill=\"rgba(40,230,80,0.58)\" stroke=\"#3ce858\" stroke-width=\"2\"/>\n  <circle cx=\"178\" cy=\"96\" r=\"38\" fill=\"rgba(40,120,255,0.58)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <text x=\"150\" y=\"38\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">紅 R</text>\n  <text x=\"104\" y=\"110\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">綠 G</text>\n  <text x=\"196\" y=\"110\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">藍 B</text>\n  <text x=\"150\" y=\"84\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">白光</text>\n  <text x=\"128\" y=\"68\" fill=\"#ffd400\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">黃</text>\n  <text x=\"172\" y=\"68\" fill=\"#ff80ff\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">洋紅</text>\n  <text x=\"150\" y=\"112\" fill=\"#80ffff\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">青</text>\n</svg>"
         ],
         [
           "舞臺燈光師把「藍光」和「綠光」同時打在白色布幕的同一處，觀眾會看到什麼顏色的光？",
@@ -766,7 +770,8 @@
             "音調變高",
             "音量變小",
             "完全發不出聲音"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <rect x=\"55\" y=\"24\" width=\"34\" height=\"104\" fill=\"rgba(79,195,247,0.18)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <rect x=\"55\" y=\"102\" width=\"34\" height=\"26\" fill=\"#0288d1\"/>\n  <text x=\"72\" y=\"146\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">A：空氣柱長</text>\n  <rect x=\"133\" y=\"24\" width=\"34\" height=\"104\" fill=\"rgba(79,195,247,0.18)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <rect x=\"133\" y=\"76\" width=\"34\" height=\"52\" fill=\"#0288d1\"/>\n  <text x=\"150\" y=\"146\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">B：空氣柱中</text>\n  <rect x=\"211\" y=\"24\" width=\"34\" height=\"104\" fill=\"rgba(79,195,247,0.18)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <rect x=\"211\" y=\"48\" width=\"34\" height=\"80\" fill=\"#0288d1\"/>\n  <text x=\"228\" y=\"146\" fill=\"#ffd400\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">C：空氣柱短</text>\n</svg>"
         ],
         [
           "我們不用轉頭看，就能分辨出正在說話的是爸爸還是媽媽，主要是因為兩人的什麼聲音特性不同？",
@@ -920,6 +925,26 @@
             "牙齒",
             "氣管軟骨"
           ]
+        ],
+        [
+          "【看圖判讀・聲波波形】觀察下圖中的甲波與乙波，關於這兩個聲音的比較，下列哪一項敘述「正確」？",
+          [
+            "甲波波形較密、振幅較小，代表「音調較高、音量較小」；乙波則「音調較低、音量較大」",
+            "甲波波形較密，代表聲音比較大聲；乙波振幅較大，代表音調比較高",
+            "甲波和乙波的音調完全一樣，只是樂器音色不同",
+            "乙波的波形比較疏，代表它發出的聲音比甲波更尖銳高亢"
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <text x=\"16\" y=\"24\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\">甲波（密＝高音、振幅小＝小聲）</text>\n  <path d=\"M16,46 Q26,32 36,46 T56,46 T76,46 T96,46 T116,46 T136,46 T156,46 T176,46 T196,46 T216,46 T236,46 T256,46 T276,46\" fill=\"none\" stroke=\"#ffd400\" stroke-width=\"2.5\"/>\n  <text x=\"16\" y=\"84\" fill=\"#4fc3f7\" font-size=\"12\" font-weight=\"bold\">乙波（疏＝低音、振幅大＝大聲）</text>\n  <path d=\"M16,118 Q48,78 80,118 T144,118 T208,118 T272,118\" fill=\"none\" stroke=\"#4fc3f7\" stroke-width=\"2.8\"/>\n</svg>"
+        ],
+        [
+          "【實驗設計・控制變因】如上圖，三個相同的玻璃瓶裝了不同高度的水（A 水最少、空氣柱最長；C 水最多、空氣柱最短）。如果「用嘴在瓶口吹氣」使空氣柱振動發聲，請預測哪一瓶的音調最高？實驗中哪一項是「操作變因」？",
+          [
+            "C 瓶音調最高（空氣柱最短）；操作變因是「瓶內空氣柱的長短（水量多寡）」",
+            "A 瓶音調最高（空氣柱最長）；操作變因是「瓶子的材質」",
+            "三瓶音調一樣高；因為瓶子大小相同",
+            "C 瓶音調最低；因為水最多會把聲音吸走"
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <rect x=\"55\" y=\"24\" width=\"34\" height=\"104\" fill=\"rgba(79,195,247,0.18)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <rect x=\"55\" y=\"102\" width=\"34\" height=\"26\" fill=\"#0288d1\"/>\n  <text x=\"72\" y=\"146\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">A：空氣柱長</text>\n  <rect x=\"133\" y=\"24\" width=\"34\" height=\"104\" fill=\"rgba(79,195,247,0.18)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <rect x=\"133\" y=\"76\" width=\"34\" height=\"52\" fill=\"#0288d1\"/>\n  <text x=\"150\" y=\"146\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">B：空氣柱中</text>\n  <rect x=\"211\" y=\"24\" width=\"34\" height=\"104\" fill=\"rgba(79,195,247,0.18)\" stroke=\"#4fc3f7\" stroke-width=\"2\"/>\n  <rect x=\"211\" y=\"48\" width=\"34\" height=\"80\" fill=\"#0288d1\"/>\n  <text x=\"228\" y=\"146\" fill=\"#ffd400\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">C：空氣柱短</text>\n</svg>"
         ]
       ]
     },
@@ -1022,7 +1047,8 @@
             "蠟燭的長度與粗細",
             "燭火燃燒的時間長短",
             "點火使用的打火機"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <rect x=\"58\" y=\"88\" width=\"16\" height=\"36\" fill=\"#fff\" stroke=\"#ffd400\" stroke-width=\"1.5\"/>\n  <ellipse cx=\"66\" cy=\"78\" rx=\"6\" ry=\"10\" fill=\"#ff9500\"/>\n  <text x=\"66\" y=\"144\" fill=\"#3ce858\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">甲：沒蓋瓶子</text>\n  <rect x=\"190\" y=\"34\" width=\"60\" height=\"90\" rx=\"8\" fill=\"rgba(79,195,247,0.15)\" stroke=\"#4fc3f7\" stroke-width=\"2.2\"/>\n  <rect x=\"212\" y=\"88\" width=\"16\" height=\"36\" fill=\"#fff\" stroke=\"#ffd400\" stroke-width=\"1.5\"/>\n  <ellipse cx=\"220\" cy=\"80\" rx=\"4\" ry=\"7\" fill=\"#ff5e7e\"/>\n  <text x=\"220\" y=\"144\" fill=\"#ff8a65\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">乙：廣口瓶蓋住</text>\n</svg>"
         ],
         [
           "利用小蘇打粉加白醋產生氣體，並將這種氣體倒入點燃蠟燭的燒杯中，發現低處的蠟燭先熄滅、高處的後熄滅。這證明了二氧化碳的什麼特性？",
@@ -1176,6 +1202,16 @@
             "氮氣",
             "氫氣"
           ]
+        ],
+        [
+          "【實驗設計・預測結果】如上圖，準備兩個大小不同的廣口瓶（大瓶 500 mL、小瓶 250 mL），同時蓋住兩支點燃且一模一樣的蠟燭。請預測哪一支蠟燭會先熄滅？這項實驗的「控制變因（必須保持不變的條件）」包含什麼？",
+          [
+            "小瓶的蠟燭先熄滅（氧氣較少）；控制變因包含「蠟燭大小與點燃時間必須相同」",
+            "大瓶的蠟燭先熄滅；控制變因是「廣口瓶的大小」",
+            "兩支會同時熄滅；因為火只要蓋起來就會立刻熄掉",
+            "小瓶的蠟燭燒比較久；因為空間小溫度比較高"
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <rect x=\"58\" y=\"88\" width=\"16\" height=\"36\" fill=\"#fff\" stroke=\"#ffd400\" stroke-width=\"1.5\"/>\n  <ellipse cx=\"66\" cy=\"78\" rx=\"6\" ry=\"10\" fill=\"#ff9500\"/>\n  <text x=\"66\" y=\"144\" fill=\"#3ce858\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">甲：沒蓋瓶子</text>\n  <rect x=\"190\" y=\"34\" width=\"60\" height=\"90\" rx=\"8\" fill=\"rgba(79,195,247,0.15)\" stroke=\"#4fc3f7\" stroke-width=\"2.2\"/>\n  <rect x=\"212\" y=\"88\" width=\"16\" height=\"36\" fill=\"#fff\" stroke=\"#ffd400\" stroke-width=\"1.5\"/>\n  <ellipse cx=\"220\" cy=\"80\" rx=\"4\" ry=\"7\" fill=\"#ff5e7e\"/>\n  <text x=\"220\" y=\"144\" fill=\"#ff8a65\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">乙：廣口瓶蓋住</text>\n</svg>"
         ]
       ]
     },
@@ -1264,7 +1300,8 @@
             "隔絕助燃物",
             "降低溫度至燃點以下",
             "增加空氣流通"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"150,22 72,126 228,126\" fill=\"rgba(255,106,0,0.2)\" stroke=\"#ff8a65\" stroke-width=\"3\"/>\n  <text x=\"150\" y=\"88\" font-size=\"28\" text-anchor=\"middle\">🔥</text>\n  <text x=\"150\" y=\"16\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">達到燃點（溫度）</text>\n  <text x=\"58\" y=\"144\" fill=\"#3ce858\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">可燃物</text>\n  <text x=\"242\" y=\"144\" fill=\"#4fc3f7\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">助燃物（氧氣）</text>\n</svg>"
         ],
         [
           "下列哪一種滅火方法，主要是利用「隔絕助燃物（氧氣）」的原理？",
@@ -1273,7 +1310,8 @@
             "晚會結束時對著營火灑水",
             "煮水沸騰後關閉瓦斯開關",
             "大樓之間預留寬闊的防火巷"
-          ]
+          ],
+          "<svg viewBox=\"0 0 300 155\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <polygon points=\"150,22 72,126 228,126\" fill=\"rgba(255,106,0,0.2)\" stroke=\"#ff8a65\" stroke-width=\"3\"/>\n  <text x=\"150\" y=\"88\" font-size=\"28\" text-anchor=\"middle\">🔥</text>\n  <text x=\"150\" y=\"16\" fill=\"#ffd400\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">達到燃點（溫度）</text>\n  <text x=\"58\" y=\"144\" fill=\"#3ce858\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">可燃物</text>\n  <text x=\"242\" y=\"144\" fill=\"#4fc3f7\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">助燃物（氧氣）</text>\n</svg>"
         ],
         [
           "晚會結束後對著營火灑水，以及失火時消防車用高壓水柱滅火，這兩種做法主要是利用移除燃燒三要素中的哪一項？",
@@ -1678,6 +1716,36 @@
             "小蘇打粉",
             "白砂糖"
           ]
+        ],
+        [
+          "【實驗設計・控制變因】觀察下圖的「鐵釘生鏽實驗」四支試管（甲：乾燥劑、乙：水＋空氣、丙：煮沸水＋表面封油層、丁：白醋＋空氣）。若想證明「水分」是鐵釘生鏽的必要條件，應該選擇哪兩支試管做對照？",
+          [
+            "甲和乙（唯一改變的變因是「有無水分」，其他條件皆相同）",
+            "乙和丙（這兩支是在比較「有無空氣」）",
+            "甲和丙（同時改變了水分和空氣兩個變因，無法比較）",
+            "丙和丁（同時改變了空氣和酸鹼性兩個變因）"
+          ],
+          "<svg viewBox=\"0 0 300 152\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <g stroke=\"#4fc3f7\" stroke-width=\"2\" fill=\"rgba(255,255,255,0.06)\">\n    <rect x=\"26\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"94\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"162\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"230\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n  </g>\n  <rect x=\"96\" y=\"76\" width=\"40\" height=\"42\" rx=\"10\" fill=\"rgba(79,195,247,0.35)\"/>\n  <rect x=\"164\" y=\"56\" width=\"40\" height=\"62\" rx=\"10\" fill=\"rgba(79,195,247,0.35)\"/>\n  <rect x=\"164\" y=\"48\" width=\"40\" height=\"10\" fill=\"#ffd400\"/>\n  <rect x=\"232\" y=\"76\" width=\"40\" height=\"42\" rx=\"10\" fill=\"rgba(255,138,101,0.45)\"/>\n  <g stroke=\"#cfd8dc\" stroke-width=\"3\">\n    <line x1=\"48\" y1=\"68\" x2=\"48\" y2=\"112\"/>\n    <line x1=\"116\" y1=\"68\" x2=\"116\" y2=\"112\"/>\n    <line x1=\"184\" y1=\"68\" x2=\"184\" y2=\"112\"/>\n    <line x1=\"252\" y1=\"68\" x2=\"252\" y2=\"112\"/>\n  </g>\n  <g fill=\"#fff\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">\n    <text x=\"48\" y=\"18\">甲：乾燥劑</text>\n    <text x=\"116\" y=\"18\">乙：水+空氣</text>\n    <text x=\"184\" y=\"18\">丙：水+油層</text>\n    <text x=\"252\" y=\"18\">丁：醋+空氣</text>\n    <text x=\"48\" y=\"138\" fill=\"#b8c2ff\">無水有氣</text>\n    <text x=\"116\" y=\"138\" fill=\"#4fc3f7\">有水有氣</text>\n    <text x=\"184\" y=\"138\" fill=\"#ffd400\">有水無氣</text>\n    <text x=\"252\" y=\"138\" fill=\"#ff8a65\">酸液有氣</text>\n  </g>\n</svg>"
+        ],
+        [
+          "【實驗設計・預測結果】承上圖的四支鐵釘試管，放置三天後，請先預測哪兩支試管的鐵釘「最不容易生鏽」？",
+          [
+            "甲（缺乏水分）和丙（油層隔絕空氣，缺乏氧氣）",
+            "乙（有水有空氣）和丁（酸性液體加速生鏽）",
+            "甲和丁",
+            "只有甲不會生鏽，丙泡在水裡一定會生鏽"
+          ],
+          "<svg viewBox=\"0 0 300 152\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <g stroke=\"#4fc3f7\" stroke-width=\"2\" fill=\"rgba(255,255,255,0.06)\">\n    <rect x=\"26\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"94\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"162\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"230\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n  </g>\n  <rect x=\"96\" y=\"76\" width=\"40\" height=\"42\" rx=\"10\" fill=\"rgba(79,195,247,0.35)\"/>\n  <rect x=\"164\" y=\"56\" width=\"40\" height=\"62\" rx=\"10\" fill=\"rgba(79,195,247,0.35)\"/>\n  <rect x=\"164\" y=\"48\" width=\"40\" height=\"10\" fill=\"#ffd400\"/>\n  <rect x=\"232\" y=\"76\" width=\"40\" height=\"42\" rx=\"10\" fill=\"rgba(255,138,101,0.45)\"/>\n  <g stroke=\"#cfd8dc\" stroke-width=\"3\">\n    <line x1=\"48\" y1=\"68\" x2=\"48\" y2=\"112\"/>\n    <line x1=\"116\" y1=\"68\" x2=\"116\" y2=\"112\"/>\n    <line x1=\"184\" y1=\"68\" x2=\"184\" y2=\"112\"/>\n    <line x1=\"252\" y1=\"68\" x2=\"252\" y2=\"112\"/>\n  </g>\n  <g fill=\"#fff\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">\n    <text x=\"48\" y=\"18\">甲：乾燥劑</text>\n    <text x=\"116\" y=\"18\">乙：水+空氣</text>\n    <text x=\"184\" y=\"18\">丙：水+油層</text>\n    <text x=\"252\" y=\"18\">丁：醋+空氣</text>\n    <text x=\"48\" y=\"138\" fill=\"#b8c2ff\">無水有氣</text>\n    <text x=\"116\" y=\"138\" fill=\"#4fc3f7\">有水有氣</text>\n    <text x=\"184\" y=\"138\" fill=\"#ffd400\">有水無氣</text>\n    <text x=\"252\" y=\"138\" fill=\"#ff8a65\">酸液有氣</text>\n  </g>\n</svg>"
+        ],
+        [
+          "【實驗設計・控制變因】如果想利用上圖證明「酸性物質（白醋）會加速鐵釘生鏽」，應該選擇哪兩支試管進行比較？此時「操作變因」是什麼？",
+          [
+            "選擇乙和丁；操作變因是「液體的種類（清水 vs. 白醋）」",
+            "選擇甲和丁；操作變因是「有無乾燥劑」",
+            "選擇丙和丁；操作變因是「有無油層」",
+            "四支試管全部混在一起比較"
+          ],
+          "<svg viewBox=\"0 0 300 152\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:#140c42;border:2.5px solid #ffd400;border-radius:12px;padding:4px\">\n  <g stroke=\"#4fc3f7\" stroke-width=\"2\" fill=\"rgba(255,255,255,0.06)\">\n    <rect x=\"26\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"94\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"162\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n    <rect x=\"230\" y=\"24\" width=\"44\" height=\"96\" rx=\"14\"/>\n  </g>\n  <rect x=\"96\" y=\"76\" width=\"40\" height=\"42\" rx=\"10\" fill=\"rgba(79,195,247,0.35)\"/>\n  <rect x=\"164\" y=\"56\" width=\"40\" height=\"62\" rx=\"10\" fill=\"rgba(79,195,247,0.35)\"/>\n  <rect x=\"164\" y=\"48\" width=\"40\" height=\"10\" fill=\"#ffd400\"/>\n  <rect x=\"232\" y=\"76\" width=\"40\" height=\"42\" rx=\"10\" fill=\"rgba(255,138,101,0.45)\"/>\n  <g stroke=\"#cfd8dc\" stroke-width=\"3\">\n    <line x1=\"48\" y1=\"68\" x2=\"48\" y2=\"112\"/>\n    <line x1=\"116\" y1=\"68\" x2=\"116\" y2=\"112\"/>\n    <line x1=\"184\" y1=\"68\" x2=\"184\" y2=\"112\"/>\n    <line x1=\"252\" y1=\"68\" x2=\"252\" y2=\"112\"/>\n  </g>\n  <g fill=\"#fff\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">\n    <text x=\"48\" y=\"18\">甲：乾燥劑</text>\n    <text x=\"116\" y=\"18\">乙：水+空氣</text>\n    <text x=\"184\" y=\"18\">丙：水+油層</text>\n    <text x=\"252\" y=\"18\">丁：醋+空氣</text>\n    <text x=\"48\" y=\"138\" fill=\"#b8c2ff\">無水有氣</text>\n    <text x=\"116\" y=\"138\" fill=\"#4fc3f7\">有水有氣</text>\n    <text x=\"184\" y=\"138\" fill=\"#ffd400\">有水無氣</text>\n    <text x=\"252\" y=\"138\" fill=\"#ff8a65\">酸液有氣</text>\n  </g>\n</svg>"
         ]
       ]
     }
