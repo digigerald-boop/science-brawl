@@ -259,6 +259,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
 
   const params = new URLSearchParams(location.search);
   const bankName = params.get('bank') || 'g5_s1_science';
+  const isMathBoost = (bankName === 'g5_s1_math');
   const app = document.getElementById('app');
  
   let DATA;
@@ -316,6 +317,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
   const BOX_KEY = 'brawl-mystery-boxes';
   function grantBoxes(count, reason) {
     if (count <= 0) return;
+    if (isMathBoost) count *= 2;
     if (isTired()) {
       setTimeout(() => drop(`💤 本科今日已滿 ${DAILY_LIMIT} 題！換其他科目升級才有寶箱喔！`), 750);
       return;
@@ -325,9 +327,10 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     setTimeout(() => drop(`🎁 ${reason}！獲得亂鬥寶箱 ×${count}`), 750);
   }
   function addXp(amount) {
+    if (isMathBoost) amount *= 2;
     const oldLv = Math.floor(S.xp / 100) + 1;
-    // 疲勞期答題只給 2 XP（防止狂刷擅長科目農分）
-    const actualXp = isTired() ? Math.min(2, amount) : amount;
+    // 疲勞期答題只給 2 XP（數學加倍期為 4 XP，防止狂刷單一科目農分）
+    const actualXp = isTired() ? Math.min(isMathBoost ? 4 : 2, amount) : amount;
     S.xp += actualXp;
     const newLv = Math.floor(S.xp / 100) + 1;
     if (newLv > oldLv) {
@@ -848,7 +851,8 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     const left = S.grid.filter(c => !c.gone).length;
     const tired = isTired();
     const v = $('<div style="display:grid;gap:12px"></div>');
-    v.append($(`<div class="panel">${tired ? '<p style="color:#ffb3a8">💤 <b>本科今日已練滿 30 題（進入疲勞期）</b>：現在答對只得 2 XP 且不掉寶箱！快回大廳換練其他科目拿滿額獎勵吧！</p>' : '<p>點一下礦石開始挖！每科每天前 <b>30 題</b>享滿額經驗與升級寶箱（今日答對 10 題可完成大廳全科任務！）。</p>'}<div class="legend">${(() => { const w = getTopicWeights(); return KEYS.map(k => `<span><i style="background:${oreTex(k, 1)} center/100% 100%"></i>${T[k].ore}＝${T[k].name}${w[k] >= 3.5 ? ' <b style="color:#ff8a65;font-size:12px">🎯弱點加倍</b>' : ''}</span>`).join(''); })()}</div></div>`));
+    const mathPromo = isMathBoost ? '<div style="background:linear-gradient(90deg,rgba(255,212,0,.22),rgba(184,77,255,.22));border:2px solid var(--gold);border-radius:10px;padding:6px 10px;margin-bottom:6px;color:#ffe659;font-size:14px">📐🔥 <b>數學科限時狂歡加倍中！</b>挖礦礦石 ×2、經驗 XP ×2、升級／通關寶箱 ×2！</div>' : '';
+    v.append($(`<div class="panel">${mathPromo}${tired ? '<p style="color:#ffb3a8">💤 <b>本科今日已練滿 30 題（進入疲勞期）</b>：現在答對只得 ' + (isMathBoost ? 4 : 2) + ' XP 且不掉寶箱！快回大廳換練其他科目拿滿額獎勵吧！</p>' : '<p>點一下礦石開始挖！每科每天前 <b>30 題</b>享滿額經驗與升級寶箱（今日答對 10 題可完成大廳全科任務！）。</p>'}<div class="legend">${(() => { const w = getTopicWeights(); return KEYS.map(k => `<span><i style="background:${oreTex(k, 1)} center/100% 100%"></i>${T[k].ore}＝${T[k].name}${w[k] >= 3.5 ? ' <b style="color:#ff8a65;font-size:12px">🎯弱點加倍</b>' : ''}</span>`).join(''); })()}</div></div>`));
     const g = $('<div class="mine"></div>');
     S.grid.forEach((c) => {
       const b = $(`<button class="blk ${c.gone ? 'gone' : ''}" aria-label="${c.gone ? '已挖空' : T[c.k].ore + '：' + T[c.k].name}"></button>`);
@@ -862,7 +866,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
             if (!ok) { render(); return; }
             c.gone = true;
             const crit = S.made.axolotl && Math.random() < 0.35;
-            const gain = 2 + (S.ch === 'fox' ? 1 : 0) + (crit ? 2 : 0) + (isDouble ? 2 : 0);
+            const gain = (2 + (S.ch === 'fox' ? 1 : 0) + (crit ? 2 : 0) + (isDouble ? 2 : 0)) * (isMathBoost ? 2 : 1);
             S.inv[c.k] += gain; addXp(15); save();
             drop(`<i style="background:${oreIcon(c.k)} center/100% 100%"></i>${crit ? '🦎 幸運暴擊！' : ''}${isDouble ? '🦊 雙倍採集！' : ''}+${gain} ${T[c.k].ore}`); render();
           }, { onFirstWrong: () => { c.hp = 0; S.wrongLog.push(c.k); save(); } });
@@ -890,7 +894,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
         if (i >= list.length) return render();
         const e = list[i++];
         ask(e.k, { type: e.type, d: e.d }, (first) => {
-          if (first) { S.inv[e.k] += 2; addXp(12); drop(`<i style="background:${oreIcon(e.k)} center/100% 100%"></i>+2 ${T[e.k].ore}`); }
+          if (first) { const g = isMathBoost ? 4 : 2; S.inv[e.k] += g; addXp(12); drop(`<i style="background:${oreIcon(e.k)} center/100% 100%"></i>+${g} ${T[e.k].ore}`); }
           save(); step();
         }, { next: i < list.length ? '下一題 →' : '完成', header: `📖 複習 ${i} / ${list.length} ` });
       };
@@ -938,7 +942,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
         b.addEventListener('click', () => ask(c.e.k, { type: c.e.type, d: c.e.d }, (ok) => {
           if (!ok) { render(); return; }
           c.gone = true;
-          S.inv[c.e.k] += 2; addXp(12); drop(`<i style="background:${oreIcon(c.e.k)} center/100% 100%"></i>+2 ${T[c.e.k].ore}`);
+          const wg = isMathBoost ? 4 : 2; S.inv[c.e.k] += wg; addXp(12); drop(`<i style="background:${oreIcon(c.e.k)} center/100% 100%"></i>+${wg} ${T[c.e.k].ore}`);
           if (WG.every(x => x.gone)) { KEYS.forEach(k => S.inv[k]++); addXp(40); drop('⚒ 弱點礦區清空！每種礦 +1'); }
           save(); render();
         }, { header: '⚒ 弱點礦區 ' }));
@@ -1012,7 +1016,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
   function boom(c) {
     ask(c.k, pickQ(c.k), (ok) => {
       c.gone = true;
-      if (ok) { const n = 3 + (S.ch === 'dino' ? 2 : 0); S.inv[c.k] += n; addXp(25); drop(`<i style="background:${oreIcon(c.k)} center/100% 100%"></i>拆彈成功 +${n} ${T[c.k].ore}`); }
+      if (ok) { const n = (3 + (S.ch === 'dino' ? 2 : 0)) * (isMathBoost ? 2 : 1); S.inv[c.k] += n; addXp(25); drop(`<i style="background:${oreIcon(c.k)} center/100% 100%"></i>拆彈成功 +${n} ${T[c.k].ore}`); }
       else { shuffle(KEYS.filter(k => S.inv[k] > 0)).slice(0, 2).forEach(k => S.inv[k]--); S.wrongLog.push(c.k); SFX.boom(); triggerShake(); drop('💥 轟！礦物被炸掉了'); }
       save(); render();
     }, { strict: true, night: true, time: 15, next: '繼續', header: '💥 苦力怕要爆炸了！ ' });

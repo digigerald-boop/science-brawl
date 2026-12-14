@@ -420,7 +420,7 @@ h1 {
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <span class="patch-ver-tag">NEW v2.6</span>
       <span style="font-family:var(--font-display);font-size:15px;color:#fff;">
-        📢 <b style="color:var(--gold)">2026/12/14 本日改版上線：</b>神兵附魔突破 +5 七彩極光、100 礦換寶箱＆國語 300 題素養大升級！
+        📢 <b style="color:var(--gold)">2026/12/14 本日改版上線：</b>數學科全獎勵 ×2 倍狂歡、神兵附魔突破 +5 七彩極光＆100 礦換寶箱！
       </span>
     </div>
     <button type="button" class="patch-open-btn" id="open-patch-btn">📜 查看更新說明</button>
@@ -486,13 +486,14 @@ h1 {
           </div>
         </a>
 
-        <a class="exp-card" href="game.html?bank=g5_s1_math">
+        <a class="exp-card" href="game.html?bank=g5_s1_math" style="border-color:var(--gold);box-shadow:0 6px 0 var(--edge),0 0 18px rgba(255,212,0,.55)">
           <div class="banner math">
+            <span style="position:absolute;top:8px;left:8px;z-index:2;background:linear-gradient(90deg,#ff5e7e,#ffd400);color:#09061c;border:2px solid var(--edge);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:900;box-shadow:0 2px 0 var(--edge)">🔥 獎勵 ×2 倍</span>
             <span class="live-pill" id="stamina-math"><i class="dot"></i> 精力 30/30</span>
             <div class="banner-icon">📐</div>
           </div>
           <div class="card-body">
-            <div class="card-title">數學大亂鬥（期末五單元）</div>
+            <div class="card-title">數學大亂鬥（期末五單元）<span style="font-size:13px;color:#ff8a65">【全獎勵2倍】</span></div>
             <div class="card-desc">異分母分數加減、線對稱圖形、整數四則運算、平面面積與柱體錐體球！</div>
             <div class="card-meta" data-save="exam-brawl-g5-s1-math">
               <span>等級 1</span><span>已勝 0 場</span>
@@ -646,6 +647,10 @@ h1 {
     </div>
     <h2 style="font-family:var(--font-display);color:var(--gold);margin:0;font-size:26px;text-shadow:2px 2px 0 var(--edge)">📢 本日更新公告</h2>
     <div class="patch-list">
+      <div class="patch-item" style="border-color:var(--gold)">
+        <div class="patch-item-head"><span class="p-tag p-new">2X</span> 數學科「全獎勵 ×2 倍」狂歡活動啟動！</div>
+        <p>挑戰「<b>📐 數學大亂鬥（期末五單元）</b>」享全站最高禮遇：<b>挖礦礦石 ×2、經驗值 XP ×2、升級與通關寶箱 ×2</b>（連勝火焰加成與苦力怕拆彈也同步翻倍），想衝總積分與收集神兵零件就趁現在！</p>
+      </div>
       <div class="patch-item">
         <div class="patch-item-head"><span class="p-tag p-new">NEW</span> 裝備「附魔突破（+1 → +5 MAX）」＆ 排行榜 24h 亮光</div>
         <p>裝備全合成完了嗎？現在各科「合成台」可消耗多餘礦石讓神兵突破升級！每次突破永久 <b>+50 榮譽積分</b>，並可<b>最多同時在排行榜點亮 3 把神兵</b>，各維持 <b>24 小時</b>（熄滅後可耗 20 礦續光），整列光環取最高階特效：</p>
@@ -1789,7 +1794,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // =========================================================================
 // 📢 版本更新公告控制（每次改版更換 PATCH_VERSION 就會自動彈出一次上版公告）
 // =========================================================================
-const PATCH_VERSION = '2026-12-14-v2.6';
+const PATCH_VERSION = '2026-12-14-v2.6.1';
 const PATCH_SEEN_KEY = 'brawl-seen-patch';
 
 function openPatchModal() {
