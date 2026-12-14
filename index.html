@@ -386,11 +386,6 @@ h1 {
 .p-fix { background: #ff5e7e; color: #fff; }
 .p-rule { background: #b84dff; color: #fff; }
 .aura-preview-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.rank-aura-tip {
-  background: rgba(255, 212, 0, 0.12); border: 2px dashed var(--gold);
-  border-radius: 12px; padding: 8px 12px; font-size: 13px; color: #ffe659;
-  line-height: 1.5;
-}
 </style>
 </head>
 <body>
@@ -605,9 +600,6 @@ h1 {
           <span style="font-size:14px;color:var(--dim)" id="rank-mode-note">目前為「本機榮譽榜」</span>
           <button class="sync-btn" id="btn-sync">🚀 更新我的戰績與組合上榜</button>
         </div>
-        <div class="rank-aura-tip">
-          ✨ <b>如何讓名字在排行榜上發光？</b>快去各科「<b>合成台</b>」將已做出的裝備進行「<b>附魔突破（+1 → +5 MAX）</b>」，每次突破永久 +50 積分並可<b>最多同時點亮 3 把神兵（各維持 24 小時）</b>，整列光環以最高階神兵為準！
-        </div>
         <div id="rank-list" style="display:grid;gap:10px"></div>
       </div>
 
@@ -702,7 +694,7 @@ async function syncNetworkClock() {
       const serverUtcMs = Date.parse(dateHdr);
       if (!isNaN(serverUtcMs)) {
         const rtt = Date.now() - t0;
-        netTimeOffsetMs = (serverUtcMs + rtt / 2) - Date.now();
+        netTimeOffsetMs = Math.round((serverUtcMs + rtt / 2) - Date.now());
         return;
       }
     }
@@ -718,7 +710,7 @@ async function syncNetworkClock() {
         const serverUtcMs = Date.parse(data.dateTime + 'Z');
         if (!isNaN(serverUtcMs)) {
           const rtt = Date.now() - t0;
-          netTimeOffsetMs = (serverUtcMs + rtt / 2) - Date.now();
+          netTimeOffsetMs = Math.round((serverUtcMs + rtt / 2) - Date.now());
         }
       }
     }
@@ -1579,7 +1571,7 @@ async function syncScore(showToast = false, oldBaseName = '') {
   const petTag = activePet ? `${activePet.ico} ` : '';
   const dvList = getDivineAuras();
   const dwTag = dvList.length
-    ? '|DW:' + dvList.map(dv => `${dv.name}:${dv.lv}:${dv.expiresAt || 0}`).join(',')
+    ? '|DW:' + dvList.map(dv => `${dv.name}:${dv.lv}:${Math.round(dv.expiresAt || 0)}`).join(',')
     : '';
   const fullNameWithTag = `[${info.maxR}|${petTag}${info.label}${dwTag}] ${baseName}`;
   const stripTag = str => String(str || '').replace(/^\[[^\]]+\]\s*/, '').trim();
@@ -1628,7 +1620,7 @@ function extractDivineMeta(str) {
   if (!m) return { list: [], maxActiveLv: 0, cleanStr: str };
   const nowUtc = Date.now() + netTimeOffsetMs;
   const list = m[1].split(',').map(seg => {
-    const p = seg.match(/^([^:]+):(\d+):(\d+)$/);
+    const p = seg.match(/^([^:]+):(\d+):(\d+(?:\.\d+)?)$/);
     if (!p) return null;
     const lv = Math.min(5, Math.max(1, Number(p[2]) || 1));
     const exp = Number(p[3]) || 0;

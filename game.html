@@ -195,7 +195,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
         const serverUtcMs = Date.parse(dateHdr);
         if (!isNaN(serverUtcMs)) {
           const rtt = Date.now() - t0;
-          netTimeOffsetMs = (serverUtcMs + rtt / 2) - Date.now();
+          netTimeOffsetMs = Math.round((serverUtcMs + rtt / 2) - Date.now());
           return;
         }
       }
@@ -211,7 +211,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
           const serverUtcMs = Date.parse(data.dateTime + 'Z');
           if (!isNaN(serverUtcMs)) {
             const rtt = Date.now() - t0;
-            netTimeOffsetMs = (serverUtcMs + rtt / 2) - Date.now();
+            netTimeOffsetMs = Math.round((serverUtcMs + rtt / 2) - Date.now());
           }
         }
       }
@@ -1044,7 +1044,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
 
   function activateDivineAura(weaponName, lv) {
     const nowUtc = Date.now() + netTimeOffsetMs;
-    const expiresAt = nowUtc + 24 * 3600 * 1000;
+    const expiresAt = Math.round(nowUtc + 24 * 3600 * 1000);
     let list = getDivineAuras().filter(x => x.name !== weaponName);
     list.unshift({ name: weaponName, lv: lv, expiresAt: expiresAt });
     // 優先保留仍在發光的神兵，最多同時展示 3 把
