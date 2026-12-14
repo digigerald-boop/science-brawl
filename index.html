@@ -347,6 +347,50 @@ h1 {
   width: 100%; padding: 12px; border-radius: 12px; border: 3px solid var(--edge);
   background: #140c42; color: #fff; font-family: var(--font-display); font-size: 20px; text-align: center; font-weight: 700;
 }
+
+/* ===== 版本更新公告（上版儀式感） ===== */
+.patch-banner {
+  background: linear-gradient(135deg, #4a1942, #252759 55%, #153b6e);
+  border: 3.5px solid var(--gold); border-radius: 16px;
+  box-shadow: 0 5px 0 var(--edge), 0 0 16px rgba(255, 212, 0, 0.35);
+  padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 10px; cursor: pointer;
+  transition: transform 0.12s, filter 0.12s;
+}
+.patch-banner:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.patch-ver-tag {
+  background: linear-gradient(90deg, #ff5e7e, #ffd400); color: #09061c;
+  font-family: var(--font-display); font-size: 12px; font-weight: 900;
+  padding: 2px 9px; border-radius: 999px; border: 2px solid var(--edge);
+}
+.patch-open-btn {
+  background: linear-gradient(#ffe659, var(--gold)); border: 2.5px solid var(--edge);
+  border-radius: 10px; padding: 4px 12px; font-family: var(--font-display);
+  font-size: 14px; font-weight: 900; color: #fff; cursor: pointer;
+  box-shadow: 0 3px 0 var(--gold-dark);
+  text-shadow: -1.5px 0 var(--edge), 1.5px 0 var(--edge), 0 -1.5px var(--edge), 0 1.5px var(--edge);
+}
+.patch-list { display: grid; gap: 10px; text-align: left; }
+.patch-item {
+  background: rgba(10, 6, 28, 0.62); border: 2.5px solid var(--edge);
+  border-radius: 12px; padding: 10px 12px; display: grid; gap: 5px;
+}
+.patch-item-head {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  font-family: var(--font-display); font-size: 16px; color: var(--gold);
+}
+.patch-item p { margin: 0; font-size: 13px; color: var(--dim); line-height: 1.55; }
+.p-tag { font-size: 11px; font-weight: 900; padding: 1px 7px; border-radius: 6px; border: 2px solid var(--edge); }
+.p-new { background: #3ce858; color: #09061c; }
+.p-up  { background: #3b9eff; color: #fff; }
+.p-fix { background: #ff5e7e; color: #fff; }
+.p-rule { background: #b84dff; color: #fff; }
+.aura-preview-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.rank-aura-tip {
+  background: rgba(255, 212, 0, 0.12); border: 2px dashed var(--gold);
+  border-radius: 12px; padding: 8px 12px; font-size: 13px; color: #ffe659;
+  line-height: 1.5;
+}
 </style>
 </head>
 <body>
@@ -374,6 +418,17 @@ h1 {
     <span class="hero-tag">⚔️ 156武器 × ⚡ 123狀態 × 🏅 155稱號 ＝ 297萬種傳說組合！</span>
     <h1>知識大亂鬥</h1>
     <p class="sub">每科每天前 30 題享滿額獎勵，五科各答對 10 題直接領全制霸大獎！</p>
+  </div>
+
+  <!-- ===== 本日版本更新公告條（上版橫幅） ===== -->
+  <div class="patch-banner" id="open-patch-banner" role="button" tabindex="0" title="點擊查看完整改版更新說明">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="patch-ver-tag">NEW v2.6</span>
+      <span style="font-family:var(--font-display);font-size:15px;color:#fff;">
+        📢 <b style="color:var(--gold)">2026/12/14 本日改版上線：</b>神兵附魔突破 +5 七彩極光、100 礦換寶箱＆國語 300 題素養大升級！
+      </span>
+    </div>
+    <button type="button" class="patch-open-btn" id="open-patch-btn">📜 查看更新說明</button>
   </div>
 
   <!-- ===== 今日全科制霸任務看板 ===== -->
@@ -550,6 +605,9 @@ h1 {
           <span style="font-size:14px;color:var(--dim)" id="rank-mode-note">目前為「本機榮譽榜」</span>
           <button class="sync-btn" id="btn-sync">🚀 更新我的戰績與組合上榜</button>
         </div>
+        <div class="rank-aura-tip">
+          ✨ <b>如何讓名字在排行榜上發光？</b>快去各科「<b>合成台</b>」將已做出的裝備進行「<b>附魔突破（+1 → +5 MAX）</b>」，每次突破永久 +50 積分並點亮 24 小時華麗光環！
+        </div>
         <div id="rank-list" style="display:grid;gap:10px"></div>
       </div>
 
@@ -584,6 +642,47 @@ h1 {
     <div class="triple-reveal" id="rw-slots"></div>
     <p style="font-size:13px;color:var(--dim);margin:0" id="rw-desc">新獲得的零件已自動裝備並收進混搭台！</p>
     <button class="play-btn" id="close-rw-btn">太帥了！收下這套組合</button>
+  </div>
+</div>
+
+<!-- 本日改版更新說明彈窗（上版公告） -->
+<div class="modal" id="patch-modal" hidden>
+  <div class="modal-card" style="width:min(540px,100%)">
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
+      <span class="patch-ver-tag" style="font-size:13px;padding:3px 10px">v2.6 神兵覺醒大改版</span>
+      <span style="font-size:13px;color:var(--dim)">上線日期：2026/12/14</span>
+    </div>
+    <h2 style="font-family:var(--font-display);color:var(--gold);margin:0;font-size:26px;text-shadow:2px 2px 0 var(--edge)">📢 本日更新公告</h2>
+    <div class="patch-list">
+      <div class="patch-item">
+        <div class="patch-item-head"><span class="p-tag p-new">NEW</span> 裝備「附魔突破（+1 → +5 MAX）」＆ 排行榜 24h 亮光</div>
+        <p>裝備全合成完了嗎？現在各科「合成台」可消耗多餘礦石讓神兵突破升級！每次突破永久 <b>+50 榮譽積分</b>，並放上全班排行榜發光 <b>24 小時</b>（熄滅後可耗 20 礦續光），階級越高特效越華麗：</p>
+        <div class="aura-preview-row">
+          <span class="divine-pill dv-1">✨ +1 銀藍</span>
+          <span class="divine-pill dv-2">✨ +2 翡翠</span>
+          <span class="divine-pill dv-3">✨ +3 星紫</span>
+          <span class="divine-pill dv-4">✨ +4 烈焰金</span>
+          <span class="divine-pill dv-5">✨ +5 MAX 七彩極光</span>
+        </div>
+      </div>
+      <div class="patch-item">
+        <div class="patch-item-head"><span class="p-tag p-new">NEW</span> 100 顆礦石兌換「亂鬥寶箱」</div>
+        <p>各科合成台新增兌換區！消耗任意 <b>100 顆礦石</b>（系統自動平均扣除）即可直接換取 <b>1 個三連抽亂鬥寶箱</b>（每科每日限換 2 次），快去大廳狂抽傳說稱號！</p>
+      </div>
+      <div class="patch-item">
+        <div class="patch-item-head"><span class="p-tag p-up">UP</span> 297 萬種史詩稱號＆武器池大擴充</div>
+        <p>全新收錄「日本古神話＆戰國名刀」、「臺灣原住民族＆鄭氏時期」、「荷西大航海時代」三大主題（如<b>第六天魔王、延平郡王國姓爺、臺南熱蘭遮城守護者、西班牙聖多明哥城主宰者</b>），邊抽邊記歷史考點！</p>
+      </div>
+      <div class="patch-item">
+        <div class="patch-item-head"><span class="p-tag p-up">UP</span> 國語科 300 題 108 課綱長文素養升級</div>
+        <p>國語題庫全面翻新至 <b>300 題</b>長文閱讀與情境推理題，並支援語音朗讀，大幅強化閱讀理解實力！</p>
+      </div>
+      <div class="patch-item">
+        <div class="patch-item-head"><span class="p-tag p-rule">RULE</span> 公平競技＆護眼宵禁上線</div>
+        <p>全面改為「<b>單次作答＋答錯強制看解析 3 秒</b>」、移除刪選項劇透技能（小靈改為超實用「雙倍採集」）、修復改名重複上榜問題，並啟用 <b>22:30～06:30 深夜休館結界</b>（比對網路標準時間），準時睡覺隔天才能再戰！</p>
+      </div>
+    </div>
+    <button class="play-btn" id="close-patch-btn">🔥 太帥了！立刻開始冒險</button>
   </div>
 </div>
 
@@ -1674,6 +1773,36 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     if (target === 'report') renderHomeReport();
   });
 });
+
+
+// =========================================================================
+// 📢 版本更新公告控制（每次改版更換 PATCH_VERSION 就會自動彈出一次上版公告）
+// =========================================================================
+const PATCH_VERSION = '2026-12-14-v2.6';
+const PATCH_SEEN_KEY = 'brawl-seen-patch';
+
+function openPatchModal() {
+  document.getElementById('patch-modal').hidden = false;
+}
+function closePatchModal() {
+  localStorage.setItem(PATCH_SEEN_KEY, PATCH_VERSION);
+  document.getElementById('patch-modal').hidden = true;
+}
+
+document.getElementById('open-patch-banner').addEventListener('click', openPatchModal);
+document.getElementById('open-patch-banner').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPatchModal(); }
+});
+document.getElementById('open-patch-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  openPatchModal();
+});
+document.getElementById('close-patch-btn').addEventListener('click', closePatchModal);
+
+// 若已有玩家名稱且尚未看過本版更新說明，進大廳時自動彈出一次（不跟首次取名視窗重疊）
+if (playerName && localStorage.getItem(PATCH_SEEN_KEY) !== PATCH_VERSION) {
+  openPatchModal();
+}
 
 function checkSoon(el) {
   if (el.classList.contains('soon')) {
