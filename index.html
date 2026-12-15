@@ -928,6 +928,13 @@ const SUBJECTS = [
   { key: 'exam-brawl-g5-s1-chi',  bank: 'g5_s1_chinese', short: '📚 國語', pillId: 'stamina-chi',  name: '📚 五上國語（文字冒險）' }
 ];
 
+const MONTHLY_MILESTONES = [
+  { days: 3,  boxes: 1, pts: 100,  name: '🌱 冒險起步' },
+  { days: 7,  boxes: 2, pts: 300,  name: '🔥 週勤勇士' },
+  { days: 14, boxes: 3, pts: 600,  name: '⚔️ 半月霸主' },
+  { days: 21, boxes: 5, pts: 1000, name: '👑 全勤傳說' }
+];
+
 // =========================================================================
 // 🛡️ 三層防髒話與不雅字詞過濾器（中英文＋諧音＋符號變形防繞過）
 // =========================================================================
@@ -1915,13 +1922,6 @@ document.getElementById('btn-copy-all-report').addEventListener('click', async (
 // =========================================================================
 // 📅 本月冒險簽到月曆（自動彙整五科每日作答紀錄，累計天數領寶箱與積分）
 // =========================================================================
-const MONTHLY_MILESTONES = [
-  { days: 3,  boxes: 1, pts: 100,  name: '🌱 冒險起步' },
-  { days: 7,  boxes: 2, pts: 300,  name: '🔥 週勤勇士' },
-  { days: 14, boxes: 3, pts: 600,  name: '⚔️ 半月霸主' },
-  { days: 21, boxes: 5, pts: 1000, name: '👑 全勤傳說' }
-];
-
 function getTaiwanNow() {
   return new Date(Date.now() + netTimeOffsetMs + 8 * 3600 * 1000);
 }

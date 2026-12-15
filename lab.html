@@ -287,8 +287,9 @@ h1 { font-size: clamp(24px, 5.5vw, 36px); color: var(--gold); font-style: italic
       // Standard MC (for math_svg generator)
       const [qq, ops] = q.d;
       const right = ops[0];
-      area.append($(`<div class="q"></div>`)).firstChild;
-      area.lastChild.textContent = qq;
+      const qEl = $('<div class="q"></div>');
+      qEl.textContent = qq;
+      area.append(qEl);
       if (q.d[2]) {
         const fig = $('<div></div>');
         fig.innerHTML = q.d[2];
