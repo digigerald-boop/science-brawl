@@ -1507,7 +1507,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     v.append($(`<div class="panel"><h2>📖 錯題本</h2><p>答錯的題目會自動記在這裡，挖礦時有一半機會優先出現。<b style="color:var(--gold)">同一題第一次就答對 2 次</b>就算學會，會從本子裡畢業！</p>${weak ? `<p>${weak}</p>` : '<p class="note">目前沒有錯題，繼續保持！</p>'}</div>`));
     const go = $(`<button class="btn go" ${S.book.length ? '' : 'disabled'}>⛏ 複習錯題（第一次答對 +2 礦物）</button>`);
     go.addEventListener('click', () => {
-      refill(); const list = shuffle(S.book).slice(0, 10); let i = 0;
+      const list = shuffle(S.book).slice(0, 10); let i = 0;
       const step = () => {
         if (i >= list.length) return render();
         const e = list[i++];
@@ -1546,13 +1546,13 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
  
   function charSel() {
     const v = $('<div style="display:grid;gap:12px"></div>');
-    v.append($('<div class="panel"><h2>🎭 選擇你的鬥士</h2><p>每位鬥士有「被動」，還有次數有限的「技能」，在題目視窗裡按紫色按鈕使用。技能次數會在每場挑戰、每層礦坑開始時補滿。隨時可以換人！</p></div>'));
+    v.append($('<div class="panel"><h2>🎭 選擇你的鬥士</h2><p>每位鬥士有「被動」，還有次數有限的「技能」，在題目視窗裡按紫色按鈕使用。技能次數會在每層礦坑開始時補滿（中途切換角色不會重置剩餘次數喔！）。</p></div>'));
     const l = $('<div class="recipes"></div>');
     Object.entries(CH).forEach(([id, c]) => {
       const on = S.ch === id;
       const d = $(`<div class="rec ${on ? 'done' : ''}"><div class="row"><div style="font-size:44px">${c.ico}</div><div class="disp" style="font-size:21px">${c.name}・${c.role}</div></div><div class="note">被動：${c.pas}</div><div class="note">技能：${c.skn}（每場 ${c.n} 次）</div></div>`);
       const b = $(`<button class="btn ${on ? '' : 'go'}">${on ? '使用中 ✔' : '選擇'}</button>`);
-      b.addEventListener('click', () => { S.ch = id; refill(); save(); tab = 'mine'; render(); });
+      b.addEventListener('click', () => { const isFirst = !S.ch; S.ch = id; if (isFirst) refill(); else S.sk = Math.min(S.sk || 0, CH[id].n); save(); tab = 'mine'; render(); });
       d.append(b); l.append(d);
     });
     v.append(l); app.replaceChildren(v);
@@ -1824,6 +1824,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     if (S.made.sword) { const dg = $('<button class="btn gold" style="font-size:22px">🐉 挑戰終界龍（送 🎁 寶箱 ×3）</button>'); dg.addEventListener('click', () => battle(true)); v.append(dg); } app.replaceChildren(v);
   }
   function battle(boss) {
+    const savedMineSk = S.sk;
     refill();
     const total = boss ? 20 : 12; let hp = maxHearts(); const max = hp; let i = 0, rev = false, rev2 = false;
     const secs = (boss ? 15 : 25) + (S.made.book ? 8 : 0) + (S.made.crystal ? 5 : 0);
@@ -1854,7 +1855,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
         if (boss) { S.dragon++; addXp(150); grantBoxes(3, '屠龍成功'); }
         else { S.wins++; addXp(60); grantBoxes(1, '考試之夜勝利'); }
       }
-      S.wrongLog = S.wrongLog.concat(wrong); save(); hud();
+      S.sk = savedMineSk; S.wrongLog = S.wrongLog.concat(wrong); save(); hud();
       const cnt = {}; wrong.forEach(k => cnt[k] = (cnt[k] || 0) + 1);
       const weak = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${T[k].name}（課本 ${T[k].src}）錯 ${n} 題`).join('、');
       const v = $(`<div class="panel ${win ? '' : 'night'} center pop">
