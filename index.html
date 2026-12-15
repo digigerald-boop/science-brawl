@@ -189,7 +189,7 @@ h1 {
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .grid[hidden] { display: none; }
-.rank-box[hidden], #view-gacha[hidden], #view-report[hidden] { display: none !important; }
+.rank-box[hidden], #view-gacha[hidden], #view-report[hidden], #view-calendar[hidden] { display: none !important; }
 
 .exp-card {
   background: var(--card-bg); border: 4px solid var(--edge); border-radius: 18px;
@@ -386,6 +386,49 @@ h1 {
 .p-fix { background: #ff5e7e; color: #fff; }
 .p-rule { background: #b84dff; color: #fff; }
 .aura-preview-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+
+/* ===== 本月冒險簽到月曆 ===== */
+.cal-stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.cal-stat-box {
+  background: rgba(10, 6, 28, 0.55); border: 2.5px solid var(--edge); border-radius: 14px;
+  padding: 12px; text-align: center; display: grid; gap: 4px;
+}
+.cal-stat-val { font-family: var(--font-display); font-size: 26px; color: var(--gold); text-shadow: 2px 2px 0 var(--edge); }
+.cal-stat-lbl { font-size: 13px; color: var(--dim); }
+.cal-board {
+  background: var(--card-bg); border: 3px solid var(--edge); border-radius: 16px;
+  padding: 14px; display: grid; gap: 8px;
+}
+.cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-weekdays span {
+  text-align: center; font-family: var(--font-display); font-size: 13px; color: var(--dim); padding-bottom: 4px;
+}
+.cal-cell {
+  min-height: 64px; background: rgba(10, 6, 28, 0.5); border: 2.5px solid var(--edge);
+  border-radius: 12px; padding: 5px 4px; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between; position: relative; transition: transform .12s;
+}
+.cal-cell.empty { background: transparent; border-color: transparent; }
+.cal-cell.stamped {
+  background: linear-gradient(135deg, #1b5e36, #284b8f); border-color: #3ce858;
+  box-shadow: inset 0 0 10px rgba(60, 232, 88, 0.25);
+}
+.cal-cell.super-day {
+  background: linear-gradient(135deg, #5c3a14, #4a1942); border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(255, 212, 0, 0.45);
+}
+.cal-cell.today { outline: 3px solid var(--gold); outline-offset: -1px; }
+.cal-day-num { font-family: var(--font-display); font-size: 14px; color: #fff; line-height: 1; }
+.cal-cell.today .cal-day-num { color: var(--gold); }
+.cal-stamps { font-size: 12px; line-height: 1.2; text-align: center; letter-spacing: -1px; word-break: break-all; }
+.cal-count-tag { font-size: 10px; color: #a8ff60; background: rgba(0,0,0,0.45); padding: 1px 5px; border-radius: 6px; }
+.cal-milestones { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.ms-card {
+  background: rgba(10, 6, 28, 0.55); border: 2.5px solid var(--edge); border-radius: 14px;
+  padding: 12px; display: grid; gap: 6px; text-align: center;
+}
+.ms-card.ready { border-color: var(--gold); background: linear-gradient(135deg, #4a2a10, #2b276b); box-shadow: 0 0 14px rgba(255, 212, 0, 0.4); }
+.ms-card.claimed { border-color: var(--green); opacity: 0.8; }
 </style>
 </head>
 <body>
@@ -418,9 +461,9 @@ h1 {
   <!-- ===== 本日版本更新公告條（上版橫幅） ===== -->
   <div class="patch-banner" id="open-patch-banner" role="button" tabindex="0" title="點擊查看完整改版更新說明">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="patch-ver-tag">NEW v2.6</span>
+      <span class="patch-ver-tag">NEW v2.7</span>
       <span style="font-family:var(--font-display);font-size:15px;color:#fff;">
-        📢 <b style="color:var(--gold)">2026/12/14 本日改版上線：</b>數學科全獎勵 ×2 倍狂歡、神兵附魔突破 +5 七彩極光＆100 礦換寶箱！
+        📢 <b style="color:var(--gold)">2026/12/15 本日改版上線：</b>本月冒險簽到月曆上線、數學科全獎勵 ×2 倍狂歡＆神兵附魔 +5 七彩極光！
       </span>
     </div>
     <button type="button" class="patch-open-btn" id="open-patch-btn">📜 查看更新說明</button>
@@ -441,6 +484,9 @@ h1 {
     <button class="tab-btn" data-view="g5-s2" aria-pressed="false">📗 五年級下學期</button>
     <button class="tab-btn box-tab" data-view="gacha" aria-pressed="false">
       🎁 寶箱與寵物 <span class="notif-badge" id="box-badge" hidden>0</span>
+    </button>
+    <button class="tab-btn" data-view="calendar" aria-pressed="false">
+      📅 簽到月曆 <span class="notif-badge" id="cal-badge" hidden>!</span>
     </button>
     <button class="tab-btn" data-view="rank" aria-pressed="false">🏆 勇士排行榜</button>
     <button class="tab-btn" data-view="report" aria-pressed="false">📊 學習報告</button>
@@ -595,6 +641,40 @@ h1 {
         </div>
       </div>
 
+      <!-- ===== 本月冒險簽到月曆 ===== -->
+      <div id="view-calendar" hidden style="display:grid;gap:14px">
+        <div class="cal-stats-row">
+          <div class="cal-stat-box">
+            <span class="cal-stat-lbl">📅 本月累計簽到</span>
+            <span class="cal-stat-val" id="cal-month-days">0 天</span>
+          </div>
+          <div class="cal-stat-box">
+            <span class="cal-stat-lbl">🔥 目前連續簽到</span>
+            <span class="cal-stat-val" id="cal-streak-days">0 天</span>
+          </div>
+          <div class="cal-stat-box">
+            <span class="cal-stat-lbl">⭐ 本月總答對題數</span>
+            <span class="cal-stat-val" id="cal-month-ok">0 題</span>
+          </div>
+        </div>
+
+        <div class="cal-board">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <span style="font-family:var(--font-display);font-size:18px;color:var(--gold)" id="cal-ym-title">2026 年 12 月 冒險簽到印章</span>
+            <span style="font-size:12px;color:var(--dim)">每天任一科答對 1 題即自動蓋章！答對 10 題以上發金光 ⭐</span>
+          </div>
+          <div class="cal-weekdays">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
+
+        <div class="mixer-box">
+          <h3 style="font-family:var(--font-display);color:var(--gold);margin:0">🎁 本月累計簽到里程碑獎勵</h3>
+          <div class="cal-milestones" id="cal-milestones"></div>
+        </div>
+      </div>
+
       <!-- ===== 勇士排行榜 ===== -->
       <div class="rank-box" id="view-rank" hidden>
         <div class="rank-header-actions">
@@ -642,11 +722,15 @@ h1 {
 <div class="modal" id="patch-modal" hidden>
   <div class="modal-card" style="width:min(540px,100%)">
     <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
-      <span class="patch-ver-tag" style="font-size:13px;padding:3px 10px">v2.6 神兵覺醒大改版</span>
-      <span style="font-size:13px;color:var(--dim)">上線日期：2026/12/14</span>
+      <span class="patch-ver-tag" style="font-size:13px;padding:3px 10px">v2.7 冒險簽到月曆大改版</span>
+      <span style="font-size:13px;color:var(--dim)">上線日期：2026/12/15</span>
     </div>
     <h2 style="font-family:var(--font-display);color:var(--gold);margin:0;font-size:26px;text-shadow:2px 2px 0 var(--edge)">📢 本日更新公告</h2>
     <div class="patch-list">
+      <div class="patch-item" style="border-color:#3ce858">
+        <div class="patch-item-head"><span class="p-tag p-new">NEW</span> 「📅 本月冒險簽到月曆」全新上線！</div>
+        <p>每天在任一科目答對 1 題即自動在月曆蓋上該科方塊印章（單日答對 10 題以上發金光 ⭐），累計簽到 <b>3 / 7 / 14 / 21 天</b>直接領取大量<b>三連抽亂鬥寶箱</b>與最高 <b>+1,000 榮譽積分</b>！</p>
+      </div>
       <div class="patch-item" style="border-color:var(--gold)">
         <div class="patch-item-head"><span class="p-tag p-new">2X</span> 數學科「全獎勵 ×2 倍」狂歡活動啟動！</div>
         <p>挑戰「<b>📐 數學大亂鬥（期末五單元）</b>」享全站最高禮遇：<b>挖礦礦石 ×2、經驗值 XP ×2、升級與通關寶箱 ×2</b>（連勝火焰加成與苦力怕拆彈也同步翻倍），想衝總積分與收集神兵零件就趁現在！</p>
@@ -1317,6 +1401,7 @@ function calcMyStats() {
   const badge = document.getElementById('box-badge');
   badge.textContent = boxes;
   badge.hidden = boxes <= 0;
+  if (typeof updateCalendarBadge === 'function') updateCalendarBadge();
 }
 
 document.getElementById('btn-claim-daily').addEventListener('click', () => {
@@ -1766,25 +1851,184 @@ document.getElementById('btn-copy-all-report').addEventListener('click', async (
   setTimeout(() => btn.textContent = '📋 一鍵複製全科總報告（貼給家長）', 2500);
 });
 
+
+// =========================================================================
+// 📅 本月冒險簽到月曆（自動彙整五科每日作答紀錄，累計天數領寶箱與積分）
+// =========================================================================
+const MONTHLY_MILESTONES = [
+  { days: 3,  boxes: 1, pts: 100,  name: '🌱 冒險起步' },
+  { days: 7,  boxes: 2, pts: 300,  name: '🔥 週勤勇士' },
+  { days: 14, boxes: 3, pts: 600,  name: '⚔️ 半月霸主' },
+  { days: 21, boxes: 5, pts: 1000, name: '👑 全勤傳說' }
+];
+
+function getTaiwanNow() {
+  return new Date(Date.now() + netTimeOffsetMs + 8 * 3600 * 1000);
+}
+
+function getMonthActivity() {
+  const tw = getTaiwanNow();
+  const year = tw.getUTCFullYear();
+  const month = tw.getUTCMonth() + 1;
+  const todayDay = tw.getUTCDate();
+  const ymKey = `${year}-${String(month).padStart(2, '0')}`;
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const firstDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+
+  const dayMap = {};
+  const allActiveDates = new Set();
+  const iconMap = {
+    'exam-brawl-g5-s1-sci': '🧪',
+    'exam-brawl-g5-s1-hist': '⚔️',
+    'exam-brawl-g5-s1-math': '📐',
+    'exam-brawl-g5-s1-eng': '🔤',
+    'exam-brawl-g5-s1-chi': '📚'
+  };
+
+  SUBJECTS.forEach(sub => {
+    try {
+      const raw = localStorage.getItem(sub.key);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (!d || !d.days) return;
+      Object.entries(d.days).forEach(([dateKey, stat]) => {
+        const ok = (stat && stat.ok) || 0;
+        const n = (stat && stat.n) || 0;
+        if (ok >= 1) allActiveDates.add(dateKey);
+        if (dateKey.startsWith(ymKey + '-')) {
+          if (!dayMap[dateKey]) dayMap[dateKey] = { n: 0, ok: 0, icons: [] };
+          dayMap[dateKey].n += n;
+          dayMap[dateKey].ok += ok;
+          if (ok >= 1 && !dayMap[dateKey].icons.includes(iconMap[sub.key])) {
+            dayMap[dateKey].icons.push(iconMap[sub.key]);
+          }
+        }
+      });
+    } catch (e) {}
+  });
+
+  let monthDays = 0, monthOk = 0;
+  Object.values(dayMap).forEach(v => {
+    if (v.ok >= 1) monthDays++;
+    monthOk += v.ok;
+  });
+
+  // 計算連續簽到天數（從今天或昨天往回推算）
+  let streak = 0;
+  const fmtDate = (dt) => `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+  let cursor = new Date(Date.UTC(year, month - 1, todayDay));
+  if (!allActiveDates.has(fmtDate(cursor))) {
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  }
+  while (allActiveDates.has(fmtDate(cursor))) {
+    streak++;
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  }
+
+  return { year, month, todayDay, ymKey, daysInMonth, firstDow, dayMap, monthDays, monthOk, streak };
+}
+
+function getClaimedMilestones(ymKey) {
+  try {
+    return JSON.parse(localStorage.getItem('brawl-cal-claimed-' + ymKey) || '[]');
+  } catch (e) { return []; }
+}
+
+function updateCalendarBadge() {
+  const act = getMonthActivity();
+  const claimed = getClaimedMilestones(act.ymKey);
+  const hasUnclaimed = MONTHLY_MILESTONES.some(m => act.monthDays >= m.days && !claimed.includes(m.days));
+  const badge = document.getElementById('cal-badge');
+  if (badge) badge.hidden = !hasUnclaimed;
+}
+
+function renderCalendar() {
+  const act = getMonthActivity();
+  const claimed = getClaimedMilestones(act.ymKey);
+
+  document.getElementById('cal-month-days').textContent = `${act.monthDays} 天`;
+  document.getElementById('cal-streak-days').textContent = `${act.streak} 天`;
+  document.getElementById('cal-month-ok').textContent = `${act.monthOk} 題`;
+  document.getElementById('cal-ym-title').textContent = `${act.year} 年 ${act.month} 月 冒險簽到印章`;
+
+  const gridEl = document.getElementById('cal-grid');
+  let html = '';
+  for (let i = 0; i < act.firstDow; i++) {
+    html += '<div class="cal-cell empty"></div>';
+  }
+  for (let day = 1; day <= act.daysInMonth; day++) {
+    const dateKey = `${act.ymKey}-${String(day).padStart(2, '0')}`;
+    const rec = act.dayMap[dateKey];
+    const isStamped = rec && rec.ok >= 1;
+    const isSuper = rec && rec.ok >= 10;
+    const isToday = (day === act.todayDay);
+    const cls = ['cal-cell', isStamped ? 'stamped' : '', isSuper ? 'super-day' : '', isToday ? 'today' : ''].filter(Boolean).join(' ');
+    const titleTip = isStamped ? `${dateKey}：答對 ${rec.ok} 題（共答 ${rec.n} 題）` : `${dateKey}：尚未簽到`;
+    html += `<div class="${cls}" title="${titleTip}">
+      <span class="cal-day-num">${day}${isToday ? '・今' : ''}</span>
+      <span class="cal-stamps">${isStamped ? rec.icons.join('') : ''}</span>
+      ${isStamped ? `<span class="cal-count-tag">${isSuper ? '⭐' : '✔'} ${rec.ok}題</span>` : '<span style="font-size:10px;opacity:.35">—</span>'}
+    </div>`;
+  }
+  gridEl.innerHTML = html;
+
+  const msEl = document.getElementById('cal-milestones');
+  msEl.innerHTML = MONTHLY_MILESTONES.map(m => {
+    const isClaimed = claimed.includes(m.days);
+    const isReady = !isClaimed && act.monthDays >= m.days;
+    return `<div class="ms-card ${isClaimed ? 'claimed' : (isReady ? 'ready' : '')}">
+      <div style="font-family:var(--font-display);font-size:17px;color:var(--gold)">${m.name}</div>
+      <div style="font-size:13px;color:#fff">本月累計簽到 <b>${m.days} 天</b></div>
+      <div style="font-size:12px;color:#6bf57e">獎勵：🎁×${m.boxes} ＋ ${m.pts} 分</div>
+      <button class="claim-quest-btn" data-ms-days="${m.days}" ${!isReady ? 'disabled' : ''}>
+        ${isClaimed ? '✔ 已領取' : isReady ? '🎉 立即領取！' : `進度 ${Math.min(act.monthDays, m.days)}/${m.days} 天`}
+      </button>
+    </div>`;
+  }).join('');
+
+  msEl.querySelectorAll('button[data-ms-days]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const days = Number(btn.dataset.msDays);
+      const m = MONTHLY_MILESTONES.find(x => x.days === days);
+      const curClaimed = getClaimedMilestones(act.ymKey);
+      if (!m || curClaimed.includes(days) || act.monthDays < days) return;
+      curClaimed.push(days);
+      localStorage.setItem('brawl-cal-claimed-' + act.ymKey, JSON.stringify(curClaimed));
+      const curBoxes = Number(localStorage.getItem(BOX_KEY) || 0);
+      localStorage.setItem(BOX_KEY, String(curBoxes + m.boxes));
+      const curBonus = Number(localStorage.getItem(BONUS_SCORE_KEY) || 0);
+      localStorage.setItem(BONUS_SCORE_KEY, String(curBonus + m.pts));
+      calcMyStats();
+      updateProfileUI();
+      renderCalendar();
+      syncScore(false);
+      alert(`🎉 恭喜達成「${m.name}（本月簽到 ${m.days} 天）」！獲得【亂鬥寶箱 ×${m.boxes}】與【+${m.pts} 榮譽積分】！`);
+    });
+  });
+  updateCalendarBadge();
+}
+
 // 5. 分頁切換
 const tabMeta = {
-  'g5-s1':  ['📘 五年級上學期（G5-S1）', '康軒版 108 課綱'],
-  'g5-s2':  ['📗 五年級下學期（G5-S2）', '康軒版 108 課綱'],
-  'gacha':  ['🎁 亂鬥寶箱・混搭台與隱藏寵物', '156武器 × 123狀態 × 155稱號'],
-  'rank':   ['🏆 知識大亂鬥・勇士榮譽榜', '按總積分高低排名'],
-  'report': ['📊 家長全科學習報告總覽', '即時掌握弱點單元與錯題']
+  'g5-s1':    ['📘 五年級上學期（G5-S1）', '康軒版 108 課綱'],
+  'g5-s2':    ['📗 五年級下學期（G5-S2）', '康軒版 108 課綱'],
+  'gacha':    ['🎁 亂鬥寶箱・混搭台與隱藏寵物', '156武器 × 123狀態 × 155稱號'],
+  'calendar': ['📅 本月冒險簽到月曆', '天天答題蓋印章・領全勤傳說大獎'],
+  'rank':     ['🏆 知識大亂鬥・勇士榮譽榜', '按總積分高低排名'],
+  'report':   ['📊 家長全科學習報告總覽', '即時掌握弱點單元與錯題']
 };
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = btn.dataset.view;
     document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-pressed', b === btn));
-    ['g5-s1', 'g5-s2', 'gacha', 'rank', 'report'].forEach(v => {
+    ['g5-s1', 'g5-s2', 'gacha', 'calendar', 'rank', 'report'].forEach(v => {
       document.getElementById('view-' + v).hidden = (v !== target);
     });
     document.getElementById('term-label').textContent = tabMeta[target][0];
     document.getElementById('term-badge').textContent = tabMeta[target][1];
     if (target === 'gacha') renderGacha();
+    if (target === 'calendar') renderCalendar();
     if (target === 'rank') syncScore(false);
     if (target === 'report') renderHomeReport();
   });
@@ -1794,7 +2038,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // =========================================================================
 // 📢 版本更新公告控制（每次改版更換 PATCH_VERSION 就會自動彈出一次上版公告）
 // =========================================================================
-const PATCH_VERSION = '2026-12-14-v2.6.1';
+const PATCH_VERSION = '2026-12-15-v2.7';
 const PATCH_SEEN_KEY = 'brawl-seen-patch';
 
 function openPatchModal() {
