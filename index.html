@@ -189,7 +189,7 @@ h1 {
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .grid[hidden] { display: none; }
-.rank-box[hidden], #view-gacha[hidden], #view-report[hidden], #view-calendar[hidden] { display: none !important; }
+.rank-box[hidden], #view-gacha[hidden], #view-report[hidden], #view-calendar[hidden], #view-labs[hidden] { display: none !important; }
 
 .exp-card {
   background: var(--card-bg); border: 4px solid var(--edge); border-radius: 18px;
@@ -461,9 +461,9 @@ h1 {
   <!-- ===== 本日版本更新公告條（上版橫幅） ===== -->
   <div class="patch-banner" id="open-patch-banner" role="button" tabindex="0" title="點擊查看完整改版更新說明">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="patch-ver-tag">NEW v2.7</span>
+      <span class="patch-ver-tag">NEW v3.0</span>
       <span style="font-family:var(--font-display);font-size:15px;color:#fff;">
-        📢 <b style="color:var(--gold)">2026/12/15 本日改版上線：</b>本月冒險簽到月曆上線、數學科全獎勵 ×2 倍狂歡＆神兵附魔 +5 七彩極光！
+        📢 <b style="color:var(--gold)">2026/12/15 本日改版上線：</b>「🔬 專題互動研究室」獨立登場！地圖・時間軸・自然實驗・數學圖形免挖礦直接特訓！
       </span>
     </div>
     <button type="button" class="patch-open-btn" id="open-patch-btn">📜 查看更新說明</button>
@@ -485,6 +485,7 @@ h1 {
     <button class="tab-btn box-tab" data-view="gacha" aria-pressed="false">
       🎁 寶箱與寵物 <span class="notif-badge" id="box-badge" hidden>0</span>
     </button>
+    <button class="tab-btn" data-view="labs" aria-pressed="false">🔬 互動研究室</button>
     <button class="tab-btn" data-view="calendar" aria-pressed="false">
       📅 簽到月曆 <span class="notif-badge" id="cal-badge" hidden>!</span>
     </button>
@@ -590,6 +591,61 @@ h1 {
             <div class="card-desc">動物的運動構造、覓食防衛策略、卵生胎生與社會性昆蟲分工。</div>
             <div class="card-meta"><span>尚未開放</span><span>敬請期待</span></div>
             <div class="play-btn locked">🔒 下學期解鎖</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- ===== 專題互動研究室（模組化獨立特訓入口） ===== -->
+      <div class="grid" id="view-labs" hidden>
+        <a class="exp-card" href="lab.html?room=tw_map">
+          <div class="banner his">
+            <span class="live-pill"><i class="dot"></i> 50 題盲圖</span>
+            <div class="banner-icon">🗺️</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">臺灣盲圖定位研究室</div>
+            <div class="card-desc">專攻臺灣地形、史前遺址、原住民族、荷西據點與鄭氏進軍路線，直接點擊地圖作答！</div>
+            <div class="card-meta"><span>五上・社會模組</span><span>modules/tw_map.js</span></div>
+            <div class="play-btn">▶ 進入地圖特訓</div>
+          </div>
+        </a>
+
+        <a class="exp-card" href="lab.html?room=timeline">
+          <div class="banner his" style="background:linear-gradient(135deg,#ff8a65,#d84315 60%,#4e1205)">
+            <span class="live-pill"><i class="dot"></i> 20 題排序</span>
+            <div class="banner-icon">⏳</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">歷史時間軸拖曳特訓室</div>
+            <div class="card-desc">史前、荷西、鄭氏三大時期歷史事件拖曳排序，徹底建立清晰的時間脈絡！</div>
+            <div class="card-meta"><span>五上・社會模組</span><span>modules/timeline_order.js</span></div>
+            <div class="play-btn">▶ 進入時間軸特訓</div>
+          </div>
+        </a>
+
+        <a class="exp-card" href="lab.html?room=sci_lab">
+          <div class="banner sci">
+            <span class="live-pill"><i class="dot"></i> 互動模擬</span>
+            <div class="banner-icon">🧪</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">聲光混色＆滅火實驗室</div>
+            <div class="card-desc">親手開關 RGB 色光三原色燈調色，並操作燃燒三要素滅火模擬器！</div>
+            <div class="card-meta"><span>五上・自然模組</span><span>modules/sci_lab_g5_s1.js</span></div>
+            <div class="play-btn">▶ 進入自然實驗室</div>
+          </div>
+        </a>
+
+        <a class="exp-card" href="lab.html?room=math_svg">
+          <div class="banner math">
+            <span class="live-pill"><i class="dot"></i> 無限圖形</span>
+            <div class="banner-icon">📐</div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">數學圖形＆計算特訓室</div>
+            <div class="card-desc">動態 SVG 幾何圖形＋無限變換數值，專練異分母加減、線對稱、面積與柱體錐體！</div>
+            <div class="card-meta"><span>五上・數學模組</span><span>modules/math_g5_s1.js</span></div>
+            <div class="play-btn">▶ 進入數學特訓</div>
           </div>
         </a>
       </div>
@@ -722,11 +778,15 @@ h1 {
 <div class="modal" id="patch-modal" hidden>
   <div class="modal-card" style="width:min(540px,100%)">
     <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">
-      <span class="patch-ver-tag" style="font-size:13px;padding:3px 10px">v2.7 冒險簽到月曆大改版</span>
+      <span class="patch-ver-tag" style="font-size:13px;padding:3px 10px">v3.0 互動研究室＆模組化大改版</span>
       <span style="font-size:13px;color:var(--dim)">上線日期：2026/12/15</span>
     </div>
     <h2 style="font-family:var(--font-display);color:var(--gold);margin:0;font-size:26px;text-shadow:2px 2px 0 var(--edge)">📢 本日更新公告</h2>
     <div class="patch-list">
+      <div class="patch-item" style="border-color:#4fc3f7">
+        <div class="patch-item-head"><span class="p-tag p-new">NEW</span> 「🔬 專題互動研究室」獨立登場！</div>
+        <p>不用慢慢挖礦也能直接特訓！大廳新增「<b>🔬 互動研究室</b>」分頁，收錄 <b>50 題臺灣盲圖定位</b>、<b>20 題歷史時間軸拖曳</b>、<b>自然 RGB 混色＆滅火實驗</b>與<b>數學 SVG 圖形特訓</b>，答對同樣累積經驗值與簽到印章！</p>
+      </div>
       <div class="patch-item" style="border-color:#3ce858">
         <div class="patch-item-head"><span class="p-tag p-new">NEW</span> 「📅 本月冒險簽到月曆」全新上線！</div>
         <p>每天在任一科目答對 1 題即自動在月曆蓋上該科方塊印章（單日答對 10 題以上發金光 ⭐），累計簽到 <b>3 / 7 / 14 / 21 天</b>直接領取大量<b>三連抽亂鬥寶箱</b>與最高 <b>+1,000 榮譽積分</b>！</p>
@@ -2012,6 +2072,7 @@ function renderCalendar() {
 const tabMeta = {
   'g5-s1':    ['📘 五年級上學期（G5-S1）', '康軒版 108 課綱'],
   'g5-s2':    ['📗 五年級下學期（G5-S2）', '康軒版 108 課綱'],
+  'labs':     ['🔬 專題互動研究室（獨立特訓）', '地圖・時間軸・自然實驗・數學圖形'],
   'gacha':    ['🎁 亂鬥寶箱・混搭台與隱藏寵物', '156武器 × 123狀態 × 155稱號'],
   'calendar': ['📅 本月冒險簽到月曆', '天天答題蓋印章・領全勤傳說大獎'],
   'rank':     ['🏆 知識大亂鬥・勇士榮譽榜', '按總積分高低排名'],
@@ -2022,7 +2083,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const target = btn.dataset.view;
     document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-pressed', b === btn));
-    ['g5-s1', 'g5-s2', 'gacha', 'calendar', 'rank', 'report'].forEach(v => {
+    ['g5-s1', 'g5-s2', 'labs', 'gacha', 'calendar', 'rank', 'report'].forEach(v => {
       document.getElementById('view-' + v).hidden = (v !== target);
     });
     document.getElementById('term-label').textContent = tabMeta[target][0];
@@ -2038,7 +2099,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 // =========================================================================
 // 📢 版本更新公告控制（每次改版更換 PATCH_VERSION 就會自動彈出一次上版公告）
 // =========================================================================
-const PATCH_VERSION = '2026-12-15-v2.7';
+const PATCH_VERSION = '2026-12-15-v3.0';
 const PATCH_SEEN_KEY = 'brawl-seen-patch';
 
 function openPatchModal() {
