@@ -30,7 +30,22 @@
     }
     let bump = 1;
     while (out.length < 4) {
-      const fallback = /^\d+$/.test(right) ? String(Number(right) + bump * 3) : `${right}（多算 ${bump}）`;
+      let fallback;
+      const mNumUnit = /^(\d+)(\s*.*)$/.exec(right);
+      const mMixed = /^(\d+)\s*又\s*(\d+)\/(\d+)$/.exec(right);
+      const mFrac = /^(\d+)\/(\d+)$/.exec(right);
+      if (mMixed) {
+        const w = Number(mMixed[1]), n = Number(mMixed[2]), d = Number(mMixed[3]);
+        fallback = fmtFrac(w * d + n + bump, d);
+      } else if (mFrac) {
+        const n = Number(mFrac[1]), d = Number(mFrac[2]);
+        fallback = fmtFrac(n + bump, d);
+      } else if (mNumUnit) {
+        const val = Number(mNumUnit[1]) + bump * 2;
+        fallback = `${val}${mNumUnit[2]}`;
+      } else {
+        fallback = `${right} `;
+      }
       if (!out.includes(fallback)) out.push(fallback);
       bump++;
     }
@@ -98,7 +113,7 @@
           { name: '正五邊形', axes: 5, svg: '<polygon points="150,20 212,65 188,136 112,136 88,65" fill="rgba(186,104,200,0.22)" stroke="#ba68c8" stroke-width="2.5"/>', wrong: ['10 條', '1 條', '0 條'] },
           { name: '正六邊形', axes: 6, svg: '<polygon points="150,20 206,52 206,112 150,144 94,112 94,52" fill="rgba(255,213,79,0.22)" stroke="#ffd54f" stroke-width="2.5"/>', wrong: ['3 條', '12 條', '4 條'] },
           { name: '平行四邊形（非菱形、非長方形）', axes: 0, svg: '<polygon points="85,35 235,35 205,125 55,125" fill="rgba(255,94,126,0.22)" stroke="#ff5e7e" stroke-width="2.5"/>', wrong: ['2 條', '1 條', '4 條'] },
-          { name: '長方形（非正方形）', axes: 2, svg: '<rect x="65" y="40" width="170" height="80" fill="rgba(77,208,225,0.22)" stroke="#4dd0e1" stroke-width="2.5"/>', wrong: ['4 條（誤以為對角線也是）', '1 條', '0 條'] }
+          { name: '長方形（非正方形）', axes: 2, svg: '<rect x="65" y="40" width="170" height="80" fill="rgba(77,208,225,0.22)" stroke="#4dd0e1" stroke-width="2.5"/>', wrong: ['4 條', '1 條', '0 條'] }
         ];
         const pick = rnd(shapes);
         return {
@@ -122,7 +137,7 @@
         return {
           type: 'mc',
           d: [`下圖是一個線對稱圖形，點 P 與點 Q 互為對稱點。已知點 P 到對稱軸 L 的垂直距離是 ${half} 公分，請問線段 PQ 的總長度是多少公分？`,
-            uniqueOpts(`${full} 公分`, [`${half} 公分（忘了乘以 2）`, `${half + 2} 公分`, `${half * 3} 公分`]), svg]
+            uniqueOpts(`${full} 公分`, [`${half} 公分`, `${half + 2} 公分`, `${half * 3} 公分`]), svg]
         };
       }
     }
@@ -175,9 +190,9 @@
           type: 'mc',
           d: [`觀察下圖的三角形（底 ${b} 公分、高 ${h} 公分、斜邊 ${s} 公分），請問它的面積是多少平方公分？`,
             uniqueOpts(`${right} 平方公分`, [
-              `${b * h} 平方公分（忘了除以 2）`,
-              `${Math.round((b * s) / 2)} 平方公分（誤用斜邊當高）`,
-              `${b + h + s} 平方公分（誤算成周長）`
+              `${b * h} 平方公分`,
+              `${Math.round((b * s) / 2)} 平方公分`,
+              `${b + h + s} 平方公分`
             ]), svg]
         };
       } else if (shapeType === 2) {
@@ -199,8 +214,8 @@
           type: 'mc',
           d: [`觀察下圖的梯形（上底 ${top} 公分、下底 ${bot} 公分、高 ${h} 公分），請問它的面積是多少平方公分？`,
             uniqueOpts(`${right} 平方公分`, [
-              `${(top + bot) * h} 平方公分（忘了除以 2）`,
-              `${Math.round(((top + bot) * s) / 2)} 平方公分（誤用斜腰當高）`,
+              `${(top + bot) * h} 平方公分`,
+              `${Math.round(((top + bot) * s) / 2)} 平方公分`,
               `${Math.round((top * bot * h) / 2)} 平方公分`
             ]), svg]
         };
@@ -220,9 +235,9 @@
           type: 'mc',
           d: [`觀察下圖的平行四邊形（底 ${b} 公分、高 ${h} 公分、斜邊 ${s} 公分），請問它的面積是多少平方公分？`,
             uniqueOpts(`${right} 平方公分`, [
-              `${Math.round((b * h) / 2)} 平方公分（誤除以 2）`,
-              `${b * s} 平方公分（誤用斜邊當高）`,
-              `${(b + s) * 2} 平方公分（誤算成周長）`
+              `${Math.round((b * h) / 2)} 平方公分`,
+              `${b * s} 平方公分`,
+              `${(b + s) * 2} 平方公分`
             ]), svg]
         };
       }
