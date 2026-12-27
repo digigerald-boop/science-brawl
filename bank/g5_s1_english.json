@@ -48,8 +48,8 @@
       ]
     },
     "skills": {
-      "name": "第 6 關・閱讀、修辭與論說技巧（Skills）",
-      "src": "Skills Vocab W11-W14",
+      "name": "第 6 關・閱讀、修辭與文法特訓（Skills & Grammar）",
+      "src": "Skills, Grammar, Word Study (Base Words & Endings) & C-E-R",
       "ore": "紫色積木",
       "c": [
         "#ba68c8",
@@ -924,6 +924,56 @@
           "When comparing *Let Wild Animals Be Wild* and *Don't Release Animals Back to the Wild*, both authors completely agree that |all zoos should immediately open their cages and release every animal into the forest tomorrow|.",
           "both authors care about animal welfare, but they disagree on whether captive animals can safely survive if released into the wild",
           "💥 踩到陷阱磚！兩位作者都關心動物福祉，但《Don't Release Animals Back to the Wild》明確反對把不具野外求生能力的圈養動物直接放生，認為終身庇護所（sanctuaries）才是更人道的選擇！"
+        ],
+        [
+          "[A Place for Frogs] Frogs go through four life stages as they grow into adults.",
+          "",
+          "✅ True! The four life stages of a frog are eggs, tadpoles, froglets, and adult frogs."
+        ],
+        [
+          "[A Place for Frogs] California red-legged frogs were harmed by chemicals used to kill insects.",
+          "",
+          "✅ True! Pesticides/chemicals used to kill insects washed into ponds and harmed California red-legged frogs."
+        ],
+        [
+          "[A Place for Frogs] Farmers added trout to lakes to |*help yellow-legged frogs find more food|.",
+          "People added trout to mountain lakes for fishing, and the trout devoured most of the yellow-legged frog tadpoles.",
+          "💥 False! Trout were added for fishing, and they actually ate the tadpoles and caused the frog population to drop."
+        ],
+        [
+          "[A Place for Frogs] Wood frogs sometimes need help crossing busy roads during their spring migration.",
+          "",
+          "✅ True! People built underground tunnels and fences to help migrating wood frogs cross busy roads safely."
+        ],
+        [
+          "[A Place for Frogs] |*All| the eggs laid by a female western toad develop into adult frogs.",
+          "Only a small portion survive; many eggs and tadpoles are lost to predators or harmful UV rays.",
+          "💥 False! Not all eggs survive to become adult frogs."
+        ],
+        [
+          "[A Place for Frogs] The Center for Biological Diversity banned the use of chemicals that were harmful to frogs.",
+          "",
+          "✅ True! They worked to ban harmful chemicals to protect frog populations."
+        ],
+        [
+          "[A Place for Frogs] Natural wildfires are |*always devastating (徹底摧毀)| to local wildlife populations.",
+          "Natural or controlled wildfires can actually clear thick underbrush and help restore certain frog habitats.",
+          "💥 False! In A Place for Frogs, controlled/natural fires help keep forest ponds open and healthy for frogs."
+        ],
+        [
+          "[A Place for Frogs] The Pine Barrens tree frogs' habitat in New Jersey is protected.",
+          "",
+          "✅ True! Protecting the Pine Barrens habitat in New Jersey helped save the Pine Barrens tree frog."
+        ],
+        [
+          "[A Place for Frogs] |*All| of the harlequin frog species once found in the rainforests of Central America are now extinct.",
+          "Many species declined or disappeared due to fungus and climate change, but not all harlequin frog species are extinct.",
+          "💥 False! Not all harlequin frog species are extinct—some populations still survive and are being protected."
+        ],
+        [
+          "[A Place for Frogs] Tracking frogs helps to protect them.",
+          "",
+          "✅ True! Tracking and monitoring frogs helps scientists understand their needs and protect their habitats."
         ]
       ],
       "mc": [
@@ -1700,7 +1750,451 @@
             "Releasing tame pet birds into snowy forests during winter",
             "Draining wetlands to build new highways without wildlife tunnels"
           ]
+        ],
+        [
+          "[A Place for Frogs] What type of text are the passages in 'A Place for Frogs'?",
+          [
+            "Informational",
+            "Fiction",
+            "Poetry",
+            "Fantasy"
+          ]
+        ],
+        [
+          "[A Place for Frogs] According to 'A Frog's Life', what happens first after the eggs are laid?",
+          [
+            "A tadpole breaks out of the egg.",
+            "The frog hops onto land.",
+            "The tadpole grows legs.",
+            "The frog finds a mate."
+          ]
+        ],
+        [
+          "[A Place for Frogs] From what point of view (POV) is 'A Frog's Life' told?",
+          [
+            "Third",
+            "First",
+            "Second",
+            "Fourth"
+          ]
+        ],
+        [
+          "[A Place for Frogs] Because the passages in 'A Place for Frogs' are written from third-person POV, how are the events explained?",
+          [
+            "The events are explained using facts and information about frogs.",
+            "The events are told using opinions and personal feelings.",
+            "The events are told by a frog describing its own life.",
+            "The events focus only on one moment in time."
+          ]
+        ],
+        [
+          "[A Place for Frogs] From 'Sierra Nevada Yellow-Legged Frog', what problem did scientists notice?",
+          [
+            "The frog population was decreasing.",
+            "The lakes were drying up.",
+            "The trout were disappearing.",
+            "The frogs could not lay eggs."
+          ]
+        ],
+        [
+          "[A Place for Frogs] From the narrator, we know that introducing trout affected the yellow-legged frog population. Which detail BEST supports this idea?",
+          [
+            "'...the fish to devour most of the yellow-legged frog tadpoles.'",
+            "'They added tons of trout to the lakes.'",
+            "'...people thought it would be fun to go fishing'",
+            "'Because the lakes high in the Sierra Nevada Mountains are so beautiful...'"
+          ]
+        ],
+        [
+          "[A Place for Frogs] Which of the following is the second stage of a frog's life?",
+          [
+            "Tadpole.",
+            "Egg.",
+            "Froglet.",
+            "Adult frog."
+          ]
+        ],
+        [
+          "[A Place for Frogs] What is the main purpose of the article 'A Place for Frogs'?",
+          [
+            "To inform readers about threats to frogs and ways to protect them.",
+            "To explain how to keep frogs as pets.",
+            "To entertain readers with funny stories about frogs.",
+            "To compare frogs with other animals that live in forests."
+          ]
+        ],
+        [
+          "[A Place for Frogs] Why did many northern leopard frogs develop deformed legs?",
+          [
+            "Fertilizers entered the pond and caused flatworms to increase.",
+            "They ate too many insects in the pond.",
+            "Their parents laid eggs in places with too much sunlight.",
+            "They could not find enough plants to eat."
+          ]
+        ],
+        [
+          "[A Place for Frogs] How did people help the Houston toad?",
+          [
+            "They built fences around temporary ponds.",
+            "They added more fish to the ponds.",
+            "They planted reed canary grass near its habitat.",
+            "They moved the toads into caves."
+          ]
+        ],
+        [
+          "[A Place for Frogs] Why are frogs important to other living things?",
+          [
+            "They are an important part of the food chain.",
+            "They provide shelter for all forest animals.",
+            "They help trees grow by spreading seeds.",
+            "They prevent all insects from reproducing."
+          ]
+        ],
+        [
+          "[A Place for Frogs] Which action can help slow the spread of the disease affecting harlequin frogs?",
+          [
+            "Burning fewer fossil fuels.",
+            "Building more roads through rain forests.",
+            "Using more chemicals on farms.",
+            "Adding more fish to mountain lakes."
+          ]
+        ],
+        [
+          "[A Place for Frogs] What are the four life stages of a frog in the correct order?",
+          [
+            "Eggs → Tadpoles → Froglets → Adult frogs",
+            "Tadpoles → Eggs → Froglets → Adult frogs",
+            "Eggs → Froglets → Tadpoles → Adult frogs",
+            "Eggs → Tadpoles → Adult frogs → Froglets"
+          ]
+        ],
+        [
+          "[A Place for Frogs] Why are frogs especially sensitive to human-made chemicals?",
+          [
+            "Because frogs have thin skin that easily absorbs water and chemicals.",
+            "Because frogs have thick waterproof scales.",
+            "Because frogs only drink rainwater from tree leaves.",
+            "Because frogs eat chemical fertilizers directly."
+          ]
+        ],
+        [
+          "[A Place for Frogs] What happens to the frog population when poisons are used to kill insects?",
+          [
+            "The frog's population decreases.",
+            "The frog's population doubles quickly.",
+            "The frogs move into dry deserts.",
+            "Nothing changes because poisons only affect birds."
+          ]
+        ],
+        [
+          "[A Place for Frogs] What did students in Henderson, Minnesota discover?",
+          [
+            "They discovered frogs with deformed legs.",
+            "They discovered a brand-new species of mountain trout.",
+            "They discovered underground tunnels beneath the highway.",
+            "They discovered the Pine Barrens tree frog."
+          ]
+        ],
+        [
+          "[A Place for Frogs] How did fertilizers from fields affect northern leopard frog tadpoles?",
+          [
+            "Fertilizers made the number of flatworms explode, and the worms burrowed into the tadpoles' bodies so their legs couldn't develop normally.",
+            "Fertilizers turned the pond water into ice and froze the tadpoles.",
+            "Fertilizers made the tadpoles grow twice as fast into giant bullfrogs.",
+            "Fertilizers scared away all the flatworms from the pond."
+          ]
+        ],
+        [
+          "[FET W18] Complete the sentence: The zoo built larger ______ so the elephants would have more space to move around.",
+          [
+            "enclosures",
+            "repercussions",
+            "ambassador",
+            "instinct"
+          ]
+        ],
+        [
+          "[FET W18] Complete the sentence: Intensive training ______ him well for the challenges of the new job.",
+          [
+            "equipped",
+            "cooperate",
+            "integrate",
+            "enclosures"
+          ]
+        ],
+        [
+          "[FET W18] Complete the sentence: The invasion caused ______ over the entire region.",
+          [
+            "repercussions",
+            "enclosures",
+            "conservationists",
+            "instinct"
+          ]
+        ],
+        [
+          "[FET W18] Complete the sentence: These birds have a migratory ______.",
+          [
+            "instinct",
+            "ambassador",
+            "repercussions",
+            "enclosures"
+          ]
+        ],
+        [
+          "[FET W18] Complete the sentence: Many ______ have been working to preserve the wilderness area.",
+          [
+            "conservationists",
+            "enclosures",
+            "repercussions",
+            "instinct"
+          ]
+        ],
+        [
+          "[FET W18] Complete the sentence: The two are always at odds and just can't ______ with each other.",
+          [
+            "cooperate",
+            "integrate",
+            "equipped",
+            "ambassador"
+          ]
+        ],
+        [
+          "[FET W18] Complete the sentence: Comic books ______ two art forms: drawing and writing.",
+          [
+            "integrate",
+            "cooperate",
+            "equipped",
+            "repercussions"
+          ]
+        ],
+        [
+          "[FET W18] Complete the sentence: The Japanese ______ met with the President at the White House.",
+          [
+            "ambassador",
+            "conservationists",
+            "instinct",
+            "enclosures"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The scientists recorded every plant they found along the ______.",
+          [
+            "transect",
+            "plankton",
+            "yellowfin",
+            "chlorophyll"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The leaves looked healthy because they had plenty of ______.",
+          [
+            "chlorophyll",
+            "purse-seine",
+            "nautical",
+            "yellowfin"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: Many seabirds dive into the water to catch ______.",
+          [
+            "yellowfin",
+            "transect",
+            "observation",
+            "nautical"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: Good ______ skills helped the students notice small changes in the experiment.",
+          [
+            "observation",
+            "plankton",
+            "purse-seine",
+            "chlorophyll"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The fishing crew used a ______ to catch a large group of fish without chasing them for hours.",
+          [
+            "purse-seine",
+            "transect",
+            "chlorophyll",
+            "nutrient"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The ocean currents carry ______ that help sea plants and animals survive.",
+          [
+            "nutrients",
+            "nautical",
+            "purse-seine",
+            "transect"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The captain checked the ______ chart before sailing through the narrow channel.",
+          [
+            "nautical",
+            "chlorophyll",
+            "plankton",
+            "yellowfin"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: Although ______ are tiny, they play a huge role in the ocean food chain.",
+          [
+            "plankton",
+            "transect",
+            "purse-seine",
+            "observation"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The fishermen caught a large ______ in the deep ocean.",
+          [
+            "yellowfin",
+            "chlorophyll",
+            "transect",
+            "observation"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: Tiny ______ are an important food source for many sea animals.",
+          [
+            "plankton",
+            "nautical",
+            "purse-seine",
+            "transect"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: Plants need ______ from the soil to grow strong and healthy.",
+          [
+            "nutrients",
+            "yellowfin",
+            "nautical",
+            "purse-seine"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The sailor studied a ______ map before the trip.",
+          [
+            "nautical",
+            "plankton",
+            "chlorophyll",
+            "nutrients"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The scientists walked along a ______ to count different kinds of plants.",
+          [
+            "transect",
+            "yellowfin",
+            "purse-seine",
+            "chlorophyll"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: The fishing boat used a ______ to catch a school of fish.",
+          [
+            "purse-seine",
+            "observation",
+            "chlorophyll",
+            "transect"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: Our ______ of the birds helped us learn about their daily habits.",
+          [
+            "observation",
+            "plankton",
+            "yellowfin",
+            "nautical"
+          ]
+        ],
+        [
+          "[CET W11] Complete the sentence: Higher ______ lets scientists study very small insects.",
+          [
+            "magnification",
+            "canopy",
+            "ecosystem",
+            "flying bridge"
+          ]
+        ],
+        [
+          "[CET W11] Complete the sentence: The ______ is being set up for the wedding ceremony.",
+          [
+            "canopy",
+            "mammal",
+            "marine",
+            "magnification"
+          ]
+        ],
+        [
+          "[CET W11] Complete the sentence: All ______ snakes are poisonous.",
+          [
+            "marine",
+            "mammal",
+            "embarked",
+            "encountered"
+          ]
+        ],
+        [
+          "[CET W11] Complete the sentence: A pond makes an interesting ______ to study.",
+          [
+            "ecosystem",
+            "flying bridge",
+            "magnification",
+            "canopy"
+          ]
+        ],
+        [
+          "[CET W11] Complete the sentence: I wasn't having any fun at the park until I ______ a friend of mine.",
+          [
+            "encountered",
+            "embarked",
+            "marine",
+            "mammal"
+          ]
+        ],
+        [
+          "[CET W11] Complete the sentence: We climbed to the ______ and watched the dolphins swim beside the boat.",
+          [
+            "flying bridge",
+            "ecosystem",
+            "magnification",
+            "canopy"
+          ]
+        ],
+        [
+          "[CET W11] Complete the sentence: The zookeeper explained that every ______ feeds milk to its babies.",
+          [
+            "mammal",
+            "marine",
+            "canopy",
+            "ecosystem"
+          ]
+        ],
+        [
+          "[CET W11] Complete the sentence: We ______ at New York Harbor.",
+          [
+            "embarked",
+            "encountered",
+            "magnification",
+            "flying bridge"
+          ]
         ]
+      ],
+      "order": [
+        {
+          "q": "[A Place for Frogs] Put the four life stages of a frog in the correct chronological order (from first to last):",
+          "items": [
+            "1st: Eggs (laid in wet places)",
+            "2nd: Tadpoles (break out of the eggs and swim in water)",
+            "3rd: Froglets (grow legs, start breathing air, and shrink their tails)",
+            "4th: Adult frogs (full-grown and ready to find a mate)"
+          ],
+          "why": "A frog's life cycle goes in order: Eggs → Tadpoles → Froglets → Adult frogs!"
+        }
       ]
     },
     "skills": {
@@ -1744,6 +2238,66 @@
           "單字 |synthesize| 的意思是「綜合、統整」，是指把不同文章或來源的資訊整合在一起，形成新的理解。",
           "",
           "✅ 完美落地！synthesize 就是把多篇閱讀資料「綜合、統整」起來！"
+        ],
+        [
+          "[Word Study] When adding '-ed' to |benefit|, you must double the final 't' to spell it |*benefitted| (in this unit's word list).",
+          "benefited (the stress is on the first syllable BEN-e-fit, so do NOT double the 't')",
+          "💥 踩到陷阱磚！benefit 重音在第一音節，加 -ed 不重複 t → benefited（和 permit → permitting 不同喔！）。"
+        ],
+        [
+          "[Word Study] When adding '-ing' to |permit| or |program|, you double the final consonant to spell |permitting| and |programming|.",
+          "",
+          "✅ 通過檢查點！permit → permitting（重複 t）、program → programming（重複 m）、equip → equipped（重複 p）。"
+        ],
+        [
+          "[Word Study] For words ending in a vowel + y like |convey|, you keep the 'y' and simply add '-s' or '-ing' (|conveys|, |conveying|).",
+          "",
+          "✅ 完美落地！母音 + y 直接加字尾（convey → conveys / conveying）；只有「子音 + y」才要去 y 改 i 加 -es（rely → relies）。"
+        ],
+        [
+          "[Word Study] Adding an ending to a base word |*always| changes its part of speech (詞性).",
+          "does NOT always change the part of speech (e.g., theory → theories stays a noun; rely → relies stays a verb)",
+          "💥 掉下去了，回重生點！加字尾不一定改變詞性：複數 -ies、三單 -s/-es、過去式 -ed 通常維持原本詞性喔！"
+        ],
+        [
+          "[Writing: C-E-R] In the |C-E-R| writing framework, 'C' stands for Claim (主張), 'E' stands for Evidence (證據), and 'R' stands for Reasoning (推理解釋).",
+          "",
+          "✅ 拿到金幣！C-E-R 就是 Claim（提出主張）→ Evidence（引用文本證據）→ Reasoning（解釋證據如何支持主張）！"
+        ],
+        [
+          "[Grammar: Voice] In |Active Voice (主動語態)|, the subject performs the action; in |Passive Voice (被動語態)|, the subject receives the action and uses the formula |be-verb + past participle (p.p.)|.",
+          "",
+          "✅ 完美落地！主動語態是主詞執行動作（The puppy chased the ball.），被動語態是主詞接受動作（The ball was chased by the puppy.）。"
+        ],
+        [
+          "[Grammar: Voice] The sentence 'The chef cooked a delicious meal.' is written in |Active Voice|.",
+          "",
+          "✅ Active Voice! 主詞 The chef 主動執行 cooked 的動作。"
+        ],
+        [
+          "[Grammar: Voice] The sentence 'Many books were borrowed from the library.' is written in |*Active Voice|.",
+          "Passive Voice (were + borrowed)",
+          "💥 Passive Voice! 主詞 Many books 是「被借走」（were borrowed），屬於被動語態。"
+        ],
+        [
+          "[Grammar: Voice] The sentence 'The mechanic fixed our car.' is written in |Active Voice|.",
+          "",
+          "✅ Active Voice! 主詞 The mechanic 主動修理（fixed）車子。"
+        ],
+        [
+          "[Grammar: Voice] The sentence 'A new bridge was built across the river.' is written in |*Active Voice|.",
+          "Passive Voice (was + built)",
+          "💥 Passive Voice! 主詞 A new bridge 是「被建造」（was built），屬於被動語態。"
+        ],
+        [
+          "[Grammar: Voice] The sentence 'The artist painted a beautiful portrait.' is written in |Active Voice|.",
+          "",
+          "✅ Active Voice! 主詞 The artist 主動畫了（painted）肖像畫。"
+        ],
+        [
+          "[Grammar: Voice] The sentence 'The window was broken by the strong wind.' is written in |*Active Voice|.",
+          "Passive Voice (was + broken)",
+          "💥 Passive Voice! 主詞 The window 是「被強風打破」（was broken by the strong wind），屬於被動語態。"
         ]
       ],
       "mc": [
@@ -2024,6 +2578,978 @@
             "extinction",
             "canopy",
             "deportation"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: The baby ______ (cry) when she is hungry.",
+          [
+            "cries",
+            "cry",
+            "crying",
+            "cried"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: Tom and Jerry ______ (chase) each other around the house.",
+          [
+            "chase",
+            "chases",
+            "chasing",
+            "is chasing"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: Neither of the answers ______ (be) correct.",
+          [
+            "is",
+            "are",
+            "were",
+            "be"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: My friends ______ (love) to eat pizza.",
+          [
+            "love",
+            "loves",
+            "loving",
+            "is loving"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: The news ______ (sound) exciting.",
+          [
+            "sounds",
+            "sound",
+            "sounding",
+            "are sounding"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: Every student in the school ______ (need) an ID card.",
+          [
+            "needs",
+            "need",
+            "needing",
+            "are needing"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: Either John or his parents ______ (be) picking me up today.",
+          [
+            "are",
+            "is",
+            "was",
+            "am"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: The head teacher ______ (have) decided on a new rule.",
+          [
+            "has",
+            "have",
+            "having",
+            "is"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: My cat ______ (sleep) on my bed every night.",
+          [
+            "sleeps",
+            "sleep",
+            "sleeping",
+            "slept"
+          ]
+        ],
+        [
+          "[Grammar] Fill in the blank with the correct verb form: The police ______ (be) investigating the case.",
+          [
+            "are",
+            "is",
+            "was",
+            "has"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: The baby is ______ in the next room right now. (cry)",
+          [
+            "crying",
+            "cries",
+            "cried",
+            "cry"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: We had ______ our homework before dinner. (finish)",
+          [
+            "finished",
+            "finish",
+            "finishing",
+            "finishes"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: By the time the bus arrived, I had ______ my coffee. (drink)",
+          [
+            "drunk",
+            "drank",
+            "drink",
+            "drinking"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: Tom usually ______ to school by bike, but today he is walking. (go)",
+          [
+            "goes",
+            "go",
+            "going",
+            "went"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: While I was ______ dinner at 7 p.m. last night, the phone rang. (make)",
+          [
+            "making",
+            "made",
+            "make",
+            "makes"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: They have ______ to Japan twice this year. (be)",
+          [
+            "been",
+            "be",
+            "were",
+            "being"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: She ______ a terrible cold last week, so she stayed in bed. (catch)",
+          [
+            "caught",
+            "catch",
+            "catches",
+            "catching"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: Look! The birds are ______ south for the winter. (fly)",
+          [
+            "flying",
+            "flew",
+            "flies",
+            "flown"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: He ______ his leg while skiing last winter. (break)",
+          [
+            "broke",
+            "broken",
+            "break",
+            "breaking"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: Before we moved to the city, we had ______ a small house near the river. (have)",
+          [
+            "had",
+            "have",
+            "has",
+            "having"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: My grandfather ______ the newspaper every morning at seven. (read)",
+          [
+            "reads",
+            "read",
+            "reading",
+            "is reading"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: They were ______ in the park when it suddenly started to rain. (run)",
+          [
+            "running",
+            "ran",
+            "run",
+            "runs"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: So far, the students have ______ five short stories in English class. (write)",
+          [
+            "written",
+            "wrote",
+            "write",
+            "writing"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: Someone ______ my umbrella from the rack this morning! (take)",
+          [
+            "took",
+            "taken",
+            "take",
+            "taking"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: At this moment, the manager is ______ with a client on the phone. (speak)",
+          [
+            "speaking",
+            "spoke",
+            "spoken",
+            "speaks"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: The train had ______ the station before we got to the platform. (leave)",
+          [
+            "left",
+            "leave",
+            "leaving",
+            "leaves"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: I ______ the wrong size shirt, so I need to exchange it. (buy)",
+          [
+            "bought",
+            "buy",
+            "buying",
+            "buys"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: While the kids were ______ on the sofa, their mom folded the laundry. (sit)",
+          [
+            "sitting",
+            "sat",
+            "sit",
+            "sits"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: Water ______ at 100 degrees Celsius under normal pressure. (boil)",
+          [
+            "boils",
+            "boil",
+            "boiled",
+            "boiling"
+          ]
+        ],
+        [
+          "[Grammar] Complete the sentence: We have never ______ such a clear night sky before. (see)",
+          [
+            "seen",
+            "saw",
+            "see",
+            "seeing"
+          ]
+        ],
+        [
+          "[Grammar Rewrite] Rewrite in Past tense: 'We listen to music yesterday morning.'",
+          [
+            "We listened to music yesterday morning.",
+            "We are listening to music yesterday morning.",
+            "We have listened to music yesterday morning.",
+            "We listens to music yesterday morning."
+          ]
+        ],
+        [
+          "[Grammar Rewrite] Rewrite using Present Participle: 'The dog barks at the mailman.'",
+          [
+            "The dog is barking at the mailman.",
+            "The dog barked at the mailman.",
+            "The dog has barked at the mailman.",
+            "The dog was bark at the mailman."
+          ]
+        ],
+        [
+          "[Grammar Rewrite] Rewrite using Past Participle (Past Perfect): 'She cleaned her bedroom before she traveled to Japan.'",
+          [
+            "She had cleaned her bedroom before she traveled to Japan.",
+            "She is cleaning her bedroom before she traveled to Japan.",
+            "She cleans her bedroom before she traveled to Japan.",
+            "She had clean her bedroom before she traveled to Japan."
+          ]
+        ],
+        [
+          "[Word Study] Add an ending to change the verb 'involve' into a noun:",
+          [
+            "involvement (-ment)",
+            "involver (-er)",
+            "involvtion (-tion)",
+            "involved (-ed)"
+          ]
+        ],
+        [
+          "[Word Study] Add an ending to change the verb 'develop' into a noun:",
+          [
+            "development (-ment)",
+            "develoption (-tion)",
+            "developor (-or)",
+            "developing (-ing)"
+          ]
+        ],
+        [
+          "[Word Study] Add an ending to change the verb 'visit' into a noun (for a person):",
+          [
+            "visitor (-or)",
+            "visitment (-ment)",
+            "visition (-ion)",
+            "visiter (-er)"
+          ]
+        ],
+        [
+          "[Word Study] Add an ending to change the verb 'educate' into a noun:",
+          [
+            "education (drop e + -ion)",
+            "educatement (-ment)",
+            "educateion (-ion)",
+            "educater (-er)"
+          ]
+        ],
+        [
+          "[Word Study] Add an ending to change the verb 'govern' into a noun:",
+          [
+            "government (-ment)",
+            "governtion (-tion)",
+            "governor (-er)",
+            "governed (-ed)"
+          ]
+        ],
+        [
+          "[Word Study] Add an ending to change the verb 'invent' into a noun (action/result):",
+          [
+            "invention (-ion)",
+            "inventment (-ment)",
+            "inventer (-er)",
+            "inventing (-ing)"
+          ]
+        ],
+        [
+          "[Word Study] Remove the ending from 'involvement'. What is the base word?",
+          [
+            "involve",
+            "involv",
+            "involving",
+            "involved"
+          ]
+        ],
+        [
+          "[Word Study] Remove the ending from 'programming'. What is the base word?",
+          [
+            "program",
+            "programm",
+            "programe",
+            "programs"
+          ]
+        ],
+        [
+          "[Word Study] Remove the ending from 'equipped'. What is the base word?",
+          [
+            "equip",
+            "equipp",
+            "equipe",
+            "equipping"
+          ]
+        ],
+        [
+          "[Word Study] Remove the ending from 'theories'. What is the base word?",
+          [
+            "theory",
+            "theori",
+            "theore",
+            "theor"
+          ]
+        ],
+        [
+          "[Word Study] Remove the ending from 'revising'. What is the base word?",
+          [
+            "revise",
+            "revis",
+            "revisse",
+            "revised"
+          ]
+        ],
+        [
+          "[Word Study] Remove the ending from 'relies'. What is the base word?",
+          [
+            "rely",
+            "reli",
+            "rele",
+            "relie"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: The park is ______ (permit / -ing) food trucks this weekend.",
+          [
+            "permitting",
+            "permiting",
+            "permitteng",
+            "permitted"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: Her smile ______ (convey / -s) a warm welcome to new students.",
+          [
+            "conveys",
+            "conveies",
+            "conveyes",
+            "conveing"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: Mia is ______ (revise / -ing) her science notes before the quiz.",
+          [
+            "revising",
+            "reviseing",
+            "revissing",
+            "revised"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: Many ______ (industry / -ies) in Taiwan make computer parts.",
+          [
+            "industries",
+            "industrys",
+            "industryies",
+            "industris"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: The new library ______ (benefit / -ed) everyone in our town.",
+          [
+            "benefited",
+            "benefitied",
+            "benefitteded",
+            "benefiting"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: Leo ______ (rely / -ies) on his older sister for help with maps.",
+          [
+            "relies",
+            "relys",
+            "relyies",
+            "relis"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: Our classroom is ______ (equip / -ed) with tablets and headphones.",
+          [
+            "equipped",
+            "equiped",
+            "equipied",
+            "equipt"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: Learning computer ______ (program / -ing) helps us solve problems.",
+          [
+            "programming",
+            "programing",
+            "programeing",
+            "programmed"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: Scientists test different ______ (theory / -ies) about the Moon.",
+          [
+            "theories",
+            "theorys",
+            "theoryies",
+            "theoris"
+          ]
+        ],
+        [
+          "[Word Study] Complete the sentence: The sign is ______ (convey / -ing) an important safety message.",
+          [
+            "conveying",
+            "conveing",
+            "conveyying",
+            "conveys"
+          ]
+        ],
+        [
+          "[Word Study] Read the pair: 'involve → involvement'. How does the ending change the part of speech?",
+          [
+            "changes from verb to noun",
+            "changes from noun to verb",
+            "changes from verb to adverb",
+            "changes from adjective to noun"
+          ]
+        ],
+        [
+          "[Word Study] Read the pair: 'theory → theories'. How does the ending change the part of speech?",
+          [
+            "stays a noun; it becomes plural",
+            "changes from noun to verb",
+            "changes from noun to adjective",
+            "changes from verb to noun"
+          ]
+        ],
+        [
+          "[Word Study] Read the pair: 'rely → relies'. How does the ending change the part of speech?",
+          [
+            "stays a verb; third-person singular",
+            "changes from verb to noun",
+            "changes from noun to verb",
+            "changes from verb to adverb"
+          ]
+        ],
+        [
+          "[Word Study] Read the pair: 'kind → kindness'. How does the ending change the part of speech?",
+          [
+            "changes from adjective to noun",
+            "changes from noun to adjective",
+            "changes from verb to adverb",
+            "stays an adjective"
+          ]
+        ],
+        [
+          "[Word Study] Read the pair: 'invent → invention'. How does the ending change the part of speech?",
+          [
+            "changes from verb to noun",
+            "changes from noun to verb",
+            "changes from verb to adjective",
+            "changes from adverb to noun"
+          ]
+        ],
+        [
+          "[Word Study] Read the pair: 'benefit → benefited'. How does the ending change the part of speech?",
+          [
+            "stays a verb; past-tense form",
+            "changes from verb to noun",
+            "changes from noun to verb",
+            "changes from verb to adverb"
+          ]
+        ],
+        [
+          "[Word Study] To which word can the ending '-ment' be added to turn it into a noun?",
+          [
+            "govern",
+            "happy",
+            "active",
+            "careful"
+          ]
+        ],
+        [
+          "[Word Study] The ending that can be added to change the word 'involve' into a noun is ______.",
+          [
+            "-ment",
+            "-ly",
+            "-ed",
+            "-ies"
+          ]
+        ],
+        [
+          "[Word Study] The ending that can be added to change the word 'educate' into a noun is ______.",
+          [
+            "-ion",
+            "-er",
+            "-ly",
+            "-ed"
+          ]
+        ],
+        [
+          "[Word Study] To which word can the ending '-er' be added to make a noun for a person?",
+          [
+            "sing",
+            "theory",
+            "quick",
+            "happy"
+          ]
+        ],
+        [
+          "[Word Study] Which word correctly spells 'permit + -ing'?",
+          [
+            "permitting",
+            "permiting",
+            "permitteng",
+            "permitteing"
+          ]
+        ],
+        [
+          "[Word Study] Which pair is spelled correctly?",
+          [
+            "convey → conveys",
+            "convey → conveyes",
+            "rely → relys",
+            "industry → industrys"
+          ]
+        ],
+        [
+          "[Word Study] Which sentence uses the correct form of 'benefit'?",
+          [
+            "The rain benefited the dry farms.",
+            "The rain benefitteded the dry farms.",
+            "The rain benefitied the dry farms.",
+            "The rain benefiting the dry farms yesterday."
+          ]
+        ],
+        [
+          "[Writing: C-E-R] In a C-E-R paragraph, which part directly quotes or cites facts and details from the text to support your answer?",
+          [
+            "Evidence",
+            "Claim",
+            "Reasoning",
+            "Title"
+          ]
+        ],
+        [
+          "[Writing: C-E-R] In a C-E-R paragraph, what is the job of 'Reasoning'?",
+          [
+            "To explain HOW and WHY your evidence proves your claim",
+            "To copy the exact question word-for-word",
+            "To list random opinions without any facts",
+            "To introduce a brand-new unrelated topic"
+          ]
+        ],
+        [
+          "[Grammar: Active Voice] Which sentence is written in the ACTIVE voice (the subject performs the action)?",
+          [
+            "The scientists tracked the endangered frogs in the wetlands.",
+            "The endangered frogs were tracked by the scientists.",
+            "The safety message was conveyed by the sign.",
+            "The classroom was equipped with new tablets."
+          ]
+        ],
+        [
+          "[Word Study: Final Stable Syllables] Which word ends with a consonant + 'le' final stable syllable?",
+          [
+            "turtle",
+            "benefit",
+            "convey",
+            "permit"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: Last week we ______ the whole house.",
+          [
+            "cleaned",
+            "clean",
+            "cleaning",
+            "cleans"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: My sister has ______ her science project.",
+          [
+            "finished",
+            "finish",
+            "finishing",
+            "finishes"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: The birds are ______ in the tall tree.",
+          [
+            "singing",
+            "sing",
+            "sang",
+            "sung"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: Every morning she ______ her dog in the park.",
+          [
+            "walks",
+            "walk",
+            "walking",
+            "walked"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: Mom had ______ dinner before we came home.",
+          [
+            "cooked",
+            "cook",
+            "cooking",
+            "cooks"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: The students were ______ books in the library.",
+          [
+            "reading",
+            "read",
+            "reads",
+            "to read"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: Yesterday my father ______ the broken chair.",
+          [
+            "fixed",
+            "fix",
+            "fixing",
+            "fixes"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: Look! The baby is ______ in the crib.",
+          [
+            "sleeping",
+            "sleep",
+            "slept",
+            "sleeps"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: The children are ______ on the sofa.",
+          [
+            "jumping",
+            "jump",
+            "jumped",
+            "jumps"
+          ]
+        ],
+        [
+          "[Grammar] Choose the correct verb: On Sundays, we usually ______ our grandparents.",
+          [
+            "visit",
+            "visited",
+            "visiting",
+            "visits"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: He has ______ up his messy bedroom. (clean)",
+          [
+            "cleaned",
+            "clean",
+            "cleaning",
+            "cleans"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: The cat is ______ with a toy mouse on the floor. (play)",
+          [
+            "playing",
+            "play",
+            "played",
+            "plays"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: Every evening my brother ______ his homework before dinner. (do)",
+          [
+            "does",
+            "do",
+            "did",
+            "doing"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: We had ______ our work before noon. (finish)",
+          [
+            "finished",
+            "finish",
+            "finishing",
+            "finishes"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: The little girl is ______ happily in the garden. (dance)",
+          [
+            "dancing",
+            "dance",
+            "danced",
+            "dances"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: Yesterday, Jeremy ______ the computer for three hours. (use)",
+          [
+            "used",
+            "use",
+            "using",
+            "uses"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: Every evening, Henry ______ English with ChatGPT. (practice)",
+          [
+            "practices",
+            "practice",
+            "practiced",
+            "practicing"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: The students are ______ a test in the classroom now. (take)",
+          [
+            "taking",
+            "take",
+            "took",
+            "taken"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: My mother ______ a cake for my birthday last week. (bake)",
+          [
+            "baked",
+            "bake",
+            "baking",
+            "bakes"
+          ]
+        ],
+        [
+          "[Grammar] Write the correct verb form: They had ______ to the new city before the winter came. (move)",
+          [
+            "moved",
+            "move",
+            "moving",
+            "moves"
+          ]
+        ],
+        [
+          "[Grammar Rewrite] Rewrite in Past tense: 'They walk to school together.'",
+          [
+            "They walked to school together.",
+            "They are walking to school together.",
+            "They have walked to school together.",
+            "They walks to school together."
+          ]
+        ],
+        [
+          "[Grammar Rewrite] Rewrite using Past Participle (Past Perfect): 'He fixes his bike before we arrived.'",
+          [
+            "He had fixed his bike before we arrived.",
+            "He is fixing his bike before we arrived.",
+            "He fixes his bike before we arrived.",
+            "He had fix his bike before we arrived."
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: The dog ______ loudly at night.",
+          [
+            "barks",
+            "bark",
+            "barking",
+            "are barking"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: My mom and dad ______ to work early in the morning.",
+          [
+            "go",
+            "goes",
+            "going",
+            "is going"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: Either Sam or Jake ______ responsible for cleaning the classroom.",
+          [
+            "is",
+            "are",
+            "were",
+            "be"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: The team ______ well together.",
+          [
+            "plays",
+            "play",
+            "playing",
+            "are playing"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: Each of the students ______ a notebook.",
+          [
+            "has",
+            "have",
+            "having",
+            "are having"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: The children ______ to play in the park.",
+          [
+            "love",
+            "loves",
+            "loving",
+            "is loving"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: Neither my brother nor my sister ______ spicy food.",
+          [
+            "likes",
+            "like",
+            "liking",
+            "are liking"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: The class ______ preparing for a test.",
+          [
+            "is",
+            "are",
+            "were",
+            "be"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: Butter and toast ______ my favorite breakfast.",
+          [
+            "is",
+            "are",
+            "were",
+            "be"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Choose the correct verb: The teacher, along with her students, ______ excited about the trip.",
+          [
+            "was",
+            "were",
+            "are",
+            "be"
+          ]
+        ],
+        [
+          "[Grammar: S-V Agreement] Correct the mistake in: 'The group of students are excited about the trip.'",
+          [
+            "The group of students is excited about the trip.",
+            "The group of students were excited about the trip.",
+            "The group of students be excited about the trip.",
+            "The group of student are excited about the trip."
+          ]
+        ],
+        [
+          "[Grammar: Active Voice] Rewrite using active voice: 'The movie was watched by the family.'",
+          [
+            "The family watched the movie.",
+            "The family was watching the movie.",
+            "The movie watched the family.",
+            "The family watches the movie."
+          ]
+        ],
+        [
+          "[Grammar: Active Voice] Rewrite using active voice: 'The picture was painted by a famous artist.'",
+          [
+            "A famous artist painted the picture.",
+            "A famous artist was painting the picture.",
+            "The picture painted a famous artist.",
+            "A famous artist paints the picture."
+          ]
+        ],
+        [
+          "[Grammar: Active Voice] Rewrite using active voice: 'The books were returned by the student.'",
+          [
+            "The student returned the books.",
+            "The student was returning the books.",
+            "The books returned the student.",
+            "The student returns the books."
           ]
         ]
       ]
