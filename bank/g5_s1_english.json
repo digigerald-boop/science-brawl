@@ -994,6 +994,11 @@
           "[Far from Shore] Sophie Webb only wrote text entries on the ship and |*never drew illustrations or field sketches| during the expedition.",
           "painted watercolor illustrations and drew labeled field sketches of the animals and ship life",
           "Sophie Webb 同時是生物學家與自然插畫家，她在船上親手繪製水彩插圖與圖解，幫助讀者看懂各種海鳥、鯨豚與研究設備！"
+        ],
+        [
+          "[Far from Shore: Graphic Features] Linking a |labeled diagram or map| to a nearby sentence in *Far from Shore* helps readers visualize exact locations, ship parts, and animal features described in the text.",
+          "",
+          "完全正確！把圖片、地圖或標註圖解和課文句子連結起來讀，能立刻看懂船艙位置、航線座標與鯨豚特徵，這是 LT 考卷 Graphic Features 的核心能力！"
         ]
       ],
       "mc": [
@@ -2292,6 +2297,105 @@
             "Keeping the ship parked inside a city parking garage",
             "Running out of seagulls on land"
           ]
+        ],
+        [
+          "[Far from Shore: Context Clues] 'At sunrise, the crew carried their gear aboard the McArthur II and prepared to EMBARK on a four-month ocean voyage.' Using sentence clues, what does 'embark' mean?",
+          [
+            "To board a ship and begin a journey",
+            "To cancel a trip and return home early",
+            "To repair a broken engine in a dry dock",
+            "To sink deep below the ocean waves"
+          ]
+        ],
+        [
+          "[Far from Shore: Context Clues] 'Using the Big Eyes binoculars at 25x MAGNIFICATION, Sophie could clearly see the tiny scars on a dolphin's fin miles away.' Using sentence clues, what does 'magnification' mean?",
+          [
+            "The act of making distant or small objects appear much larger",
+            "The process of turning ocean saltwater into drinking water",
+            "A loud noise produced by whale songs underwater",
+            "The speed of wind blowing across the deck"
+          ]
+        ],
+        [
+          "[Far from Shore: Context Clues] 'In the open-ocean ECOSYSTEM, plankton feed small fish, which in turn feed tuna, dolphins, and diving seabirds.' Using sentence clues, what does 'ecosystem' mean?",
+          [
+            "A community of living things and their environment that depend on one another",
+            "A single wooden boat used for coastal fishing",
+            "A calendar that shows ship departure dates",
+            "A storm cloud forming above tropical islands"
+          ]
+        ],
+        [
+          "[Far from Shore: Context Clues] 'During the survey, the team hoped to ENCOUNTER rare beaked whales that seldom surface near research ships.' Using sentence clues, what does 'encounter' mean?",
+          [
+            "To unexpectedly meet or come across something",
+            "To build a permanent shelter on land",
+            "To frighten away with loud horns",
+            "To forget an important measurement"
+          ]
+        ],
+        [
+          "[Far from Shore: Context Clues] 'Because they spend months far out in PELAGIC waters, red-footed boobies rarely see dry land and sometimes rest on passing ships.' Using sentence clues, what does 'pelagic' mean?",
+          [
+            "Located in the open sea far away from any coast or land",
+            "Covered in thick snow and mountain glaciers",
+            "Found only inside shallow backyard swimming pools",
+            "Polluted by factory smoke in big cities"
+          ]
+        ],
+        [
+          "[Far from Shore: Context Clues] 'The observers stared across the flat HORIZON, scanning the exact line where the dark blue ocean seemed to meet the bright sky.' Using sentence clues, what does 'horizon' mean?",
+          [
+            "The distant line where the earth or sea appears to meet the sky",
+            "The lowest storage room inside a research ship",
+            "A sharp coral reef hidden beneath shallow water",
+            "A type of seabird that nests in rocky cliffs"
+          ]
+        ],
+        [
+          "[Far from Shore: Graphic Features] Sentence: 'On August 16, the McArthur II sailed southwest from San Diego toward the equator in the Eastern Tropical Pacific.' Which graphic feature BEST links to this sentence?",
+          [
+            "A voyage route map showing coastlines, latitude/longitude lines, and dated ship positions",
+            "A close-up diagram comparing two different whale teeth",
+            "A bar graph of frog populations in California wetlands",
+            "A recipe card showing what the ship's cook made for lunch"
+          ]
+        ],
+        [
+          "[Far from Shore: Graphic Features] Sentence: 'Observers climb to the highest outdoor deck of the ship and peer through mounted Big Eyes binoculars.' Which picture or diagram BEST links to this sentence?",
+          [
+            "A labeled ship diagram pointing out the flying bridge and mounted binoculars",
+            "A world map of tropical rainforests in South America",
+            "A life-cycle chart showing eggs turning into tadpoles",
+            "A table listing irregular verb past participles"
+          ]
+        ],
+        [
+          "[Far from Shore: Graphic Features] Sentence: 'Each whale's dorsal fin has unique notches and scars that scientists match like fingerprints.' Which graphic feature BEST links to this sentence?",
+          [
+            "Side-by-side close-up photographs or drawings of dorsal fins with arrows pointing to distinct notches",
+            "A weather map showing wind speeds over land",
+            "A timeline of California wetland restoration laws",
+            "A diagram of a ship's kitchen and sleeping bunks"
+          ]
+        ],
+        [
+          "[Far from Shore: Graphic Features] Sentence: 'Flocks of seabirds dive from above while yellowfin tuna and spotted dolphins chase the same school of small fish below.' Which graphic feature BEST links to this sentence?",
+          [
+            "A labeled ocean food web illustration showing seabirds, dolphins, tuna, and small fish interacting",
+            "A chart showing the depth of the ship's anchor chain",
+            "A compass rose with no ocean animals shown",
+            "A photo of a scientist writing in a notebook inside a cabin"
+          ]
+        ],
+        [
+          "[Far from Shore: Graphic Features] Sentence: 'Oceanographers lower a circular frame of sampling bottles deep into the sea to measure water temperature and collect plankton.' Which graphic feature BEST links to this sentence?",
+          [
+            "A labeled diagram of oceanography water-sampling gear being lowered off the stern by a crane",
+            "A close-up watercolor painting of a red-footed booby's feet",
+            "A map of highway wildlife tunnels for migrating frogs",
+            "A photo of a whale leaping out of the water at sunset"
+          ]
         ]
       ],
       "order": [
@@ -2518,6 +2622,21 @@
           "[Writing: C-E-R] Personal feelings like 'I just think wild animals are super cool' count as strong |*text Evidence| in a C-E-R response.",
           "personal opinion, NOT strong text evidence (Evidence should be facts, examples, or quotes from the text)",
           "Evidence（證據）必須來自文章中的具體事實、數據或引述，不能只用個人主觀感受充數！"
+        ],
+        [
+          "[Reading: Facts vs. Argument] An |informational text| like *A Place for Frogs* mainly gives objective facts and explanations, while an |argumentative text| like *Let Wild Animals be Wild* takes a side and tries to persuade readers.",
+          "",
+          "完全正確！說明文（Informational Text）重在提供客觀事實與解釋，議論文（Argumentative Text）則會明確表態並提出論據說服讀者。"
+        ],
+        [
+          "[Reading: Facts vs. Argument] Both *Let Wild Animals be Wild* and *Don't Release Animals Back to the Wild* are purely neutral |*informational texts| that never take a side on a debate.",
+          "argumentative texts that each argue a clear point of view about wild animals",
+          "這兩篇課文都是議論文（Argumentative Texts），分別針對「是否該圈養／野放動物」提出明確立場與論點！"
+        ],
+        [
+          "[Reading: Support a Claim] When you reread a passage to find |support for a claim|, you should look for specific facts, examples, or data from the text that directly prove why the claim is true.",
+          "",
+          "完全正確！重讀文章找支持證據（support for a claim）時，要鎖定能直接證明該主張的具體事實、數據或課文例證。"
         ]
       ],
       "mc": [
@@ -4292,6 +4411,105 @@
             "Yes, I think so.",
             "Frogs are green and jump really high in the rain.",
             "Page 264 has a nice picture of a frog."
+          ]
+        ],
+        [
+          "[Reading: Facts vs. Argument] Which pair of *myView 5.1* texts is mainly written to ARGUE A POINT (argumentative texts) rather than just inform?",
+          [
+            "Let Wild Animals be Wild & Don't Release Animals Back to the Wild",
+            "Far from Shore & A Place for Frogs",
+            "Far from Shore & Paper Son",
+            "A Place for Frogs & Poetry Collection"
+          ]
+        ],
+        [
+          "[Reading: Facts vs. Argument] Read Excerpt A: 'Orcas in the wild swim up to 100 miles a day, so keeping them in tiny concrete tanks is cruel and must stop.' Does Excerpt A mainly give neutral facts or argue a point?",
+          [
+            "It argues a point (uses strong opinion words like 'cruel' and 'must stop' to persuade readers).",
+            "It only gives neutral facts with no opinion.",
+            "It is a chronological diary entry with map coordinates.",
+            "It is a fictional poem about swimming."
+          ]
+        ],
+        [
+          "[Reading: Facts vs. Argument] Read Excerpt B: 'On August 18, the NOAA research ship McArthur II recorded water temperatures of 26°C and spotted a pod of 40 spinner dolphins.' Which type of text is Excerpt B?",
+          [
+            "A text that gives objective facts (Informational Text)",
+            "A text that argues a persuasive claim (Argumentative Text)",
+            "A fairy tale with imaginary sea creatures",
+            "A debate speech attacking another author's opinion"
+          ]
+        ],
+        [
+          "[Reading: Facts vs. Argument] Which clue BEST helps you tell that a passage is arguing a point instead of just giving facts?",
+          [
+            "The writer states a clear claim using words like 'should,' 'must,' or 'never' and tries to convince the reader to agree.",
+            "The passage lists exact dates, measurements, and labeled diagrams without taking a side.",
+            "The passage has a title and page numbers.",
+            "The passage mentions animals that live in nature."
+          ]
+        ],
+        [
+          "[Reading: Support a Claim] Claim: 'Captive-raised animals often cannot survive if they are suddenly released into the wild.' Which detail from *Don't Release Animals Back to the Wild* BEST supports this claim?",
+          [
+            "Keiko, the killer whale raised in tanks for years, struggled to join wild pods and still relied on humans for food.",
+            "Some people enjoy watching movies about killer whales.",
+            "Wild oceans contain saltwater and many different kinds of fish.",
+            "Zoos usually sell tickets near the front entrance."
+          ]
+        ],
+        [
+          "[Reading: Support a Claim] Claim: 'Life in small zoo enclosures can harm wild animals' physical and mental health.' Which detail from *Let Wild Animals be Wild* BEST supports this claim?",
+          [
+            "Captive elephants in small pens often develop painful foot diseases and pace back and forth in repetitive stress behaviors.",
+            "Elephants are the largest land mammals on Earth.",
+            "Many families visit city zoos on sunny weekend afternoons.",
+            "Wild animals live on several different continents."
+          ]
+        ],
+        [
+          "[Reading: Support a Claim] Claim: 'Simple community actions can help endangered frogs make a comeback.' Which detail from *A Place for Frogs* BEST supports this claim?",
+          [
+            "When towns built underground tunnels beneath busy roads and restored wetlands, migrating frogs reached their breeding ponds safely.",
+            "Frogs have smooth, moist skin and long back legs for jumping.",
+            "Tadpoles hatch from eggs laid in freshwater ponds.",
+            "Bullfrogs are larger than many other frog species."
+          ]
+        ],
+        [
+          "[Reading: Support a Claim] Claim: 'Releasing captive animals can also put existing wild animal populations at risk.' Which detail BEST supports this claim when rereading the text?",
+          [
+            "Animals kept in captivity may carry unfamiliar diseases or parasites and spread them to healthy wild populations.",
+            "Captive animals are fed on a regular daily schedule by zookeepers.",
+            "Wild forests have tall trees and dense shade.",
+            "Some people prefer visiting wildlife sanctuaries instead of circuses."
+          ]
+        ],
+        [
+          "[Reading: Support a Claim] Claim: 'Human chemicals can accidentally harm frogs even when people do not mean to hurt them.' Which detail from *A Place for Frogs* BEST supports this claim?",
+          [
+            "Rainwater washes lawn pesticides and farm fertilizers into ponds, causing deformities and population drops in tadpoles.",
+            "Frogs catch insects with their sticky tongues.",
+            "Different frog species make unique croaking calls at night.",
+            "Some frogs live high up in rainforest tree canopies."
+          ]
+        ],
+        [
+          "[Word Study: Final Stable Syllables] Which word ends with the final stable syllable '-sion' pronounced /zhən/ (as in 'vision')?",
+          [
+            "decision",
+            "mission",
+            "station",
+            "action"
+          ]
+        ],
+        [
+          "[Word Study: Final Stable Syllables] How should the word 'protection' be divided so the final stable syllable stays together?",
+          [
+            "pro / tec / tion",
+            "pro / tect / ion",
+            "prot / ec / tion",
+            "pro / tecti / on"
           ]
         ]
       ]
