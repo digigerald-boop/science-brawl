@@ -264,7 +264,7 @@ h1 { font-size: clamp(24px, 5.5vw, 36px); color: var(--gold); font-style: italic
       doneCount++; streak = 0;
       awardSubjectProgress(room.saveKey, false);
       const box = $(`<div class="fb oops"><b>💥 答錯囉！</b> ${explain}</div>`);
-      let waitSec = 3;
+      let waitSec = 5;
       const nx = $(`<button class="btn" style="margin-top:10px" disabled>⏳ 請先看解析 ${waitSec} 秒...</button>`);
       const cd = setInterval(() => {
         waitSec--;

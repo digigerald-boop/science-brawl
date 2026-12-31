@@ -681,7 +681,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
       if (!tried) { noteWrong(k, q); updateCombo(false); save(); hud(); }
       if (!tried && opts.onFirstWrong) opts.onFirstWrong();
       tried = true;
-      // 單次作答制：答錯直接結束本題、鎖定選項並強制看解析 3 秒
+      // 單次作答制：答錯直接結束本題、鎖定選項並強制看解析 5 秒
       finishWrong(t);
     };
     const finishWrong = (explain) => {
@@ -689,7 +689,7 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
       m.querySelectorAll('.choice, .btn.skill').forEach(btn => { btn.disabled = true; });
       const nextLabel = opts.next || '我懂了，繼續';
       const box = $(`<div class="fb oops pop"><b>${rnd(UI.wrong)}</b> ${explain}<div style="margin-top:4px;color:#ffb3a8;font-size:14px">💨 本題未獲得獎勵，連勝歸零並已收入「📖 錯題本」！</div></div>`);
-      let waitSec = 3;
+      let waitSec = 5;
       const nx = $(`<button class="btn" style="margin-top:8px" disabled>⏳ 請先看解析 ${waitSec} 秒...</button>`);
       const cdTimer = setInterval(() => {
         waitSec--;
