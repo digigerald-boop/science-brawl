@@ -57,7 +57,7 @@
 
     if (k === 'fraction_add') {
       const denPairs = [[2,3],[3,4],[2,5],[3,5],[4,5],[3,8],[5,6],[4,9],[6,8],[5,12],[4,6],[3,10]];
-      const [b, d] = rnd(denPairs);
+      let [b, d] = rnd(denPairs);
       const mode = rInt(1, 3);
       if (mode === 1) {
         // 異分母加法：故意放入「分子分母直接相加」、「忘記通分」、「只通分一邊」
