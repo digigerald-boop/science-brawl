@@ -2188,10 +2188,10 @@
         {
           "q": "[A Place for Frogs] Put the four life stages of a frog in the correct chronological order (from first to last):",
           "items": [
-            "1st: Eggs (laid in wet places)",
-            "2nd: Tadpoles (break out of the eggs and swim in water)",
-            "3rd: Froglets (grow legs, start breathing air, and shrink their tails)",
-            "4th: Adult frogs (full-grown and ready to find a mate)"
+            "Eggs (laid in wet places)",
+            "Tadpoles (break out of the eggs and swim in water)",
+            "Froglets (grow legs, start breathing air, and shrink their tails)",
+            "Adult frogs (full-grown and ready to find a mate)"
           ],
           "why": "A frog's life cycle goes in order: Eggs → Tadpoles → Froglets → Adult frogs!"
         }

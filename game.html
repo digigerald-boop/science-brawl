@@ -518,8 +518,6 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     }
     const orderPool = (Q[k].order || []).map(x => ({ type: 'order', d: x }));
     const mapPool = (Q[k].map || []).map(x => ({ type: 'map', d: x }));
-    if (orderPool.length && Math.random() < 0.3) return rnd(orderPool);
-    if (mapPool.length && Math.random() < 0.3) return rnd(mapPool);
 
     const pool = (Q[k].tf || []).map(x => ({ type: 'tf', d: x }))
       .concat((Q[k].mc || []).map(x => ({ type: 'mc', d: x })))
@@ -528,7 +526,17 @@ button:focus-visible, a.btn:focus-visible, [tabindex]:focus-visible { outline: 3
     used[k] = used[k] || [];
     let cand = pool.filter((_, i) => !used[k].includes(i));
     if (!cand.length) { used[k] = []; cand = pool; }
-    const q = rnd(cand);
+
+    const unusedOrder = cand.filter(x => x.type === 'order');
+    const unusedMap = cand.filter(x => x.type === 'map');
+    let q;
+    if (unusedOrder.length && Math.random() < Math.min(0.3, unusedOrder.length * 0.06)) {
+      q = rnd(unusedOrder);
+    } else if (unusedMap.length && Math.random() < Math.min(0.3, unusedMap.length * 0.06)) {
+      q = rnd(unusedMap);
+    } else {
+      q = rnd(cand);
+    }
     used[k].push(pool.indexOf(q));
     return q;
   }
