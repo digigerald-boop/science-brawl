@@ -999,6 +999,36 @@
           "[Far from Shore: Graphic Features] Linking a |labeled diagram or map| to a nearby sentence in *Far from Shore* helps readers visualize exact locations, ship parts, and animal features described in the text.",
           "",
           "完全正確！把圖片、地圖或標註圖解和課文句子連結起來讀，能立刻看懂船艙位置、航線座標與鯨豚特徵，這是 LT 考卷 Graphic Features 的核心能力！"
+        ],
+        [
+          "[CET W15] 單字 |nutrient (n.)| 的中文意思是「營養素、養分」，而 |chlorophyll (n.)| 的中文意思是「葉綠素」。",
+          "",
+          "完全正確！海洋中的 nutrient（營養素）會滋養浮游植物，而科學家常透過測量水中的 chlorophyll（葉綠素）來了解浮游生物的豐富度！"
+        ],
+        [
+          "[CET W15] 單字 |transect (n.)| 的意思是|*「黃鰭鮪魚」|。",
+          "穿越線：沿途紀錄欲研究物種出現次數的路徑（黃鰭鮪魚是 yellowfin）",
+          "transect 是生態調查用的「穿越線（沿途紀錄物種出現次數的路徑）」，yellowfin 才是「黃鰭鮪魚」喔！"
+        ],
+        [
+          "[CET W15] 單字 |purse-seine (n.)| 的中文意思是「圍網」，而 |nautical (adj.)| 的中文意思是「航海的、海上的」。",
+          "",
+          "完全正確！purse-seine 是捕魚用的大型「圍網」，nautical 是形容詞「航海的、海上的」（如 nautical mile 海浬、nautical chart 航海圖）。"
+        ],
+        [
+          "[FET W15] 單字 |instincts (n.)| 的中文意思是「本能」，而 |cooperate (v.)| 的中文意思是「合作」。",
+          "",
+          "完全正確！野生動物靠天生的 instincts（本能）求生，許多群居動物也會彼此 cooperate（合作）獵食與防禦。"
+        ],
+        [
+          "[FET W15] 單字 |enclosures (n.)| 的意思是「圍欄」，而 |repercussions (n.)| 的意思是|*「自然環境保護者」|。",
+          "影響（通常指某個行動所引發的後續影響／後果；自然環境保護者是 conservationists）",
+          "repercussions 的中文意思是「影響」，conservationists 才是「自然環境保護者」喔！"
+        ],
+        [
+          "[FET W15] 單字 |equipped (adj.)| 的中文意思是「具備…能力」，而 |integrate (v.)| 的中文意思是「加入」，|ambassador (n.)| 的中文意思是「代表」。",
+          "",
+          "完全正確！這三個都是 FET W15 核心字：equipped（具備…能力）、integrate（加入）、ambassador（代表／大使）。"
         ]
       ],
       "mc": [
@@ -2396,6 +2426,177 @@
             "A map of highway wildlife tunnels for migrating frogs",
             "A photo of a whale leaping out of the water at sunset"
           ]
+        ],
+        [
+          "[CET W15] 英文單字「nutrient (n.)」的中文意思是什麼？",
+          [
+            "營養素、養分",
+            "葉綠素",
+            "浮游生物",
+            "穿越線"
+          ]
+        ],
+        [
+          "[CET W15] Complete the sentence: Deep ocean currents bring up rich ______ from the sea floor to feed tiny plankton near the surface.",
+          [
+            "nutrients",
+            "purse-seines",
+            "transects",
+            "enclosures"
+          ]
+        ],
+        [
+          "[CET W15] 英文單字「chlorophyll (n.)」的中文意思是什麼？",
+          [
+            "葉綠素",
+            "營養素、養分",
+            "圍網",
+            "觀察"
+          ]
+        ],
+        [
+          "[CET W15] 英文單字「transect (n.)」在生態調查中的中文意思是什麼？",
+          [
+            "穿越線：沿途紀錄欲研究物種出現次數的路徑",
+            "捕撈整群鮪魚用的大型圍網",
+            "船隻最頂層的露天駕駛橋台",
+            "漂浮在海面上的微小浮游生物"
+          ]
+        ],
+        [
+          "[CET W15] 英文單字「purse-seine (n.)」的中文意思是什麼？",
+          [
+            "圍網",
+            "航海圖",
+            "穿越線",
+            "庇難所"
+          ]
+        ],
+        [
+          "[CET W15] 英文單字「yellowfin (n.)」的中文意思是什麼？",
+          [
+            "黃鰭鮪魚",
+            "浮游生物",
+            "掠食者",
+            "葉綠素"
+          ]
+        ],
+        [
+          "[CET W15] 英文單字「nautical (adj.)」的中文意思是什麼？",
+          [
+            "航海的、海上的",
+            "滅絕的、絕種的",
+            "不受束縛的",
+            "遷徙的"
+          ]
+        ],
+        [
+          "[CET W15] 英文單字「observation (n.)」的中文意思是什麼？",
+          [
+            "觀察",
+            "影響",
+            "合作",
+            "本能"
+          ]
+        ],
+        [
+          "[CET W15] 英文單字「plankton (n.)」的中文意思是什麼？",
+          [
+            "浮游生物",
+            "營養素、養分",
+            "真菌",
+            "濕地"
+          ]
+        ],
+        [
+          "[FET W15] 英文單字「instincts (n.)」的中文意思是什麼？",
+          [
+            "本能",
+            "圍欄",
+            "代表",
+            "影響"
+          ]
+        ],
+        [
+          "[FET W15] Complete the sentence: Animals born and raised in cages often lose the natural ______ they need to hunt and avoid predators in the wild.",
+          [
+            "instincts",
+            "enclosures",
+            "ambassadors",
+            "transects"
+          ]
+        ],
+        [
+          "[FET W15] 英文單字「conservationists (n.)」的中文意思是什麼？",
+          [
+            "自然環境保護者",
+            "捕食者、掠食者",
+            "浮游生物",
+            "觀眾、讀者對象"
+          ]
+        ],
+        [
+          "[FET W15] 英文單字「cooperate (v.)」的中文意思是什麼？",
+          [
+            "合作",
+            "加入",
+            "恢復、修復",
+            "減少、降低"
+          ]
+        ],
+        [
+          "[FET W15] 英文單字「equipped (adj.)」的中文意思是什麼？",
+          [
+            "具備…能力",
+            "航海的、海上的",
+            "不受束縛的",
+            "滅絕的、絕種的"
+          ]
+        ],
+        [
+          "[FET W15] 英文單字「integrate (v.)」在這課單字表中的中文意思是什麼？",
+          [
+            "加入",
+            "提議、建議",
+            "使…康復",
+            "茂盛生長"
+          ]
+        ],
+        [
+          "[FET W15] 英文單字「enclosures (n.)」的中文意思是什麼？",
+          [
+            "圍欄",
+            "濕地",
+            "棲息地",
+            "庇難所"
+          ]
+        ],
+        [
+          "[FET W15] 英文單字「ambassador (n.)」在這課單字表中的中文意思是什麼？",
+          [
+            "代表",
+            "影響",
+            "本能",
+            "觀察"
+          ]
+        ],
+        [
+          "[FET W15] 英文單字「repercussions (n.)」的中文意思是什麼？",
+          [
+            "影響",
+            "代表",
+            "圍欄",
+            "營養素"
+          ]
+        ],
+        [
+          "[FET W15] Complete the sentence: Zoo animals can serve as an ______ for their wild cousins, inspiring visitors to care about endangered species.",
+          [
+            "ambassador",
+            "enclosure",
+            "instinct",
+            "observation"
+          ]
         ]
       ],
       "order": [
@@ -2637,6 +2838,11 @@
           "[Reading: Support a Claim] When you reread a passage to find |support for a claim|, you should look for specific facts, examples, or data from the text that directly prove why the claim is true.",
           "",
           "完全正確！重讀文章找支持證據（support for a claim）時，要鎖定能直接證明該主張的具體事實、數據或課文例證。"
+        ],
+        [
+          "[Skills Vocabulary] 在議論文中，|counter claim| 與 |counter argument| 都可以表示「反方主張、反駁論點」，用來回應反對者的觀點。",
+          "",
+          "完全正確！counter claim 和老師特別畫星號補充的 counter argument 都是「反方主張、反駁論點」，而 synthesize 則是「整合、統整」！"
         ]
       ],
       "mc": [
@@ -4510,6 +4716,24 @@
             "pro / tect / ion",
             "prot / ec / tion",
             "pro / tecti / on"
+          ]
+        ],
+        [
+          "[Skills Vocabulary] 英文詞彙「counter argument」（同 counter claim）的中文意思是什麼？",
+          [
+            "反方主張、反駁論點",
+            "觀眾、讀者對象",
+            "整合、統整",
+            "文章結構"
+          ]
+        ],
+        [
+          "[Skills Vocabulary] Complete the sentence: A strong persuasive writer includes a ______ to show they understand the opposing side and can explain why their own claim is stronger.",
+          [
+            "counter argument",
+            "chlorophyll",
+            "purse-seine",
+            "transect"
           ]
         ]
       ]
